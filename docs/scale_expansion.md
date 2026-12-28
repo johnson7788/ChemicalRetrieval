@@ -4,7 +4,7 @@
 `scripts/add_scale_text_modalities.py`、`scripts/build_ord_reaction_scale.py`、
 `scripts/link_sample_reactions.py`；协议：`data/pubchem_100k/evaluation_protocol.json`。
 
-## 1. 结果总览（对应 todo_v2 第 2 阶段）
+## 1. 结果总览（第二阶段）
 
 | 目标 | 结果 | 证据 |
 | --- | --- | --- |

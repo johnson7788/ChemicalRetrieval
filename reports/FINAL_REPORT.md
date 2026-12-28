@@ -2,9 +2,9 @@
 
 生成日期：2026-12-24（2026-12-25 增补 100k 监督对比 GINE 结果） · 137 项测试通过
 
-> ⚠️ **v1 的 todo 21/21（100%）验收结论已被 GPT 独立复核指出过于乐观**（训练可复现性、
+> ⚠️ **早期批次的 21/21（100%）验收结论已被独立复核指出过于乐观**（训练可复现性、
 > 重排数据隔离、模型统一性）。本修订版完成了 P0 实验可信度修复，旧 v1 检查清单只保留为历史；
-> V2 进度见 [todo_v2.md](../docs/todo_v2.md)（**16/16**：P0 7/7 已修复；单一 checkpoint 统一模型 4/4；
+> V2 复核记录见 [docs/verification_fixes.md](../docs/verification_fixes.md)（**16/16**：P0 7/7 已修复；单一 checkpoint 统一模型 4/4；
 > P1 数据扩展 5/5：100k 实体、100k 描述/属性知识卡、70,916 反应、2,008 未见骨架；
 > 10,000 张 rich 知识卡接入 6,758 BioAssay / 4,971 PubMed / 285 专利标识）。
 > P0 逐项修复记录见 [docs/verification_fixes.md](../docs/verification_fixes.md)。
@@ -214,7 +214,7 @@ PYSTOW_HOME="$PWD/.ocsr_cache" .venv-ocsr/bin/python scripts/run_decimer_ocsr.py
 
 ## 7. 交付物索引
 
-- [todo_v2.md](../docs/todo_v2.md) · [docs/verification_fixes.md](../docs/verification_fixes.md) ·
+- [docs/verification_fixes.md](../docs/verification_fixes.md) ·
   [docs/evaluation_protocols.md](../docs/evaluation_protocols.md) ·
   [docs/unified_model.md](../docs/unified_model.md) ·
   [docs/scale_expansion.md](../docs/scale_expansion.md) · [README.md](../README.md) ·

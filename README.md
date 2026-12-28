@@ -2,6 +2,16 @@
 
 化学检索工作台（v0.1）：本地可部署的 React 前端 + Python 后端。支持分子结构检索、化学结构图识别与以图搜库、反应检索，并可按任务选择自研或开源方法。
 
+## 界面截图
+
+| 分子结构检索 | 图像识别与查库 |
+| --- | --- |
+| ![分子结构检索](docs/screenshots/structure-search.png) | ![图像识别与查库](docs/screenshots/image-search.png) |
+
+| 反应检索 | 使用帮助 · 模型说明 |
+| --- | --- |
+| ![反应检索](docs/screenshots/reaction-search.png) | ![使用帮助](docs/screenshots/help-models.png) |
+
 ## 模型与数据
 
 - **Hugging Face 模型**：https://huggingface.co/johnson/ChemicalRetrieval-FM

@@ -540,6 +540,7 @@ function App() {
           ["历史记录", Clock],
           ["收藏夹", Star],
           ["设置", Settings],
+          ["使用帮助", CircleHelp],
         ].map(([s, I], i) => (
           <button
             className={i === 0 ? "active" : ""}
@@ -572,10 +573,6 @@ function App() {
           <button className="pref" onClick={() => open("模型偏好")}>
             模型偏好
             <ChevronDown size={17} />
-          </button>
-          <button className="help" onClick={() => open("使用帮助")}>
-            <CircleHelp size={22} />
-            使用帮助
           </button>
         </header>
         <div className={"workspace " + (!sel ? "noDetail" : "")}>

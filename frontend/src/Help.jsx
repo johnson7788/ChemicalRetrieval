@@ -7,6 +7,7 @@ const NAV = [
   { id: "models", label: "模型", sub: "训练 · 功能 · 限制", Icon: Cpu },
   { id: "data", label: "数据", sub: "来源 · 规模 · 维度", Icon: Database },
   { id: "features", label: "功能描述", sub: "当前前端能做什么", Icon: Layers },
+  { id: "graphs", label: "2D 结构总览", sub: "模型架构 · 层与维度", Icon: Layers },
 ];
 
 const MODELS = [
@@ -108,6 +109,33 @@ const FEATURES = [
   ["个人与说明", "浏览器保存模型偏好、最近 30 条历史和收藏；设置可关闭历史；帮助页说明模型、数据、功能、指标及当前限制。"],
 ];
 
+const MODEL_GRAPHS = [
+  {
+    label: "GINE+SupCon · seed44",
+    note: "2 层 GINE 图编码器：输入原子与键的图特征，经两层 GINE 消息传递、mean / max 池化与 readout，输出 64 维分子向量。",
+    base: "/help/model-graphs/modelview-gine-supcon-seed44-2d.png",
+    expanded: "/help/model-graphs/modelview-gine-supcon-seed44-2d-expanded.png",
+    dims: "4755 × 2946",
+    expandedDims: "5531 × 7827",
+  },
+  {
+    label: "B3 图像对齐 · finetune",
+    note: "图像编码器与结构编码器两条分支，分别把 64×64 灰度结构图和分子图编码为 64 维向量，用于跨模态对齐与以图搜库。",
+    base: "/help/model-graphs/modelview-b3-image-alignment-finetune-2d.png",
+    expanded: "/help/model-graphs/modelview-b3-image-alignment-finetune-2d-expanded.png",
+    dims: "3042 × 1029",
+    expandedDims: "5694 × 7827",
+  },
+  {
+    label: "C1 ReactionMatchingModel",
+    note: "反应物图向量和反应条件特征进入 ReactionContextEncoder；产物经分子编码器与投影，输出 64 维候选产物向量。",
+    base: "/help/model-graphs/modelview-c1-reactionmatching-2d.png",
+    expanded: "/help/model-graphs/modelview-c1-reactionmatching-2d-expanded.png",
+    dims: "2631 × 1464",
+    expandedDims: "5219 × 11661",
+  },
+];
+
 function ModelCard({ model }) {
   return (
     <article className={`help-model ${model.color}`}>
@@ -127,6 +155,10 @@ function ModelCard({ model }) {
 
 export default function Help() {
   const [tab, setTab] = useState("start");
+  const [graphIndex, setGraphIndex] = useState(0);
+  const [graphExpanded, setGraphExpanded] = useState(false);
+  const graph = MODEL_GRAPHS[graphIndex];
+  const graphSrc = graphExpanded ? graph.expanded : graph.base;
   return (
     <div className="help-page">
       <div className="help-intro">
@@ -197,6 +229,46 @@ export default function Help() {
             </div>
             <div className="help-note"><b>当前不包含：</b>
               <span>没有全库名称/自然语言语义检索、没有实验记录批量上传、没有反应生成/逆合成/收率预测、没有在线分子编辑器以外的分子设计功能，也不在云端调用模型。统一模型未开放，不把旧实验成绩当作产品成绩。</span></div>
+          </div>
+        )}
+        {tab === "graphs" && (
+          <div className="help-graphs">
+            <h4>模型 2D 结构总览</h4>
+            <div className="help-callout">
+              由 ModelView Studio 静态导出的模型结构图，用于查看模块、连接关系和张量维度。图展示的是模型架构，不代表当前查询的实时激活。
+              先选模型，再切换「默认 2D 结构」或「全展开 2D 结构」。
+            </div>
+            <div className="help-graph-picker" role="tablist" aria-label="选择模型结构图">
+              {MODEL_GRAPHS.map((g, i) => (
+                <button
+                  type="button"
+                  key={g.label}
+                  className={i === graphIndex ? "active" : ""}
+                  onClick={() => { setGraphIndex(i); setGraphExpanded(false); }}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
+            <div className="help-graph-toolbar">
+              <div>
+                <button type="button" className={!graphExpanded ? "active" : ""} onClick={() => setGraphExpanded(false)}>默认 2D 结构</button>
+                <button type="button" className={graphExpanded ? "active" : ""} onClick={() => setGraphExpanded(true)}>全展开 2D 结构</button>
+              </div>
+              <span>{graphExpanded ? graph.expandedDims : graph.dims}</span>
+            </div>
+            <div className="help-graph-frame">
+              <img
+                src={graphSrc}
+                alt={`${graph.label} ${graphExpanded ? "全展开" : "默认"} 2D 模型结构图`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="help-graph-caption">{graph.note}</div>
+            <a className="help-graph-original" href={graphSrc} target="_blank" rel="noreferrer">
+              在新标签页查看原图 ({graphExpanded ? graph.expandedDims : graph.dims}) ↗
+            </a>
           </div>
         )}
       </div>

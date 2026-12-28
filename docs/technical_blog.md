@@ -132,7 +132,7 @@ C1 使用 `ReactionMatchingModel`：
 
 | 方案 | 同骨架 guard | structure→image | structure→name |
 | --- | ---: | ---: | ---: |
-| 原始 GINE+SupCon | .8777 | 冻结图像塔 .0003 | 冻结文本塔 .0234 |
+| 原始 GINE+SupCon | .8777 | 冻结图像塔 .0015 | 冻结文本塔 .0234 |
 | B3 图像联合微调 | .6217 | .1326 | .0021 |
 | 三模态联合 3 epoch | .6801 | .1240 | .0745 |
 | + scaffold SupCon 1.5 | .7799 | .0570 | .0591 |

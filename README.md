@@ -12,6 +12,8 @@
 | --- | --- |
 | ![反应检索](docs/screenshots/reaction-search.png) | ![使用帮助](docs/screenshots/help-models.png) |
 
+> 技术详解：[从分子图到化学检索工作台：ChemRetrieval-FM 训练原理详解](docs/technical_blog.md)
+
 ## 模型与数据
 
 - **Hugging Face 模型**：https://huggingface.co/johnson/ChemicalRetrieval-FM

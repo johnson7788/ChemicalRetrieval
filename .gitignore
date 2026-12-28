@@ -1,0 +1,17 @@
+.venv/
+.venv-ocsr/
+.ocsr_cache/
+.knowledge_cache/
+.knowledge_cache_scale/
+.uv-cache/
+.data_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# Release snapshot: large data is distributed via ModelScope
+/data/
+/frontend/dist/
+/frontend/.cache/

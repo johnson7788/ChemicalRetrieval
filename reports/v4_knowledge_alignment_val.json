@@ -1,0 +1,52 @@
+{
+  "name": "v4-knowledge-alignment-val-v1",
+  "structure_tower": "GINE+SupCon seed42 (B4 best control)",
+  "tasks": {
+    "property": {
+      "n_cards": 100000,
+      "n_unique_texts": 84861,
+      "train_cards": 79961,
+      "val_queries": 10000,
+      "history_last_loss": 4.496,
+      "val": {
+        "structure_to_property": {
+          "n": 10000,
+          "hit@1": 0.0018,
+          "hit@5": 0.0097,
+          "hit@10": 0.0152,
+          "mrr@10": 0.005
+        },
+        "property_to_structure": {
+          "n": 10000,
+          "hit@1": 0.0032,
+          "hit@5": 0.0109,
+          "hit@10": 0.018,
+          "mrr@10": 0.0065
+        }
+      }
+    },
+    "association": {
+      "n_cards": 6760,
+      "n_unique_texts": 5647,
+      "train_cards": 5495,
+      "val_queries": 615,
+      "history_last_loss": 6.323,
+      "val": {
+        "structure_to_association": {
+          "n": 615,
+          "hit@1": 0.0016,
+          "hit@5": 0.0016,
+          "hit@10": 0.0049,
+          "mrr@10": 0.002
+        },
+        "association_to_structure": {
+          "n": 615,
+          "hit@1": 0.0098,
+          "hit@5": 0.0455,
+          "hit@10": 0.0537,
+          "mrr@10": 0.0186
+        }
+      }
+    }
+  }
+}

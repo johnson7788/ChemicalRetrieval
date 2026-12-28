@@ -1,0 +1,1079 @@
+{
+  "name": "multimodal-alignment-v1",
+  "seed": 42,
+  "epochs": 500,
+  "data": {
+    "train_entities": 22,
+    "val_entities": 3,
+    "test_entities": 3,
+    "scaffold_vocab_train": {
+      "C1CCOCC1": 0,
+      "O=C(c1ccccc1)c1ccccc1": 1,
+      "O=c1[nH]c(=O)c2[nH]cnc2[nH]1": 2,
+      "__ACYCLIC__": 3,
+      "c1ccc(-c2ccccc2)cc1": 4,
+      "c1ccc2ccccc2c1": 5,
+      "c1ccccc1": 6
+    },
+    "text_input_dim": 512,
+    "image_size": 64
+  },
+  "loss": {
+    "infonce_temperature": 0.07,
+    "matching_weight": 0.5,
+    "pairs": [
+      "structure-image",
+      "structure-description",
+      "structure-name",
+      "image-description",
+      "image-name"
+    ]
+  },
+  "variants": {
+    "whole_molecule_only": {
+      "use_constraints": false,
+      "checkpoint": "artifacts/alignment/whole_molecule_only.pt",
+      "final_train_loss": 0.3626152575016022,
+      "final_components": {
+        "epoch": 500,
+        "info_structure_image": 0.3502132296562195,
+        "info_structure_description": 0.20336970686912537,
+        "info_structure_name": 0.19536654651165009,
+        "info_image_description": 0.3274986147880554,
+        "info_image_name": 0.30251675844192505,
+        "matching": 0.17364453971385957,
+        "loss": 0.3626152575016022
+      },
+      "validation_retrieval": {
+        "structure->image": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.8333333134651184
+        },
+        "image->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->description": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "description->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->name": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.7777777314186096
+        },
+        "name->structure": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.7777777314186096
+        }
+      },
+      "test_retrieval": {
+        "structure->image": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "image->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->description": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "description->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->name": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.8333333134651184
+        },
+        "name->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "validation_retrieval_gallery28": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.240741,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.224288,
+                "target_score": 0.221512,
+                "target_rank": 3,
+                "query_name": "Caffeine",
+                "predicted_name": "Theophylline"
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.40501,
+                "target_score": 0.066633,
+                "target_rank": 3,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Benzoic Acid"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6106",
+                "predicted_score": 0.402772,
+                "target_score": -0.141342,
+                "target_rank": 18,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Leucine"
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.430303,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": 0.327779,
+                "target_score": 0.066633,
+                "target_rank": 5,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Dopamine"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5793",
+                "predicted_score": 0.449979,
+                "target_score": -0.141342,
+                "target_rank": 11,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "D-Glucose"
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.305556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.131976,
+                "target_score": 0.105554,
+                "target_rank": 4,
+                "query_name": "Caffeine",
+                "predicted_name": "Theophylline"
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.257125,
+                "target_score": -0.013551,
+                "target_rank": 3,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Benzoic Acid"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.351314,
+                "target_score": 0.154861,
+                "target_rank": 3,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.666667,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.037608,
+                "target_score": -0.013551,
+                "target_rank": 2,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.161288,
+                "target_score": 0.154861,
+                "target_rank": 2,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.412821,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.128966,
+                "target_score": -0.050367,
+                "target_rank": 5,
+                "query_name": "Caffeine",
+                "predicted_name": "Theobromine"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.35799,
+                "target_score": -0.367231,
+                "target_rank": 26,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.515152,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.337777,
+                "target_score": 0.259165,
+                "target_rank": 2,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID750",
+                "predicted_score": -0.005,
+                "target_score": -0.367231,
+                "target_rank": 22,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "Glycine"
+              }
+            ]
+          }
+        }
+      },
+      "test_retrieval_gallery28": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.666667,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.833333,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.162511,
+                "target_score": 0.084886,
+                "target_rank": 2,
+                "query_name": "Toluene",
+                "predicted_name": "Benzene"
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.611111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.299144,
+                "target_score": 0.084886,
+                "target_rank": 3,
+                "query_name": "Toluene",
+                "predicted_name": "Phenol"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.411293,
+                "target_score": 0.342771,
+                "target_rank": 2,
+                "query_name": "Aspirin",
+                "predicted_name": "Naproxen"
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.375,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.206469,
+                "target_score": -0.22135,
+                "target_rank": 8,
+                "query_name": "Toluene",
+                "predicted_name": "Benzene"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.366545,
+                "target_score": 0.290919,
+                "target_rank": 2,
+                "query_name": "Aspirin",
+                "predicted_name": "Naproxen"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.354885,
+                "target_score": 0.21783,
+                "target_rank": 2,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.566667,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": -0.046984,
+                "target_score": -0.22135,
+                "target_rank": 5,
+                "query_name": "Toluene",
+                "predicted_name": "Phenol"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.352396,
+                "target_score": 0.290919,
+                "target_rank": 2,
+                "query_name": "Aspirin",
+                "predicted_name": "Naproxen"
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.255556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.194707,
+                "target_score": 0.069018,
+                "target_rank": 2,
+                "query_name": "Toluene",
+                "predicted_name": "Benzene"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.377689,
+                "target_score": -0.084938,
+                "target_rank": 5,
+                "query_name": "Aspirin",
+                "predicted_name": "Naproxen"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.361276,
+                "target_score": -0.251118,
+                "target_rank": 15,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.42381,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.041219,
+                "target_score": -0.084938,
+                "target_rank": 5,
+                "query_name": "Aspirin",
+                "predicted_name": "Benzoic Acid"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID439260",
+                "predicted_score": -0.030172,
+                "target_score": -0.251118,
+                "target_rank": 14,
+                "query_name": "L-Leucine",
+                "predicted_name": "Norepinephrine"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "with_structural_constraints": {
+      "use_constraints": true,
+      "checkpoint": "artifacts/alignment/with_structural_constraints.pt",
+      "final_train_loss": 1.0917785167694092,
+      "final_components": {
+        "epoch": 500,
+        "info_structure_image": 0.5999689698219299,
+        "info_structure_description": 0.19115573167800903,
+        "info_structure_name": 0.21303412318229675,
+        "info_image_description": 0.5789566040039062,
+        "info_image_name": 0.48191094398498535,
+        "matching": 0.15224455147981644,
+        "constraints": 0.602651059627533,
+        "constraint_atom": 1.2301678657531738,
+        "constraint_bond": 1.0325357913970947,
+        "constraint_functional_group": 0.8064776659011841,
+        "constraint_scaffold": 0.74225252866745,
+        "constraint_attribute": 0.1277647167444229,
+        "constraint_scaffold_class": 0.026915064081549644,
+        "loss": 1.0917785167694092
+      },
+      "validation_retrieval": {
+        "structure->image": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "image->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->description": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "description->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->name": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.8333333134651184
+        },
+        "name->structure": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.8333333134651184
+        }
+      },
+      "test_retrieval": {
+        "structure->image": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "image->structure": {
+          "n": 3,
+          "top1": 0.6666666865348816,
+          "top3": 1.0,
+          "mrr": 0.8333333134651184
+        },
+        "structure->description": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "description->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "structure->name": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "name->structure": {
+          "n": 3,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "validation_retrieval_gallery28": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.470085,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.073042,
+                "target_score": 0.055796,
+                "target_rank": 3,
+                "query_name": "Caffeine",
+                "predicted_name": "Theophylline"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.216919,
+                "target_score": -0.162603,
+                "target_rank": 13,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.27037,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID439260",
+                "predicted_score": 0.116547,
+                "target_score": 0.055796,
+                "target_rank": 5,
+                "query_name": "Caffeine",
+                "predicted_name": "Norepinephrine"
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.310456,
+                "target_score": 0.297441,
+                "target_rank": 2,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5793",
+                "predicted_score": 0.338119,
+                "target_score": -0.162603,
+                "target_rank": 9,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "D-Glucose"
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.277778,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.119743,
+                "target_score": -0.096624,
+                "target_rank": 4,
+                "query_name": "Caffeine",
+                "predicted_name": "Paraxanthine"
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.273255,
+                "target_score": -0.171853,
+                "target_rank": 4,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.23584,
+                "target_score": 0.125561,
+                "target_rank": 3,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.388889,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": -0.096051,
+                "target_score": -0.096624,
+                "target_rank": 2,
+                "query_name": "Caffeine",
+                "predicted_name": "Naproxen"
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID3672",
+                "predicted_score": -0.074105,
+                "target_score": -0.171853,
+                "target_rank": 3,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Ibuprofen, (+-)-"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.217236,
+                "target_score": 0.125561,
+                "target_rank": 3,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.249206,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.130471,
+                "target_score": -0.059475,
+                "target_rank": 5,
+                "query_name": "Caffeine",
+                "predicted_name": "Theobromine"
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.310915,
+                "target_score": 0.226551,
+                "target_rank": 2,
+                "query_name": "Salicylic Acid",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.232944,
+                "target_score": -0.327351,
+                "target_rank": 21,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.468254,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": -0.055688,
+                "target_score": -0.059475,
+                "target_rank": 3,
+                "query_name": "Caffeine",
+                "predicted_name": "Theobromine"
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": -0.17164,
+                "target_score": -0.327351,
+                "target_rank": 14,
+                "query_name": "L-Isoleucine",
+                "predicted_name": "Benzene"
+              }
+            ]
+          }
+        }
+      },
+      "test_retrieval_gallery28": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.319444,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": 0.009651,
+                "target_score": -0.118768,
+                "target_rank": 8,
+                "query_name": "Toluene",
+                "predicted_name": "Aniline"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID338",
+                "predicted_score": 0.247547,
+                "target_score": 0.198298,
+                "target_rank": 3,
+                "query_name": "Aspirin",
+                "predicted_name": "Salicylic Acid"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.294645,
+                "target_score": 0.232795,
+                "target_rank": 2,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.314815,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.335727,
+                "target_score": -0.118768,
+                "target_rank": 9,
+                "query_name": "Toluene",
+                "predicted_name": "Benzene"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.274182,
+                "target_score": 0.198298,
+                "target_rank": 3,
+                "query_name": "Aspirin",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.257214,
+                "target_score": 0.232795,
+                "target_rank": 2,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 1.0,
+            "mrr": 0.261905,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": -0.032311,
+                "target_score": -0.209806,
+                "target_rank": 7,
+                "query_name": "Toluene",
+                "predicted_name": "Aniline"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.207465,
+                "target_score": -0.236614,
+                "target_rank": 7,
+                "query_name": "Aspirin",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.300978,
+                "target_score": 0.20088,
+                "target_rank": 2,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 1.0,
+            "mrr": 0.269841,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID5816",
+                "predicted_score": -0.103327,
+                "target_score": -0.209806,
+                "target_rank": 6,
+                "query_name": "Toluene",
+                "predicted_name": "Epinephrine"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.025093,
+                "target_score": -0.236614,
+                "target_rank": 7,
+                "query_name": "Aspirin",
+                "predicted_name": "Naproxen"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.243623,
+                "target_score": 0.20088,
+                "target_rank": 2,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.174747,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": -0.02222,
+                "target_score": -0.08687,
+                "target_rank": 3,
+                "query_name": "Toluene",
+                "predicted_name": "Aniline"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.232017,
+                "target_score": -0.262258,
+                "target_rank": 11,
+                "query_name": "Aspirin",
+                "predicted_name": "Methyl Salicylate"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.301261,
+                "target_score": -0.228788,
+                "target_rank": 10,
+                "query_name": "L-Leucine",
+                "predicted_name": "L-Valine"
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 1.0,
+            "mrr": 0.181481,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": 0.00335,
+                "target_score": -0.086869,
+                "target_rank": 3,
+                "query_name": "Toluene",
+                "predicted_name": "Aniline"
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID3825",
+                "predicted_score": -0.188255,
+                "target_score": -0.262258,
+                "target_rank": 9,
+                "query_name": "Aspirin",
+                "predicted_name": "Ketoprofen"
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID2519",
+                "predicted_score": -0.052989,
+                "target_score": -0.228788,
+                "target_rank": 10,
+                "query_name": "L-Leucine",
+                "predicted_name": "Caffeine"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Train: 22 entities. Validation: 3 entities. Test: 3 entities. Metrics are smoke-level and not a reliable effect-size estimate.",
+    "Both variants initialize from the same pretrained graph encoder and the same seed; the only training difference is the structural-constraint module.",
+    "Whole-molecule-only checkpoint is retained for downstream ablation.",
+    "Reported Recall@1/@5/@10 use a 28-entity candidate gallery and val/test queries only; the correct candidate is the same entity's other modality. The gallery includes training entities, so this is a retrieval-index evaluation, not a closed-world split metric."
+  ]
+}

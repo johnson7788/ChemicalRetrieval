@@ -1,0 +1,802 @@
+{
+  "name": "chemretrieval-prototype-v1",
+  "generated_at": "2026-12-24T02:14:34Z",
+  "config": {
+    "name": "chemretrieval-prototype-v1",
+    "version": 1,
+    "seed": 42,
+    "candidate_corpus": {
+      "source": "data/sample",
+      "scope": "all 28 entities (unsupervised retrieval; no learned parameters)",
+      "exclude_query_entity_from_ranking": true
+    },
+    "exact": {
+      "queries_per_entity": 2,
+      "top_k": 10,
+      "query_generation": "canonical SMILES + one randomized non-canonical SMILES"
+    },
+    "similarity": {
+      "top_k": [
+        1,
+        5,
+        10
+      ],
+      "relevance": "same Bemis-Murcko scaffold (not the fingerprint's own threshold)",
+      "exclude_self": true,
+      "skip_queries_without_relevant": true
+    },
+    "substructure": {
+      "query_kind": "smarts",
+      "top_k": 100,
+      "queries": [
+        "c1ccccc1",
+        "C(=O)O",
+        "Oc1ccccc1",
+        "[NX3;H2]",
+        "O=c1[nX3]c(=O)c2[nX3]cnc2[nX3]1",
+        "C1CCOCC1"
+      ]
+    },
+    "invalid_inputs": {
+      "exact": [
+        "",
+        "not-a-molecule",
+        "C1CC",
+        "C(C)(C)(C)(C)(C)C"
+      ],
+      "similarity": [
+        "",
+        "not-a-molecule",
+        "C1CC"
+      ],
+      "substructure": [
+        "",
+        "C1CC",
+        "[not-an-atom]"
+      ]
+    }
+  },
+  "dataset": {
+    "path": "data/sample",
+    "entity_count": 28,
+    "metadata": {
+      "name": "chemretrieval-pubchem-seed",
+      "description": "Small curated PubChem seed; not a full database snapshot.",
+      "retrieved_at": "2026-12-24T02:02:45Z",
+      "query_names": [
+        "aspirin",
+        "salicylic acid",
+        "methyl salicylate",
+        "benzoic acid",
+        "benzaldehyde",
+        "benzene",
+        "toluene",
+        "phenol",
+        "aniline",
+        "nitrobenzene",
+        "caffeine",
+        "theobromine",
+        "theophylline",
+        "paraxanthine",
+        "ibuprofen",
+        "naproxen",
+        "ketoprofen",
+        "flurbiprofen",
+        "dopamine",
+        "norepinephrine",
+        "epinephrine",
+        "tyramine",
+        "leucine",
+        "isoleucine",
+        "valine",
+        "alanine",
+        "glycine",
+        "glucose"
+      ],
+      "failures": [],
+      "sources": [
+        "PubChem PUG-REST",
+        "PubChem PUG-View"
+      ],
+      "license_note": "PubChem data are NCBI/NLM public data; preserve per-record attribution.",
+      "image_size": "300x300"
+    },
+    "coverage": {
+      "entity_count": 28,
+      "modality_records": 140,
+      "reaction_count": 0,
+      "modality_coverage": {
+        "description": {
+          "records": 28,
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "image": {
+          "records": 28,
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "name": {
+          "records": 56,
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "property": {
+          "records": 0,
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "reaction": {
+          "records": 0,
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "structure": {
+          "records": 28,
+          "entities": 28,
+          "fraction": 1.0
+        }
+      },
+      "modality_pair_coverage": {
+        "description+image": {
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "description+name": {
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "description+property": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "description+reaction": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "description+structure": {
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "image+name": {
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "image+property": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "image+reaction": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "image+structure": {
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "name+property": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "name+reaction": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "name+structure": {
+          "entities": 28,
+          "fraction": 1.0
+        },
+        "property+reaction": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "property+structure": {
+          "entities": 0,
+          "fraction": 0.0
+        },
+        "reaction+structure": {
+          "entities": 0,
+          "fraction": 0.0
+        }
+      }
+    },
+    "scaffold_count": 7
+  },
+  "baseline": {
+    "name": "Morgan fingerprint + Tanimoto",
+    "config": {
+      "radius": 2,
+      "n_bits": 2048,
+      "include_chirality": true
+    },
+    "neural_model": null,
+    "note": "Unsupervised deterministic baseline; no trained weights."
+  },
+  "index_build_ms": 4.703,
+  "index_sizes": {
+    "entities_indexed": 28,
+    "exact_index_entries": 28,
+    "substructure_molecules": 28,
+    "fingerprint_matrix_shape": [
+      28,
+      2048
+    ],
+    "fingerprint_bytes": 229376
+  },
+  "exact": {
+    "n_queries": 56,
+    "top_k": 10,
+    "top1_accuracy": 1.0,
+    "mrr": 1.0,
+    "hit_rate@10": 1.0,
+    "errors": [],
+    "latency": {
+      "mean_ms": 0.154,
+      "median_ms": 0.146,
+      "p95_ms": 0.254
+    }
+  },
+  "similarity_scaffold": {
+    "n_queries": 24,
+    "n_skipped_no_relevant": 4,
+    "skipped_entity_ids": [
+      "pubchem:CID156391",
+      "pubchem:CID3825",
+      "pubchem:CID3394",
+      "pubchem:CID5793"
+    ],
+    "n_errors": 0,
+    "mrr": 0.963542,
+    "hit@1": 0.958333,
+    "recall@1": 0.149306,
+    "recall@5": 0.568452,
+    "recall@10": 0.726191,
+    "worst_queries": [
+      {
+        "entity_id": "pubchem:CID3672",
+        "name": "Ibuprofen, (+-)-",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 0.125,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.214286
+      },
+      {
+        "entity_id": "pubchem:CID2244",
+        "name": "Aspirin",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.285714,
+        "recall@10": 0.5
+      },
+      {
+        "entity_id": "pubchem:CID4133",
+        "name": "Methyl Salicylate",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.357143,
+        "recall@10": 0.5
+      },
+      {
+        "entity_id": "pubchem:CID439260",
+        "name": "Norepinephrine",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.285714,
+        "recall@10": 0.5
+      },
+      {
+        "entity_id": "pubchem:CID5816",
+        "name": "Epinephrine",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.285714,
+        "recall@10": 0.5
+      }
+    ],
+    "latency": {
+      "mean_ms": 0.163,
+      "median_ms": 0.159,
+      "p95_ms": 0.232
+    }
+  },
+  "similarity_per_query": [
+    {
+      "entity_id": "pubchem:CID2244",
+      "name": "Aspirin",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.285714,
+      "recall@10": 0.5
+    },
+    {
+      "entity_id": "pubchem:CID338",
+      "name": "Salicylic Acid",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.571429
+    },
+    {
+      "entity_id": "pubchem:CID4133",
+      "name": "Methyl Salicylate",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.5
+    },
+    {
+      "entity_id": "pubchem:CID243",
+      "name": "Benzoic Acid",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.285714,
+      "recall@10": 0.571429
+    },
+    {
+      "entity_id": "pubchem:CID240",
+      "name": "Benzaldehyde",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.642857
+    },
+    {
+      "entity_id": "pubchem:CID241",
+      "name": "Benzene",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.571429
+    },
+    {
+      "entity_id": "pubchem:CID1140",
+      "name": "Toluene",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.642857
+    },
+    {
+      "entity_id": "pubchem:CID996",
+      "name": "Phenol",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.714286
+    },
+    {
+      "entity_id": "pubchem:CID6115",
+      "name": "Aniline",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.642857
+    },
+    {
+      "entity_id": "pubchem:CID7416",
+      "name": "Nitrobenzene",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.642857
+    },
+    {
+      "entity_id": "pubchem:CID2519",
+      "name": "Caffeine",
+      "scaffold": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+      "n_relevant": 3,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID5429",
+      "name": "Theobromine",
+      "scaffold": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+      "n_relevant": 3,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID2153",
+      "name": "Theophylline",
+      "scaffold": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+      "n_relevant": 3,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID4687",
+      "name": "Paraxanthine",
+      "scaffold": "O=c1[nH]c(=O)c2[nH]cnc2[nH]1",
+      "n_relevant": 3,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID3672",
+      "name": "Ibuprofen, (+-)-",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 0.125,
+      "hit@1": 0.0,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.214286
+    },
+    {
+      "entity_id": "pubchem:CID681",
+      "name": "Dopamine",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.571429
+    },
+    {
+      "entity_id": "pubchem:CID439260",
+      "name": "Norepinephrine",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.285714,
+      "recall@10": 0.5
+    },
+    {
+      "entity_id": "pubchem:CID5816",
+      "name": "Epinephrine",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.285714,
+      "recall@10": 0.5
+    },
+    {
+      "entity_id": "pubchem:CID5610",
+      "name": "Tyramine",
+      "scaffold": "c1ccccc1",
+      "n_relevant": 14,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.285714,
+      "recall@10": 0.642857
+    },
+    {
+      "entity_id": "pubchem:CID6106",
+      "name": "L-Leucine",
+      "scaffold": "__ACYCLIC__",
+      "n_relevant": 4,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.25,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID6306",
+      "name": "L-Isoleucine",
+      "scaffold": "__ACYCLIC__",
+      "n_relevant": 4,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.25,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID6287",
+      "name": "L-Valine",
+      "scaffold": "__ACYCLIC__",
+      "n_relevant": 4,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.25,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID5950",
+      "name": "L-Alanine",
+      "scaffold": "__ACYCLIC__",
+      "n_relevant": 4,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.25,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    },
+    {
+      "entity_id": "pubchem:CID750",
+      "name": "Glycine",
+      "scaffold": "__ACYCLIC__",
+      "n_relevant": 4,
+      "self_in_ranking": false,
+      "mrr": 1.0,
+      "hit@1": 1.0,
+      "recall@1": 0.25,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    }
+  ],
+  "substructure": {
+    "n_queries": 6,
+    "all_queries_valid": true,
+    "set_match_rate": 1.0,
+    "n_errors": 0,
+    "per_query": [
+      {
+        "query": "c1ccccc1",
+        "valid_smarts": true,
+        "n_expected": 18,
+        "n_returned": 18,
+        "set_equal": true,
+        "recall@10": 0.555556,
+        "errors": []
+      },
+      {
+        "query": "C(=O)O",
+        "valid_smarts": true,
+        "n_expected": 13,
+        "n_returned": 13,
+        "set_equal": true,
+        "recall@10": 0.769231,
+        "errors": []
+      },
+      {
+        "query": "Oc1ccccc1",
+        "valid_smarts": true,
+        "n_expected": 9,
+        "n_returned": 9,
+        "set_equal": true,
+        "recall@10": 1.0,
+        "errors": []
+      },
+      {
+        "query": "[NX3;H2]",
+        "valid_smarts": true,
+        "n_expected": 9,
+        "n_returned": 9,
+        "set_equal": true,
+        "recall@10": 1.0,
+        "errors": []
+      },
+      {
+        "query": "O=c1[nX3]c(=O)c2[nX3]cnc2[nX3]1",
+        "valid_smarts": true,
+        "n_expected": 4,
+        "n_returned": 4,
+        "set_equal": true,
+        "recall@10": 1.0,
+        "errors": []
+      },
+      {
+        "query": "C1CCOCC1",
+        "valid_smarts": true,
+        "n_expected": 1,
+        "n_returned": 1,
+        "set_equal": true,
+        "recall@10": 1.0,
+        "errors": []
+      }
+    ],
+    "latency": {
+      "mean_ms": 0.081,
+      "median_ms": 0.072,
+      "p95_ms": 0.143
+    }
+  },
+  "invalid_input": {
+    "n_tests": 10,
+    "n_passed": 10,
+    "pass_rate": 1.0,
+    "results": [
+      {
+        "mode": "exact",
+        "query": "",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "exact",
+        "query": "not-a-molecule",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "exact",
+        "query": "C1CC",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "exact",
+        "query": "C(C)(C)(C)(C)(C)C",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "similarity",
+        "query": "",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "similarity",
+        "query": "not-a-molecule",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "similarity",
+        "query": "C1CC",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMILES"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "substructure",
+        "query": "",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMARTS"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "substructure",
+        "query": "C1CC",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMARTS"
+        ],
+        "returned_results": 0,
+        "passed": true
+      },
+      {
+        "mode": "substructure",
+        "query": "[not-an-atom]",
+        "raised_exception": null,
+        "error_codes": [
+          "INVALID_SMARTS"
+        ],
+        "returned_results": 0,
+        "passed": true
+      }
+    ]
+  },
+  "vector_index_smoke": {
+    "backend": "faiss",
+    "dimension": 64,
+    "top1_id": "pubchem:CID2244",
+    "top1_is_index_row_0": true
+  },
+  "overall": {
+    "status": "baseline complete; unified neural model not evaluated",
+    "n_entities": 28,
+    "notes": [
+      "Exact-match queries include randomized SMILES; canonicalization is tested.",
+      "Similarity relevance is same Murcko scaffold, independent of Tanimoto.",
+      "Substructure expected sets are computed directly with RDKit graph matching.",
+      "These metrics validate the baseline pipeline, not a trained ChemRetrieval-FM."
+    ]
+  }
+}

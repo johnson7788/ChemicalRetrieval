@@ -1,0 +1,21 @@
+{
+  "name": "v4-independent-relevance-audit-v1",
+  "rich_records": 10000,
+  "n_with_assay_rows": 6758,
+  "n_with_active_samples": 5005,
+  "n_active_assay_samples": 13096,
+  "n_unique_aids": 4351,
+  "n_aids_with_ge2_active": 1294,
+  "n_active_link_pairs": 292977,
+  "outcome_count_totals": {
+    "Inactive": 3332649,
+    "Unspecified": 568684,
+    "Active": 307452,
+    "Inconclusive": 455772,
+    "Probe": 2
+  },
+  "val_active_queries": 462,
+  "val_usable_queries": 400,
+  "availability_gap": "no per-molecule per-assay outcome table: outcome_counts are aggregate; active_assay_samples only lists active rows (aid,assay_name); no inactive labels per assay, no assay summary structure for inactive",
+  "conclusion": "cannot construct a full independent gold retrieval benchmark from local summaries; recorded gap; weak same-active-assay link diagnostic only"
+}

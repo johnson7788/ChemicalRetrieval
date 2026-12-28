@@ -1,0 +1,97 @@
+{
+  "name": "scale-gine-supervised-v1",
+  "args": {
+    "scope": "entity_level",
+    "seed": 42,
+    "epochs": 5,
+    "init": "random",
+    "lr": 0.0003,
+    "anchors": 256,
+    "temperature": 0.1,
+    "sampling": "group",
+    "out": "artifacts/scale_gine_super_random",
+    "report": "reports/scale_gine_super_random_entity_level_seed42.json"
+  },
+  "train": {
+    "groups_ge2": 4663,
+    "examples_in_groups_ge2": 69164,
+    "steps_per_epoch": 135,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 2.613713315681175,
+        "seconds": 5.3
+      },
+      {
+        "epoch": 2,
+        "loss": 1.3320116184375905,
+        "seconds": 5.4
+      },
+      {
+        "epoch": 3,
+        "loss": 1.0550596007594355,
+        "seconds": 5.0
+      },
+      {
+        "epoch": 4,
+        "loss": 0.8863492223951551,
+        "seconds": 5.6
+      },
+      {
+        "epoch": 5,
+        "loss": 0.7825301969492877,
+        "seconds": 6.4
+      }
+    ]
+  },
+  "val": {
+    "split": "entity_level",
+    "query_count": 10000,
+    "eligible_query_count": 8770,
+    "excluded_no_same_scaffold_candidate": 1230,
+    "n_relevant_total": 65979167,
+    "mean_relevant_per_query": 7523.28,
+    "candidate_gallery_size": 100000,
+    "labels": "same Bemis-Murcko scaffold; query itself excluded",
+    "hit@1": 0.905245,
+    "hit@5": 0.967389,
+    "hit@10": 0.977309,
+    "mrr@10": 0.931513,
+    "micro_recall@10": 0.00103275,
+    "bootstrap_ci_95": {
+      "hit@1": {
+        "mean": 0.905245,
+        "ci_low": 0.898974,
+        "ci_high": 0.910949,
+        "n": 8770,
+        "n_resamples": 1000,
+        "seed": 20261224
+      },
+      "hit@5": {
+        "mean": 0.967389,
+        "ci_low": 0.963395,
+        "ci_high": 0.970812,
+        "n": 8770,
+        "n_resamples": 1000,
+        "seed": 20261224
+      },
+      "hit@10": {
+        "mean": 0.977309,
+        "ci_low": 0.973885,
+        "ci_high": 0.980162,
+        "n": 8770,
+        "n_resamples": 1000,
+        "seed": 20261224
+      },
+      "mrr@10": {
+        "mean": 0.931514,
+        "ci_low": 0.926635,
+        "ci_high": 0.935747,
+        "n": 8770,
+        "n_resamples": 1000,
+        "seed": 20261224
+      }
+    }
+  },
+  "checkpoint": "artifacts/scale_gine_super_random/entity_level_random_seed42_e5_lr0.0003_T0.1.pt"
+}

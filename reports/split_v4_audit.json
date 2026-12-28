@@ -1,0 +1,152 @@
+{
+  "name": "split-v4-audit-v1",
+  "created_at": "2026-12-25T09:22:35Z",
+  "grouping": "union-find: same Bemis-Murcko scaffold OR same InChIKey first block (connectivity)",
+  "group_cap": 500,
+  "summary": {
+    "train": {
+      "n_entities": 79961,
+      "n_scaffolds": 11948,
+      "n_groups": 11920,
+      "max_scaffold_group_size": 19791,
+      "max_scaffold_group_share": 0.2475,
+      "max_union_group_size": 19791,
+      "max_union_group_share": 0.2475,
+      "top_scaffolds": [
+        [
+          "__ACYCLIC__",
+          19791
+        ],
+        [
+          "c1ccccc1",
+          16101
+        ],
+        [
+          "c1ccc2ccccc2c1",
+          1177
+        ],
+        [
+          "C1CCCCC1",
+          892
+        ],
+        [
+          "c1ncncn1",
+          871
+        ]
+      ]
+    },
+    "val": {
+      "n_entities": 10000,
+      "n_scaffolds": 3184,
+      "n_groups": 3176,
+      "max_scaffold_group_size": 304,
+      "max_scaffold_group_share": 0.0304,
+      "max_union_group_size": 304,
+      "max_union_group_share": 0.0304,
+      "top_scaffolds": [
+        [
+          "O=C(c1ccccc1)c1ccccc1",
+          304
+        ],
+        [
+          "O=C1C=C2CCC3C4CCCC4CCC3C2CC1",
+          268
+        ],
+        [
+          "C1C2CC3CC1CC(C2)C3",
+          233
+        ],
+        [
+          "c1ccc2c(c1)Cc1ccccc1-2",
+          216
+        ],
+        [
+          "c1ccc2c(c1)oc1ccccc12",
+          176
+        ]
+      ]
+    },
+    "test": {
+      "n_entities": 10039,
+      "n_scaffolds": 2946,
+      "n_groups": 2934,
+      "max_scaffold_group_size": 373,
+      "max_scaffold_group_share": 0.0372,
+      "max_union_group_size": 375,
+      "max_union_group_share": 0.0374,
+      "top_scaffolds": [
+        [
+          "O=C1CC(=O)NC(=O)N1",
+          373
+        ],
+        [
+          "c1ccoc1",
+          366
+        ],
+        [
+          "C1CCOCC1",
+          327
+        ],
+        [
+          "c1ccc(Nc2ccccc2)cc1",
+          221
+        ],
+        [
+          "O=C1C=CC2C(=C1)CCC1C3CCCC3CCC21",
+          212
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "train_val": {
+      "shared_entities": 0,
+      "shared_scaffolds": 0,
+      "shared_connectivity_blocks": 0,
+      "shared_union_groups": 0
+    },
+    "train_test": {
+      "shared_entities": 0,
+      "shared_scaffolds": 0,
+      "shared_connectivity_blocks": 0,
+      "shared_union_groups": 0
+    },
+    "val_test": {
+      "shared_entities": 0,
+      "shared_scaffolds": 0,
+      "shared_connectivity_blocks": 0,
+      "shared_union_groups": 0
+    }
+  },
+  "near_neighbor": {
+    "val": {
+      "n": 10000,
+      "median": 0.56,
+      "p90": 0.7606,
+      "max": 1.0,
+      "n_ge_0.9": 347,
+      "n_ge_0.8": 724,
+      "n_ge_0.7": 1865
+    },
+    "test": {
+      "n": 10039,
+      "median": 0.551,
+      "p90": 0.75,
+      "max": 1.0,
+      "n_ge_0.9": 304,
+      "n_ge_0.8": 670,
+      "n_ge_0.7": 1637
+    }
+  },
+  "old_scaffold_split": {
+    "val_n": 16101,
+    "test_n": 9322,
+    "old_val_unique_scaffolds": 1,
+    "old_val_is_single_scaffold": true
+  },
+  "notes": [
+    "old splits.json untouched; new file has scaffold_split_v4; entity_split copied unchanged for separate entity-level protocol",
+    "splits grouped by scaffold union InChIKey first block eliminates the 6 charge-state connectivity pairs across sets",
+    "large groups >500 entities (e.g. acyclic 19791, benzene 16101) are train-only so val/test are not dominated by one scaffold"
+  ]
+}

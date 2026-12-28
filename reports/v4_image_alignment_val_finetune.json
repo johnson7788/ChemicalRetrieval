@@ -1,0 +1,50 @@
+{
+  "name": "v4-image-alignment-val-v1",
+  "mode": "finetune",
+  "seed": 42,
+  "epochs": 5,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.895751353282078,
+      "seconds": 55.1
+    },
+    {
+      "epoch": 2,
+      "loss": 1.5416427966515729,
+      "seconds": 56.5
+    },
+    {
+      "epoch": 3,
+      "loss": 1.260314463050502,
+      "seconds": 54.5
+    },
+    {
+      "epoch": 4,
+      "loss": 1.114040828529437,
+      "seconds": 52.4
+    },
+    {
+      "epoch": 5,
+      "loss": 1.0212677686837068,
+      "seconds": 50.7
+    }
+  ],
+  "val": {
+    "structure_to_image": {
+      "hit@1": 0.1326,
+      "hit@5": 0.3303,
+      "hit@10": 0.437,
+      "mrr@10": 0.2179,
+      "n": 10000
+    },
+    "image_to_structure": {
+      "hit@1": 0.1168,
+      "hit@5": 0.3031,
+      "hit@10": 0.4052,
+      "mrr@10": 0.1969,
+      "n": 10000
+    }
+  },
+  "checkpoint": "artifacts/v4_image_alignment/finetune_seed42.pt"
+}

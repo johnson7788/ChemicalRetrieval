@@ -1,0 +1,93 @@
+{
+  "name": "v4-joint-multimodal-val-v1",
+  "tag": "joint_anchor5",
+  "epochs": 3,
+  "supcon_weight": 0.0,
+  "anchor_weight": 5.0,
+  "before": {
+    "structure_to_image": {
+      "hit@1": 0.1326,
+      "hit@5": 0.3303,
+      "hit@10": 0.437,
+      "mrr@10": 0.2179,
+      "n": 10000
+    },
+    "structure_to_name": {
+      "hit@1": 0.0021,
+      "hit@5": 0.0086,
+      "hit@10": 0.0161,
+      "mrr@10": 0.0055,
+      "n": 10000
+    },
+    "image_to_structure": {
+      "hit@1": 0.1168,
+      "hit@5": 0.3031,
+      "hit@10": 0.4052,
+      "mrr@10": 0.1969,
+      "n": 10000
+    },
+    "name_to_structure": {
+      "hit@1": 0.0021,
+      "hit@5": 0.0079,
+      "hit@10": 0.0149,
+      "mrr@10": 0.005,
+      "n": 10000
+    },
+    "structure_to_structure_scaffold": {
+      "hit@1": 0.6217,
+      "hit@5": 0.7922
+    }
+  },
+  "after": {
+    "structure_to_image": {
+      "hit@1": 0.0582,
+      "hit@5": 0.1823,
+      "hit@10": 0.2671,
+      "mrr@10": 0.1124,
+      "n": 10000
+    },
+    "structure_to_name": {
+      "hit@1": 0.0671,
+      "hit@5": 0.1933,
+      "hit@10": 0.2699,
+      "mrr@10": 0.1214,
+      "n": 10000
+    },
+    "image_to_structure": {
+      "hit@1": 0.0588,
+      "hit@5": 0.1754,
+      "hit@10": 0.2527,
+      "mrr@10": 0.1087,
+      "n": 10000
+    },
+    "name_to_structure": {
+      "hit@1": 0.0889,
+      "hit@5": 0.2482,
+      "hit@10": 0.3401,
+      "mrr@10": 0.1566,
+      "n": 10000
+    },
+    "structure_to_structure_scaffold": {
+      "hit@1": 0.7542,
+      "hit@5": 0.8908
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 6.095013120371824,
+      "seconds": 26.5
+    },
+    {
+      "epoch": 2,
+      "loss": 4.870629583954051,
+      "seconds": 27.0
+    },
+    {
+      "epoch": 3,
+      "loss": 4.4159612898614,
+      "seconds": 26.6
+    }
+  ],
+  "checkpoint": "artifacts/v4_joint_multimodal/joint_anchor5_seed42.pt"
+}

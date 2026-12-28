@@ -1,0 +1,59 @@
+{
+  "name": "v4-b3-style-resolution-eval-v1",
+  "subset_n": 1000,
+  "seed": 20261225,
+  "split": "scaffold_split_v4.val subset (sample of image_to_structure_val)",
+  "external_images": "not available (data/sample/images is same RDKit generator; not independent)",
+  "variants": {
+    "original_160": {
+      "frozen": {
+        "hit@1_exact": 0.001,
+        "hit@5_exact": 0.006
+      },
+      "finetune": {
+        "hit@1_exact": 0.115,
+        "hit@5_exact": 0.28
+      }
+    },
+    "rdkit_default_160": {
+      "frozen": {
+        "hit@1_exact": 0.001,
+        "hit@5_exact": 0.006
+      },
+      "finetune": {
+        "hit@1_exact": 0.115,
+        "hit@5_exact": 0.28
+      }
+    },
+    "rdkit_default_128": {
+      "frozen": {
+        "hit@1_exact": 0.0,
+        "hit@5_exact": 0.003
+      },
+      "finetune": {
+        "hit@1_exact": 0.0,
+        "hit@5_exact": 0.0
+      }
+    },
+    "rdkit_default_64": {
+      "frozen": {
+        "hit@1_exact": 0.0,
+        "hit@5_exact": 0.001
+      },
+      "finetune": {
+        "hit@1_exact": 0.0,
+        "hit@5_exact": 0.0
+      }
+    },
+    "rdkit_bw_thick_128": {
+      "frozen": {
+        "hit@1_exact": 0.0,
+        "hit@5_exact": 0.0
+      },
+      "finetune": {
+        "hit@1_exact": 0.0,
+        "hit@5_exact": 0.0
+      }
+    }
+  }
+}

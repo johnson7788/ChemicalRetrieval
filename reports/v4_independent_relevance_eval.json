@@ -1,0 +1,32 @@
+{
+  "name": "v4-weak-active-assay-link-val-v1",
+  "queries": 400,
+  "candidate_pool": "5005 active-rich entities; positive = shares >=1 active assay; self excluded",
+  "metrics": {
+    "gine_sup": {
+      "n": 400,
+      "hit@1": 0.165,
+      "hit@5": 0.3175,
+      "hit@10": 0.3725,
+      "mrr@10": 0.2272,
+      "mean_positives": 84.43
+    },
+    "b3_finetune": {
+      "n": 400,
+      "hit@1": 0.16,
+      "hit@5": 0.34,
+      "hit@10": 0.4075,
+      "mrr@10": 0.2337,
+      "mean_positives": 84.43
+    },
+    "morgan": {
+      "n": 400,
+      "hit@1": 0.1575,
+      "hit@5": 0.365,
+      "hit@10": 0.46,
+      "mrr@10": 0.2397,
+      "mean_positives": 84.43
+    }
+  },
+  "caveat": "weak active-only link diagnostic, not a complete activity-retrieval benchmark"
+}

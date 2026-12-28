@@ -1,0 +1,39 @@
+{
+  "name": "v4-gine-super-test-v1",
+  "seeds": [
+    {
+      "seed": 42,
+      "eligible_query_count": 8019,
+      "hit@1": 0.887517,
+      "hit@5": 0.963587,
+      "hit@10": 0.97481,
+      "mrr@10": 0.919792
+    },
+    {
+      "seed": 43,
+      "eligible_query_count": 8019,
+      "hit@1": 0.87779,
+      "hit@5": 0.959596,
+      "hit@10": 0.974685,
+      "mrr@10": 0.91346
+    },
+    {
+      "seed": 44,
+      "eligible_query_count": 8019,
+      "hit@1": 0.879287,
+      "hit@5": 0.958099,
+      "hit@10": 0.972191,
+      "mrr@10": 0.913369
+    }
+  ],
+  "hit@1_mean": 0.881531,
+  "hit@1_sd": 0.005238,
+  "morgan_test_hit@1": 0.717671,
+  "protocol": "reports/v4_evaluation_protocol.json",
+  "hit@5": 0.960427,
+  "hit@10": 0.973895,
+  "mrr@10": 0.91554,
+  "hit@5_sd": 0.002837,
+  "hit@10_sd": 0.001477,
+  "mrr@10_sd": 0.003682
+}

@@ -1,0 +1,125 @@
+{
+  "name": "v4-image-alignment-val-v1",
+  "mode": "frozen",
+  "seed": 42,
+  "epochs": 20,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 5.831048681477832,
+      "seconds": 17.5
+    },
+    {
+      "epoch": 2,
+      "loss": 5.270186782642535,
+      "seconds": 14.4
+    },
+    {
+      "epoch": 3,
+      "loss": 5.027042616704467,
+      "seconds": 13.4
+    },
+    {
+      "epoch": 4,
+      "loss": 4.827668086738344,
+      "seconds": 13.9
+    },
+    {
+      "epoch": 5,
+      "loss": 4.688249420967831,
+      "seconds": 13.8
+    },
+    {
+      "epoch": 6,
+      "loss": 4.614117528222929,
+      "seconds": 14.1
+    },
+    {
+      "epoch": 7,
+      "loss": 4.518326571033259,
+      "seconds": 13.1
+    },
+    {
+      "epoch": 8,
+      "loss": 4.443641812938034,
+      "seconds": 12.8
+    },
+    {
+      "epoch": 9,
+      "loss": 4.38409105228011,
+      "seconds": 13.8
+    },
+    {
+      "epoch": 10,
+      "loss": 4.3456827516009096,
+      "seconds": 13.3
+    },
+    {
+      "epoch": 11,
+      "loss": 4.303184624690159,
+      "seconds": 13.4
+    },
+    {
+      "epoch": 12,
+      "loss": 4.242875806844918,
+      "seconds": 13.2
+    },
+    {
+      "epoch": 13,
+      "loss": 4.201645389483993,
+      "seconds": 12.2
+    },
+    {
+      "epoch": 14,
+      "loss": 4.155515336686639,
+      "seconds": 12.7
+    },
+    {
+      "epoch": 15,
+      "loss": 4.117933572477596,
+      "seconds": 12.9
+    },
+    {
+      "epoch": 16,
+      "loss": 4.098309050699708,
+      "seconds": 13.4
+    },
+    {
+      "epoch": 17,
+      "loss": 4.058707478699411,
+      "seconds": 14.5
+    },
+    {
+      "epoch": 18,
+      "loss": 4.037994898048935,
+      "seconds": 18.3
+    },
+    {
+      "epoch": 19,
+      "loss": 4.009335469288431,
+      "seconds": 15.6
+    },
+    {
+      "epoch": 20,
+      "loss": 3.9827215504494444,
+      "seconds": 15.6
+    }
+  ],
+  "val": {
+    "structure_to_image": {
+      "hit@1": 0.0015,
+      "hit@5": 0.0057,
+      "hit@10": 0.0107,
+      "mrr@10": 0.0035,
+      "n": 10000
+    },
+    "image_to_structure": {
+      "hit@1": 0.0016,
+      "hit@5": 0.0084,
+      "hit@10": 0.015,
+      "mrr@10": 0.0046,
+      "n": 10000
+    }
+  },
+  "checkpoint": "artifacts/v4_image_alignment/frozen_seed42.pt"
+}

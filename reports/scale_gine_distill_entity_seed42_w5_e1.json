@@ -1,0 +1,43 @@
+{
+  "name": "scale-gine-tanimoto-distill-v1",
+  "args": {
+    "scope": "entity_level",
+    "seed": 42,
+    "epochs": 1,
+    "distill_weight": 5.0,
+    "lr": 0.0001,
+    "anchors": 256,
+    "temperature": 0.1,
+    "init": "artifacts/scale_gine_super/entity_level_pretrained_seed42_e5_lr0.0003_T0.1.pt",
+    "out": "/tmp/gine_distill",
+    "report": "/tmp/distill_e_1_w5.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sup_loss": 0.48664574645183706,
+      "distill_loss": 0.03536125203525579,
+      "seconds": 13.7
+    }
+  ],
+  "val_same_scaffold": {
+    "eligible_query_count": 8770,
+    "hit@1": 0.923147,
+    "hit@5": 0.972292,
+    "hit@10": 0.98073,
+    "mrr@10": 0.944525
+  },
+  "val_tanimoto_threshold": {
+    "0.7": {
+      "hit@1": 0.3306,
+      "hit@5": 0.4285,
+      "hit@10": 0.4506
+    },
+    "0.8": {
+      "hit@1": 0.1717,
+      "hit@5": 0.2182,
+      "hit@10": 0.227
+    }
+  },
+  "checkpoint": "/tmp/gine_distill/entity_level_seed42_w5.0_e1.pt"
+}

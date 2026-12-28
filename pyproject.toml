@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemretrieval"
+version = "0.1.0"
+description = "ChemRetrieval-FM prototype: multimodal chemical retrieval foundation"
+requires-python = ">=3.11"
+dependencies = [
+    "rdkit",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+train = ["torch"]
+index = ["faiss-cpu"]
+dev = ["pytest"]
+reaction = ["pyarrow>=14", "ord-schema>=0.10.2"]
+
+[project.scripts]
+chemretrieval = "chemretrieval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

@@ -1,0 +1,95 @@
+{
+  "name": "semantic-index-eval-v1",
+  "checkpoint": "artifacts/alignment/whole_molecule_only.pt",
+  "checkpoint_extra": {
+    "variant": "whole_molecule_only",
+    "epochs": 500
+  },
+  "backend": "faiss-cpu 1.16.1 IndexFlatIP; numpy fallback cross-check",
+  "embedding_seconds": 0.079,
+  "indexes": {
+    "structure": {
+      "backend": "faiss",
+      "dim": 96,
+      "gallery_size": 28,
+      "build_ms": 90.169,
+      "faiss_numpy_top5_set_agree": true
+    },
+    "image": {
+      "backend": "faiss",
+      "dim": 96,
+      "gallery_size": 28,
+      "build_ms": 0.487,
+      "faiss_numpy_top5_set_agree": true
+    },
+    "description": {
+      "backend": "faiss",
+      "dim": 96,
+      "gallery_size": 28,
+      "build_ms": 0.01,
+      "faiss_numpy_top5_set_agree": true
+    },
+    "name": {
+      "backend": "faiss",
+      "dim": 96,
+      "gallery_size": 28,
+      "build_ms": 0.004,
+      "faiss_numpy_top5_set_agree": true
+    }
+  },
+  "directions": {
+    "structure->image": {
+      "n_queries": 28,
+      "recall@1": 0.678571,
+      "recall@5": 0.964286,
+      "recall@10": 0.964286,
+      "mrr": 0.800956,
+      "latency_ms_mean": 0.0039
+    },
+    "image->structure": {
+      "n_queries": 28,
+      "recall@1": 0.642857,
+      "recall@5": 0.964286,
+      "recall@10": 0.964286,
+      "mrr": 0.772385,
+      "latency_ms_mean": 0.0037
+    },
+    "structure->description": {
+      "n_queries": 28,
+      "recall@1": 0.714286,
+      "recall@5": 0.964286,
+      "recall@10": 1.0,
+      "mrr": 0.816964,
+      "latency_ms_mean": 0.0036
+    },
+    "description->structure": {
+      "n_queries": 28,
+      "recall@1": 0.714286,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.825595,
+      "latency_ms_mean": 0.0038
+    },
+    "structure->name": {
+      "n_queries": 28,
+      "recall@1": 0.75,
+      "recall@5": 0.928571,
+      "recall@10": 0.928571,
+      "mrr": 0.812626,
+      "latency_ms_mean": 0.0036
+    },
+    "name->structure": {
+      "n_queries": 28,
+      "recall@1": 0.714286,
+      "recall@5": 0.928571,
+      "recall@10": 0.928571,
+      "mrr": 0.799531,
+      "latency_ms_mean": 0.0035
+    }
+  },
+  "notes": [
+    "All 28 entities are used as both queries and galleries for this index sanity evaluation; these are index mechanics, not held-out generalization.",
+    "Vectors are L2-normalized from the 500-epoch whole-molecule alignment checkpoint.",
+    "Exact hash index and substructure graph index results are in reports/prototype_benchmark.md."
+  ]
+}

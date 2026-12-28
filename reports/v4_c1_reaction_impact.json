@@ -1,0 +1,20 @@
+{
+  "name": "v4-c1-reaction-impact-v1",
+  "overlap": {
+    "n_ord_unique_molecules": 4350,
+    "n_in_100k": 518,
+    "frac_ord_in_100k": 0.1191,
+    "n_train_reactions": 50037,
+    "n_train_reactions_touching_100k": 21823,
+    "frac_train_touching_100k": 0.4361,
+    "n_train_unique_products": 1317
+  },
+  "same_scaffold_after_reaction_training": {
+    "hit@1": 0.723,
+    "hit@5": 0.8569,
+    "hit@10": 0.8951,
+    "mrr@10": 0.7808,
+    "n": 7791
+  },
+  "gine_sup_before_hit@1": 0.8777
+}

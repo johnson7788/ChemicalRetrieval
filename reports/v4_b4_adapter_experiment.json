@@ -1,0 +1,46 @@
+{
+  "name": "v4-b4-adapter-attempt-v1",
+  "base_guard_same_scaffold_hit1": 0.8777,
+  "note": "linear adapters from frozen GINE+SupCon z0; same-scaffold head uses z0 unchanged",
+  "image_adapter": {
+    "cos_to_target_val": 0.6378,
+    "hit@1": 0.0014,
+    "hit@5": 0.0083,
+    "hit@10": 0.0157,
+    "mrr@10": 0.0046,
+    "n": 10000,
+    "reverse": {
+      "hit@1": 0.0022,
+      "hit@5": 0.0104,
+      "hit@10": 0.0189,
+      "mrr@10": 0.006,
+      "n": 10000
+    }
+  },
+  "name_adapter": {
+    "structure_to_name": {
+      "hit@1": 0.0121,
+      "hit@5": 0.0441,
+      "hit@10": 0.0721,
+      "mrr@10": 0.0264,
+      "n": 10000
+    },
+    "name_to_structure": {
+      "hit@1": 0.018,
+      "hit@5": 0.0605,
+      "hit@10": 0.098,
+      "mrr@10": 0.0372,
+      "n": 10000
+    }
+  },
+  "six_direction_macro_R1": 0.0097,
+  "directions": {
+    "structure_to_name": 0.0121,
+    "name_to_structure": 0.018,
+    "structure_to_description": 0.0108,
+    "description_to_structure": 0.0138,
+    "structure_to_image": 0.0014,
+    "image_to_structure": 0.0022
+  },
+  "dual_tower_frozen_baseline_macro": 0.0154
+}

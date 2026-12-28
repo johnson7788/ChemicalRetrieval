@@ -1,0 +1,36 @@
+{
+  "name": "v5-merge-alpha-eval-v1",
+  "alphas": [
+    0.0,
+    0.1
+  ],
+  "results": {
+    "0.0": {
+      "metrics": {
+        "structure_to_image": 0.0003,
+        "image_to_structure": 0.0008,
+        "structure_to_name": 0.0234,
+        "name_to_structure": 0.0414,
+        "structure_to_description_deid": 0.0012,
+        "description_deid_to_structure": 0.0023,
+        "structure_to_structure_scaffold": 0.8777
+      },
+      "macro_hit1": 0.0116
+    },
+    "0.1": {
+      "metrics": {
+        "structure_to_image": 0.0003,
+        "image_to_structure": 0.0009,
+        "structure_to_name": 0.0249,
+        "name_to_structure": 0.0376,
+        "structure_to_description_deid": 0.0023,
+        "description_deid_to_structure": 0.0025,
+        "structure_to_structure_scaffold": 0.8738
+      },
+      "macro_hit1": 0.0114
+    }
+  },
+  "threshold_guard": 0.867679,
+  "alpha01_guard_pass": true,
+  "seconds": 92.8
+}

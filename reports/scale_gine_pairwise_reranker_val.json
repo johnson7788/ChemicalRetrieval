@@ -1,0 +1,23 @@
+{
+  "name": "scale-gine-pairwise-reranker-val-v1",
+  "n_val": 8770,
+  "train_pairs": 800000,
+  "baseline_top1": {
+    "same1": 0.8019,
+    "tani1": 0.5111
+  },
+  "models": {
+    "same": {
+      "same1": 0.9029,
+      "tani1": 0.2335
+    },
+    "tani": {
+      "same1": 0.8019,
+      "tani1": 0.5111
+    },
+    "union": {
+      "same1": 0.8948,
+      "tani1": 0.4805
+    }
+  }
+}

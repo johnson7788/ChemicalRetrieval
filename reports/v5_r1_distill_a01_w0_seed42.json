@@ -1,0 +1,47 @@
+{
+  "name": "v5-r1-distill-seed42",
+  "tag": "a01_w0",
+  "seed": 42,
+  "epochs": 3,
+  "distill_weight": 0.0,
+  "distill_k": 20,
+  "distill_temp": 0.05,
+  "history": [
+    {
+      "epoch": 1,
+      "img": 2.9312,
+      "name": 1.4293,
+      "deid": 3.0907,
+      "total": 7.4513,
+      "seconds": 26.4
+    },
+    {
+      "epoch": 2,
+      "img": 2.1895,
+      "name": 1.1925,
+      "deid": 2.6822,
+      "total": 6.0641,
+      "seconds": 26.3
+    },
+    {
+      "epoch": 3,
+      "img": 1.9254,
+      "name": 1.0823,
+      "deid": 2.4841,
+      "total": 5.4919,
+      "seconds": 26.9
+    }
+  ],
+  "metrics": {
+    "structure_to_image": 0.0295,
+    "image_to_structure": 0.0223,
+    "structure_to_name": 0.0738,
+    "name_to_structure": 0.0928,
+    "structure_to_description_deid": 0.0081,
+    "description_deid_to_structure": 0.0051,
+    "structure_to_structure_scaffold": 0.7428
+  },
+  "macro_hit1": 0.0386,
+  "guard_threshold": 0.867679,
+  "seconds": 166.4
+}

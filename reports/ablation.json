@@ -1,0 +1,2379 @@
+{
+  "name": "ablation-v1",
+  "epochs": 500,
+  "seed": 42,
+  "n_train": 22,
+  "n_val": 3,
+  "n_test": 3,
+  "weights": {
+    "hard_negative_weight": 0.5,
+    "hard_negative_margin": 0.1,
+    "reaction_weight": 0.5,
+    "reaction_temperature": 0.07,
+    "reaction_matching_weight": 0.5
+  },
+  "variants": {
+    "full": {
+      "flags": {
+        "shared_trunk": true,
+        "use_constraints": true,
+        "use_reaction": true,
+        "use_hard": true
+      },
+      "checkpoint": "artifacts/ablation/full.pt",
+      "final_loss": 1.7101740837097168,
+      "summary": {
+        "test_macro_recall@1": 0.0,
+        "test_macro_recall@5": 0.666667,
+        "test_macro_recall@10": 0.833334,
+        "test_macro_mrr": 0.29394,
+        "val_macro_recall@1": 0.111111,
+        "test_structure_image_recall@1": 0.0,
+        "test_structure_description_recall@1": 0.0,
+        "test_image_structure_recall@1": 0.0,
+        "delta_test_macro_recall@1_vs_full": 0.0,
+        "delta_test_macro_recall@5_vs_full": 0.0
+      },
+      "validation": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.45,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.247519,
+                "target_score": 0.240554,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.334812,
+                "target_score": -0.119924,
+                "target_rank": 10
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.227778,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.246918,
+                "target_score": 0.240554,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.42828,
+                "target_score": 0.404438,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.176213,
+                "target_score": -0.119924,
+                "target_rank": 10
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.305556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.154034,
+                "target_score": 0.118809,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.308192,
+                "target_score": -0.022654,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.373119,
+                "target_score": 0.127443,
+                "target_rank": 3
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.361111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.120221,
+                "target_score": 0.118809,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.090419,
+                "target_score": -0.022654,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.198378,
+                "target_score": 0.127443,
+                "target_rank": 4
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.262346,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.153399,
+                "target_score": 0.092381,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.337897,
+                "target_score": 0.178962,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.371429,
+                "target_score": -0.43554,
+                "target_rank": 27
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.428571,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.097832,
+                "target_score": 0.092381,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": -0.050815,
+                "target_score": -0.43554,
+                "target_rank": 28
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.4,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.325207,
+                "target_score": 0.244581,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID338",
+                "predicted_score": 0.427698,
+                "target_score": 0.052018,
+                "target_rank": 5
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.323311,
+                "target_score": 0.26524,
+                "target_rank": 2
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.305556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.369356,
+                "target_score": 0.244581,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.286595,
+                "target_score": 0.052018,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID7416",
+                "predicted_score": 0.296965,
+                "target_score": 0.26524,
+                "target_rank": 4
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.236111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.210859,
+                "target_score": -0.196278,
+                "target_rank": 8
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.333004,
+                "target_score": -0.20116,
+                "target_rank": 12
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.397438,
+                "target_score": 0.231373,
+                "target_rank": 2
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.291667,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.157552,
+                "target_score": -0.196278,
+                "target_rank": 8
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.194443,
+                "target_score": -0.20116,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.280561,
+                "target_score": 0.231373,
+                "target_rank": 2
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.166667,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.253433,
+                "target_score": -0.07889,
+                "target_rank": 6
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.360287,
+                "target_score": 0.017757,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.40022,
+                "target_score": -0.216419,
+                "target_rank": 12
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.363636,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.064924,
+                "target_score": -0.07889,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": 0.251626,
+                "target_score": 0.017757,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.032731,
+                "target_score": -0.216419,
+                "target_rank": 11
+              }
+            ]
+          }
+        }
+      },
+      "history_tail": [
+        {
+          "epoch": 498,
+          "info_structure_image": 0.48213618993759155,
+          "info_structure_description": 0.2699440121650696,
+          "info_structure_name": 0.2371256947517395,
+          "info_image_description": 0.41383060812950134,
+          "info_image_name": 0.3362029194831848,
+          "matching": 0.19792893528938293,
+          "constraints": 0.6624922156333923,
+          "constraint_atom": 1.408992886543274,
+          "constraint_bond": 1.138700246810913,
+          "constraint_functional_group": 0.9346805214881897,
+          "constraint_scaffold": 0.7386677265167236,
+          "constraint_attribute": 0.13415473699569702,
+          "constraint_scaffold_class": 0.012524997815489769,
+          "hard_negatives": 0.024203909561038017,
+          "reaction": 0.9508116841316223,
+          "reaction_info": 0.7710429430007935,
+          "reaction_matching": 0.3595374524593353,
+          "loss": 1.59681236743927
+        },
+        {
+          "epoch": 499,
+          "info_structure_image": 0.3404432535171509,
+          "info_structure_description": 0.19720548391342163,
+          "info_structure_name": 0.20110511779785156,
+          "info_image_description": 0.3470531105995178,
+          "info_image_name": 0.3264882564544678,
+          "matching": 0.18834862112998962,
+          "constraints": 0.7191832065582275,
+          "constraint_atom": 1.4718823432922363,
+          "constraint_bond": 1.2145321369171143,
+          "constraint_functional_group": 1.0159367322921753,
+          "constraint_scaffold": 0.8652379512786865,
+          "constraint_attribute": 0.13041149079799652,
+          "constraint_scaffold_class": 0.039812617003917694,
+          "hard_negatives": 0.0251605361700058,
+          "reaction": 1.0750240087509155,
+          "reaction_info": 0.8894723653793335,
+          "reaction_matching": 0.3711032569408417,
+          "loss": 1.6459088325500488
+        },
+        {
+          "epoch": 500,
+          "info_structure_image": 0.5668475031852722,
+          "info_structure_description": 0.1816435009241104,
+          "info_structure_name": 0.17181804776191711,
+          "info_image_description": 0.5945274829864502,
+          "info_image_name": 0.5298503041267395,
+          "matching": 0.2090548574924469,
+          "constraints": 0.6935591101646423,
+          "constraint_atom": 1.4206595420837402,
+          "constraint_bond": 1.1826311349868774,
+          "constraint_functional_group": 0.9601635336875916,
+          "constraint_scaffold": 0.7750363349914551,
+          "constraint_attribute": 0.13865911960601807,
+          "constraint_scaffold_class": 0.07526808977127075,
+          "hard_negatives": 0.02841782569885254,
+          "reaction": 0.9778826832771301,
+          "reaction_info": 0.8049746155738831,
+          "reaction_matching": 0.34581616520881653,
+          "loss": 1.7101740837097168
+        }
+      ]
+    },
+    "without_shared_trunk": {
+      "flags": {
+        "shared_trunk": false,
+        "use_constraints": true,
+        "use_reaction": true,
+        "use_hard": true
+      },
+      "checkpoint": "artifacts/ablation/without_shared_trunk.pt",
+      "final_loss": 1.3188860416412354,
+      "summary": {
+        "test_macro_recall@1": 0.0,
+        "test_macro_recall@5": 0.777778,
+        "test_macro_recall@10": 0.833334,
+        "test_macro_mrr": 0.300055,
+        "val_macro_recall@1": 0.166666,
+        "test_structure_image_recall@1": 0.0,
+        "test_structure_description_recall@1": 0.0,
+        "test_image_structure_recall@1": 0.0,
+        "delta_test_macro_recall@1_vs_full": 0.0,
+        "delta_test_macro_recall@5_vs_full": 0.111111
+      },
+      "validation": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.333333,
+            "mrr": 0.151552,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.14993,
+                "target_score": 0.141186,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.319884,
+                "target_score": -0.247022,
+                "target_rank": 16
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.321774,
+                "target_score": -0.166312,
+                "target_rank": 17
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.137914,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.143298,
+                "target_score": 0.141186,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.259584,
+                "target_score": -0.247022,
+                "target_rank": 19
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5793",
+                "predicted_score": 0.325107,
+                "target_score": -0.166313,
+                "target_rank": 9
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.361111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.090672,
+                "target_score": 0.074083,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.254264,
+                "target_score": 0.250469,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.275376,
+                "target_score": 0.013548,
+                "target_rank": 3
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.527778,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.077916,
+                "target_score": 0.074083,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5950",
+                "predicted_score": 0.171538,
+                "target_score": 0.013548,
+                "target_rank": 3
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.417544,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.091768,
+                "target_score": -0.02553,
+                "target_rank": 5
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.301055,
+                "target_score": -0.307488,
+                "target_rank": 19
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.430556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": -0.02244,
+                "target_score": -0.02553,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID750",
+                "predicted_score": 0.197955,
+                "target_score": -0.307488,
+                "target_rank": 24
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.366667,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.218392,
+                "target_score": 0.068214,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.11282,
+                "target_score": -0.164637,
+                "target_rank": 10
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.308909,
+                "target_score": 0.288481,
+                "target_rank": 2
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.244444,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.247811,
+                "target_score": 0.068214,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.427782,
+                "target_score": -0.164637,
+                "target_rank": 15
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.331771,
+                "target_score": 0.288481,
+                "target_rank": 3
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.344444,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.191679,
+                "target_score": 0.00534,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.227355,
+                "target_score": -0.073046,
+                "target_rank": 5
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.239283,
+                "target_score": 0.023022,
+                "target_rank": 2
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.277778,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.151362,
+                "target_score": 0.00534,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.159197,
+                "target_score": -0.073046,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID5950",
+                "predicted_score": 0.136946,
+                "target_score": 0.023022,
+                "target_rank": 4
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.297386,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.218456,
+                "target_score": 0.157135,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.230257,
+                "target_score": -0.005451,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.270884,
+                "target_score": -0.289565,
+                "target_rank": 17
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.269608,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.207886,
+                "target_score": 0.157135,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID338",
+                "predicted_score": 0.044968,
+                "target_score": -0.005451,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.007044,
+                "target_score": -0.289565,
+                "target_rank": 17
+              }
+            ]
+          }
+        }
+      },
+      "history_tail": [
+        {
+          "epoch": 498,
+          "info_structure_image": 0.2954869866371155,
+          "info_structure_description": 0.17160364985466003,
+          "info_structure_name": 0.1715269386768341,
+          "info_image_description": 0.2578485608100891,
+          "info_image_name": 0.2485552728176117,
+          "matching": 0.13044579327106476,
+          "constraints": 0.6141511797904968,
+          "constraint_atom": 1.3322100639343262,
+          "constraint_bond": 1.1335357427597046,
+          "constraint_functional_group": 0.6876915693283081,
+          "constraint_scaffold": 0.7606759667396545,
+          "constraint_attribute": 0.12189874053001404,
+          "constraint_scaffold_class": 0.013272258453071117,
+          "hard_negatives": 0.02090412750840187,
+          "reaction": 0.9798388481140137,
+          "reaction_info": 0.7983654737472534,
+          "reaction_matching": 0.36294668912887573,
+          "loss": 1.4087498188018799
+        },
+        {
+          "epoch": 499,
+          "info_structure_image": 0.350358247756958,
+          "info_structure_description": 0.1709534227848053,
+          "info_structure_name": 0.16414450109004974,
+          "info_image_description": 0.3330320119857788,
+          "info_image_name": 0.3158826231956482,
+          "matching": 0.13346293568611145,
+          "constraints": 0.5843803882598877,
+          "constraint_atom": 1.2884498834609985,
+          "constraint_bond": 1.0611019134521484,
+          "constraint_functional_group": 0.7029240131378174,
+          "constraint_scaffold": 0.6508264541625977,
+          "constraint_attribute": 0.12205585837364197,
+          "constraint_scaffold_class": 0.022368930280208588,
+          "hard_negatives": 0.021123161539435387,
+          "reaction": 0.8951534032821655,
+          "reaction_info": 0.7328379154205322,
+          "reaction_matching": 0.3246309757232666,
+          "loss": 1.376124382019043
+        },
+        {
+          "epoch": 500,
+          "info_structure_image": 0.2947103977203369,
+          "info_structure_description": 0.1845279037952423,
+          "info_structure_name": 0.181454136967659,
+          "info_image_description": 0.271231472492218,
+          "info_image_name": 0.24272024631500244,
+          "matching": 0.1322329193353653,
+          "constraints": 0.5615115165710449,
+          "constraint_atom": 1.2596325874328613,
+          "constraint_bond": 1.0492315292358398,
+          "constraint_functional_group": 0.6365680694580078,
+          "constraint_scaffold": 0.6208482980728149,
+          "constraint_attribute": 0.11993517726659775,
+          "constraint_scaffold_class": 0.01291191577911377,
+          "hard_negatives": 0.020816856995224953,
+          "reaction": 0.8918417692184448,
+          "reaction_info": 0.7333163619041443,
+          "reaction_matching": 0.31705087423324585,
+          "loss": 1.3188860416412354
+        }
+      ]
+    },
+    "without_local_constraints": {
+      "flags": {
+        "shared_trunk": true,
+        "use_constraints": false,
+        "use_reaction": true,
+        "use_hard": true
+      },
+      "checkpoint": "artifacts/ablation/without_local_constraints.pt",
+      "final_loss": 0.6822302341461182,
+      "summary": {
+        "test_macro_recall@1": 0.055556,
+        "test_macro_recall@5": 0.611111,
+        "test_macro_recall@10": 0.666667,
+        "test_macro_mrr": 0.293385,
+        "val_macro_recall@1": 0.111111,
+        "test_structure_image_recall@1": 0.0,
+        "test_structure_description_recall@1": 0.0,
+        "test_image_structure_recall@1": 0.0,
+        "delta_test_macro_recall@1_vs_full": 0.055556,
+        "delta_test_macro_recall@5_vs_full": -0.055556
+      },
+      "validation": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.305556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.120207,
+                "target_score": 0.094745,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.085414,
+                "target_score": 0.013772,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5610",
+                "predicted_score": 0.228558,
+                "target_score": -0.176279,
+                "target_rank": 12
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.186275,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.109094,
+                "target_score": 0.094745,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.181712,
+                "target_score": 0.013772,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5793",
+                "predicted_score": 0.356859,
+                "target_score": -0.17628,
+                "target_rank": 17
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.277778,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.101527,
+                "target_score": -0.003011,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.283106,
+                "target_score": -0.146189,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.424954,
+                "target_score": 0.313934,
+                "target_rank": 3
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.611111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID3394",
+                "predicted_score": -0.037558,
+                "target_score": -0.146189,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6106",
+                "predicted_score": 0.314647,
+                "target_score": 0.313934,
+                "target_rank": 2
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.266667,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.118795,
+                "target_score": -0.022384,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.289317,
+                "target_score": 0.263886,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.411587,
+                "target_score": -0.262647,
+                "target_rank": 20
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.530303,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": -0.020285,
+                "target_score": -0.022384,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": -0.060215,
+                "target_score": -0.262647,
+                "target_rank": 11
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.301587,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.25356,
+                "target_score": 0.201553,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID338",
+                "predicted_score": 0.10208,
+                "target_score": -0.175431,
+                "target_rank": 14
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID5610",
+                "predicted_score": 0.233764,
+                "target_score": 0.008997,
+                "target_rank": 3
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.275641,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.415799,
+                "target_score": 0.201553,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": 0.246155,
+                "target_score": -0.175431,
+                "target_rank": 13
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID5950",
+                "predicted_score": 0.221876,
+                "target_score": 0.008997,
+                "target_rank": 4
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.288889,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.258763,
+                "target_score": -0.134632,
+                "target_rank": 5
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.299727,
+                "target_score": -0.099965,
+                "target_rank": 6
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.427081,
+                "target_score": 0.329488,
+                "target_rank": 2
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.555556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.069344,
+                "target_score": -0.134631,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.208913,
+                "target_score": -0.099965,
+                "target_rank": 3
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.333333,
+            "mrr": 0.125,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.233011,
+                "target_score": -0.084844,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.261674,
+                "target_score": -0.248651,
+                "target_rank": 12
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.413345,
+                "target_score": -0.340689,
+                "target_rank": 24
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.333333,
+            "mrr": 0.213636,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": -0.024242,
+                "target_score": -0.084844,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID3825",
+                "predicted_score": -0.063889,
+                "target_score": -0.248651,
+                "target_rank": 11
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID2519",
+                "predicted_score": -0.034102,
+                "target_score": -0.340689,
+                "target_rank": 20
+              }
+            ]
+          }
+        }
+      },
+      "history_tail": [
+        {
+          "epoch": 498,
+          "info_structure_image": 0.6610076427459717,
+          "info_structure_description": 0.17459800839424133,
+          "info_structure_name": 0.17788179218769073,
+          "info_image_description": 0.5561947226524353,
+          "info_image_name": 0.534980297088623,
+          "matching": 0.11559555679559708,
+          "hard_negatives": 0.029743239283561707,
+          "reaction": 0.8428246378898621,
+          "reaction_info": 0.6959735155105591,
+          "reaction_matching": 0.29370227456092834,
+          "loss": 0.9150142073631287
+        },
+        {
+          "epoch": 499,
+          "info_structure_image": 0.4633253812789917,
+          "info_structure_description": 0.19485770165920258,
+          "info_structure_name": 0.17373213171958923,
+          "info_image_description": 0.5769997835159302,
+          "info_image_name": 0.41658973693847656,
+          "matching": 0.12150399386882782,
+          "hard_negatives": 0.021817559376358986,
+          "reaction": 0.7717770338058472,
+          "reaction_info": 0.6344565153121948,
+          "reaction_matching": 0.2746410071849823,
+          "loss": 0.8226502537727356
+        },
+        {
+          "epoch": 500,
+          "info_structure_image": 0.3176463842391968,
+          "info_structure_description": 0.1947169005870819,
+          "info_structure_name": 0.1927977204322815,
+          "info_image_description": 0.29491764307022095,
+          "info_image_name": 0.2738327085971832,
+          "matching": 0.11395584046840668,
+          "hard_negatives": 0.016346897929906845,
+          "reaction": 0.7245932221412659,
+          "reaction_info": 0.5918803215026855,
+          "reaction_matching": 0.26542580127716064,
+          "loss": 0.6822302341461182
+        }
+      ]
+    },
+    "without_reaction_alignment": {
+      "flags": {
+        "shared_trunk": true,
+        "use_constraints": true,
+        "use_reaction": false,
+        "use_hard": true
+      },
+      "checkpoint": "artifacts/ablation/without_reaction_alignment.pt",
+      "final_loss": 1.0314445495605469,
+      "summary": {
+        "test_macro_recall@1": 0.0,
+        "test_macro_recall@5": 0.611111,
+        "test_macro_recall@10": 0.722222,
+        "test_macro_mrr": 0.246907,
+        "val_macro_recall@1": 0.0,
+        "test_structure_image_recall@1": 0.0,
+        "test_structure_description_recall@1": 0.0,
+        "test_image_structure_recall@1": 0.0,
+        "delta_test_macro_recall@1_vs_full": 0.0,
+        "delta_test_macro_recall@5_vs_full": -0.055556
+      },
+      "validation": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.305556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.147119,
+                "target_score": 0.143693,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.194699,
+                "target_score": -0.015602,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.301877,
+                "target_score": -0.015095,
+                "target_rank": 3
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.305556,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.184178,
+                "target_score": 0.143693,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": 0.249174,
+                "target_score": -0.015602,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID5793",
+                "predicted_score": 0.571604,
+                "target_score": -0.015095,
+                "target_rank": 6
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.361111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.154798,
+                "target_score": 0.058559,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.306774,
+                "target_score": 0.141412,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.345963,
+                "target_score": 0.166705,
+                "target_rank": 3
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.444444,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.146593,
+                "target_score": 0.058559,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.262763,
+                "target_score": 0.141412,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.206963,
+                "target_score": 0.166704,
+                "target_rank": 3
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.297386,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.174203,
+                "target_score": 0.059389,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.298215,
+                "target_score": 0.265389,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.340118,
+                "target_score": -0.283851,
+                "target_rank": 17
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.354167,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.082098,
+                "target_score": 0.059389,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.269825,
+                "target_score": 0.265389,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID750",
+                "predicted_score": 0.029514,
+                "target_score": -0.283851,
+                "target_rank": 16
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.297386,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": 0.17118,
+                "target_score": -0.006619,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.114337,
+                "target_score": -0.203359,
+                "target_rank": 17
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.330504,
+                "target_score": 0.221428,
+                "target_rank": 2
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.240741,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.409155,
+                "target_score": -0.006619,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": 0.260388,
+                "target_score": -0.203359,
+                "target_rank": 18
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.23405,
+                "target_score": 0.221428,
+                "target_rank": 3
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.267544,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": 0.014068,
+                "target_score": -0.319564,
+                "target_rank": 19
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.204831,
+                "target_score": -0.082336,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.392742,
+                "target_score": 0.269783,
+                "target_rank": 2
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.265873,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.092301,
+                "target_score": -0.319564,
+                "target_rank": 21
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID3394",
+                "predicted_score": -0.002411,
+                "target_score": -0.082336,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.278702,
+                "target_score": 0.269783,
+                "target_rank": 2
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.178419,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": 0.059603,
+                "target_score": -0.193067,
+                "target_rank": 8
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.199615,
+                "target_score": 0.046096,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.382833,
+                "target_score": -0.215058,
+                "target_rank": 13
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.231481,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID6115",
+                "predicted_score": -0.14261,
+                "target_score": -0.193068,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID338",
+                "predicted_score": 0.099602,
+                "target_score": 0.046096,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID2519",
+                "predicted_score": 0.006896,
+                "target_score": -0.215058,
+                "target_rank": 9
+              }
+            ]
+          }
+        }
+      },
+      "history_tail": [
+        {
+          "epoch": 498,
+          "info_structure_image": 0.3573899269104004,
+          "info_structure_description": 0.1539469063282013,
+          "info_structure_name": 0.12458758801221848,
+          "info_image_description": 0.2612004280090332,
+          "info_image_name": 0.2651151418685913,
+          "matching": 0.16846899688243866,
+          "constraints": 0.575828492641449,
+          "constraint_atom": 1.2359559535980225,
+          "constraint_bond": 1.0051347017288208,
+          "constraint_functional_group": 0.759499192237854,
+          "constraint_scaffold": 0.6309739947319031,
+          "constraint_attribute": 0.123270183801651,
+          "constraint_scaffold_class": 0.03219928219914436,
+          "hard_negatives": 0.017325924709439278,
+          "loss": 0.9011739492416382
+        },
+        {
+          "epoch": 499,
+          "info_structure_image": 0.4248090386390686,
+          "info_structure_description": 0.1376832127571106,
+          "info_structure_name": 0.11130346357822418,
+          "info_image_description": 0.29421138763427734,
+          "info_image_name": 0.33043771982192993,
+          "matching": 0.16707293689250946,
+          "constraints": 0.5235597491264343,
+          "constraint_atom": 1.181178331375122,
+          "constraint_bond": 0.9691954255104065,
+          "constraint_functional_group": 0.6440019607543945,
+          "constraint_scaffold": 0.4859469532966614,
+          "constraint_attribute": 0.11703258752822876,
+          "constraint_scaffold_class": 0.040524065494537354,
+          "hard_negatives": 0.01997523382306099,
+          "loss": 0.8767727613449097
+        },
+        {
+          "epoch": 500,
+          "info_structure_image": 0.5834087133407593,
+          "info_structure_description": 0.17771196365356445,
+          "info_structure_name": 0.16819460690021515,
+          "info_image_description": 0.5121723413467407,
+          "info_image_name": 0.5136739015579224,
+          "matching": 0.17622601985931396,
+          "constraints": 0.5396137833595276,
+          "constraint_atom": 1.2049552202224731,
+          "constraint_bond": 0.9604605436325073,
+          "constraint_functional_group": 0.6805920004844666,
+          "constraint_scaffold": 0.5594695806503296,
+          "constraint_attribute": 0.13347309827804565,
+          "constraint_scaffold_class": 0.010487649589776993,
+          "hard_negatives": 0.025371050462126732,
+          "loss": 1.0314445495605469
+        }
+      ]
+    },
+    "without_hard_negatives": {
+      "flags": {
+        "shared_trunk": true,
+        "use_constraints": true,
+        "use_reaction": true,
+        "use_hard": false
+      },
+      "checkpoint": "artifacts/ablation/without_hard_negatives.pt",
+      "final_loss": 2.011536121368408,
+      "summary": {
+        "test_macro_recall@1": 0.111111,
+        "test_macro_recall@5": 0.5,
+        "test_macro_recall@10": 0.722222,
+        "test_macro_mrr": 0.287697,
+        "val_macro_recall@1": 0.0,
+        "test_structure_image_recall@1": 0.333333,
+        "test_structure_description_recall@1": 0.0,
+        "test_image_structure_recall@1": 0.0,
+        "delta_test_macro_recall@1_vs_full": 0.111111,
+        "delta_test_macro_recall@5_vs_full": -0.166667
+      },
+      "validation": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.224747,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID2153",
+                "predicted_score": 0.182647,
+                "target_score": 0.157002,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID6106",
+                "predicted_score": 0.247359,
+                "target_score": 0.122144,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.320828,
+                "target_score": -0.080484,
+                "target_rank": 11
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.242063,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.163291,
+                "target_score": 0.157002,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.156196,
+                "target_score": 0.122144,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.132585,
+                "target_score": -0.080484,
+                "target_rank": 7
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 1.0,
+            "mrr": 0.236111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.122627,
+                "target_score": 0.096799,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.321285,
+                "target_score": -0.17959,
+                "target_rank": 8
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.339044,
+                "target_score": 0.152357,
+                "target_rank": 3
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.261111,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.100253,
+                "target_score": 0.096799,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID243",
+                "predicted_score": 0.08154,
+                "target_score": -0.17959,
+                "target_rank": 5
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6106",
+                "predicted_score": 0.220599,
+                "target_score": 0.152357,
+                "target_rank": 3
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.263333,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID4687",
+                "predicted_score": 0.134624,
+                "target_score": 0.03357,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.327592,
+                "target_score": 0.170965,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.334713,
+                "target_score": -0.399763,
+                "target_rank": 25
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.262821,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2519",
+                "expected_entity_id": "pubchem:CID2519",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.038272,
+                "target_score": 0.03357,
+                "target_rank": 4
+              },
+              {
+                "query_entity_id": "pubchem:CID338",
+                "expected_entity_id": "pubchem:CID338",
+                "predicted_entity_id": "pubchem:CID2244",
+                "predicted_score": 0.198371,
+                "target_score": 0.170965,
+                "target_rank": 2
+              },
+              {
+                "query_entity_id": "pubchem:CID6306",
+                "expected_entity_id": "pubchem:CID6306",
+                "predicted_entity_id": "pubchem:CID750",
+                "predicted_score": -0.063628,
+                "target_score": -0.399763,
+                "target_rank": 26
+              }
+            ]
+          }
+        }
+      },
+      "test": {
+        "gallery_size": 28,
+        "query_count": 3,
+        "directions": {
+          "structure->image": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.442308,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID6106",
+                "predicted_score": 0.256065,
+                "target_score": -0.169386,
+                "target_rank": 13
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.380133,
+                "target_score": 0.042704,
+                "target_rank": 4
+              }
+            ]
+          },
+          "image->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.222222,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.27886,
+                "target_score": 0.174409,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID156391",
+                "predicted_score": 0.376514,
+                "target_score": -0.169385,
+                "target_rank": 12
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.281748,
+                "target_score": 0.042704,
+                "target_rank": 4
+              }
+            ]
+          },
+          "structure->description": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.242063,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID241",
+                "predicted_score": 0.131201,
+                "target_score": -0.141968,
+                "target_rank": 7
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.372077,
+                "target_score": -0.212673,
+                "target_rank": 12
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.42386,
+                "target_score": 0.275688,
+                "target_rank": 2
+              }
+            ]
+          },
+          "description->structure": {
+            "n_queries": 3,
+            "recall@1": 0.333333,
+            "recall@5": 0.333333,
+            "recall@10": 1.0,
+            "mrr": 0.422619,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.253397,
+                "target_score": -0.141968,
+                "target_rank": 8
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": -0.066246,
+                "target_score": -0.212673,
+                "target_rank": 7
+              }
+            ]
+          },
+          "structure->name": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.333333,
+            "recall@10": 0.666667,
+            "mrr": 0.144444,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID240",
+                "predicted_score": 0.115143,
+                "target_score": -0.091463,
+                "target_rank": 6
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID4133",
+                "predicted_score": 0.377296,
+                "target_score": -0.069962,
+                "target_rank": 5
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID6287",
+                "predicted_score": 0.415891,
+                "target_score": -0.255563,
+                "target_rank": 15
+              }
+            ]
+          },
+          "name->structure": {
+            "n_queries": 3,
+            "recall@1": 0.0,
+            "recall@5": 0.666667,
+            "recall@10": 0.666667,
+            "mrr": 0.252525,
+            "errors": [
+              {
+                "query_entity_id": "pubchem:CID1140",
+                "expected_entity_id": "pubchem:CID1140",
+                "predicted_entity_id": "pubchem:CID996",
+                "predicted_score": 0.025016,
+                "target_score": -0.091463,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID2244",
+                "expected_entity_id": "pubchem:CID2244",
+                "predicted_entity_id": "pubchem:CID681",
+                "predicted_score": 0.241534,
+                "target_score": -0.069962,
+                "target_rank": 3
+              },
+              {
+                "query_entity_id": "pubchem:CID6106",
+                "expected_entity_id": "pubchem:CID6106",
+                "predicted_entity_id": "pubchem:CID5429",
+                "predicted_score": 0.010439,
+                "target_score": -0.255563,
+                "target_rank": 11
+              }
+            ]
+          }
+        }
+      },
+      "history_tail": [
+        {
+          "epoch": 498,
+          "info_structure_image": 1.0752394199371338,
+          "info_structure_description": 0.32856667041778564,
+          "info_structure_name": 0.3324948251247406,
+          "info_image_description": 0.5607726573944092,
+          "info_image_name": 0.5954691171646118,
+          "matching": 0.167959064245224,
+          "constraints": 1.0932347774505615,
+          "constraint_atom": 1.929182767868042,
+          "constraint_bond": 1.6810777187347412,
+          "constraint_functional_group": 1.5427727699279785,
+          "constraint_scaffold": 1.8227663040161133,
+          "constraint_attribute": 0.13752399384975433,
+          "constraint_scaffold_class": 0.09679973125457764,
+          "reaction": 1.3280848264694214,
+          "reaction_info": 1.112450361251831,
+          "reaction_matching": 0.4312690198421478,
+          "loss": 2.4197652339935303
+        },
+        {
+          "epoch": 499,
+          "info_structure_image": 0.8457190990447998,
+          "info_structure_description": 0.20478478074073792,
+          "info_structure_name": 0.23544487357139587,
+          "info_image_description": 0.8267288208007812,
+          "info_image_name": 0.8362767696380615,
+          "matching": 0.17691215872764587,
+          "constraints": 0.9364792704582214,
+          "constraint_atom": 1.7560526132583618,
+          "constraint_bond": 1.5086760520935059,
+          "constraint_functional_group": 1.2631621360778809,
+          "constraint_scaffold": 1.289952039718628,
+          "constraint_attribute": 0.13436482846736908,
+          "constraint_scaffold_class": 0.1846488118171692,
+          "reaction": 1.2610501050949097,
+          "reaction_info": 1.061296820640564,
+          "reaction_matching": 0.3995066285133362,
+          "loss": 2.245251417160034
+        },
+        {
+          "epoch": 500,
+          "info_structure_image": 0.8271994590759277,
+          "info_structure_description": 0.19776220619678497,
+          "info_structure_name": 0.18764632940292358,
+          "info_image_description": 0.7431074380874634,
+          "info_image_name": 0.7891421318054199,
+          "matching": 0.17482952773571014,
+          "constraints": 0.7941327691078186,
+          "constraint_atom": 1.5301072597503662,
+          "constraint_bond": 1.3708999156951904,
+          "constraint_functional_group": 1.0956518650054932,
+          "constraint_scaffold": 0.9907601475715637,
+          "constraint_attribute": 0.13409170508384705,
+          "constraint_scaffold_class": 0.0960075631737709,
+          "reaction": 1.162034034729004,
+          "reaction_info": 0.9706978797912598,
+          "reaction_matching": 0.3826722204685211,
+          "loss": 2.011536121368408
+        }
+      ]
+    }
+  }
+}

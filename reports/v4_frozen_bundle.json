@@ -1,0 +1,80 @@
+{
+  "name": "v4-frozen-baseline-bundle-v1",
+  "created": "2026-12-26",
+  "status": "reportable frozen baseline; no unified model passed the V4 gate",
+  "code_commit": "ea477b111bce76d4265438911851d896a6401cfb",
+  "worktree_dirty_at_freeze": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "data": {
+    "splits_v4_sha256": "daa3f8d5ede9f9fb795836759313efd9159726cf3f817c77b2d2f956f6040ff4",
+    "eval_index_sha256": "82653863541f41d456fc806a90d8a848b3d43c8f1a8027ecbfebb9ae66e9b9a8",
+    "candidate_library_sha256": "d996212779e3c03c64ed968974755702ae68f9b917351988f1febf1858184380",
+    "modalities_sha256": "90f3a028694acdcc34f4e772a605db9838af8f9c1649976af3bc42b9a05e94b6"
+  },
+  "protocols": {
+    "main": "scaffold_split_v4",
+    "entity_protocol": "entity_split (legacy copy, not used for scaffold claim)",
+    "n_scaffold_val_valid": 7791,
+    "n_scaffold_test_valid": 8019,
+    "test_policy": "frozen holdout; never tuned on"
+  },
+  "weights": {
+    "gine_sup_seed42": {
+      "path": "artifacts/v4_gine_super/v4_scaffold_pretrained_seed42_e5.pt",
+      "sha256": "3b60bd42f2a87fbfaf052aadb3df1c67e4ce2d73423aa34dfbc6a661520a38c4",
+      "bytes": 182201
+    },
+    "gine_sup_seed43": {
+      "path": "artifacts/v4_gine_super/v4_scaffold_pretrained_seed43_e5.pt",
+      "sha256": "b0d16100fb629b348e5bd7f83a606108fd9fe79a382191f60118f1339a3fd5a6",
+      "bytes": 182201
+    },
+    "gine_sup_seed44": {
+      "path": "artifacts/v4_gine_super/v4_scaffold_pretrained_seed44_e5.pt",
+      "sha256": "8c4be0c44e4bd676bab801cc2e836b0e72a4d536de141464641b6c990fe802a5",
+      "bytes": 182201
+    },
+    "finetune_seed42": {
+      "path": "artifacts/v4_image_alignment/finetune_seed42.pt",
+      "sha256": "815fd81c4487fb7ee98f2fa2b54c0eb8c6f0705b4b0a14ed9026d6f2e46afed2",
+      "bytes": 330947
+    },
+    "name_seed42": {
+      "path": "artifacts/v4_text_alignment/name_seed42.pt",
+      "sha256": "f0e46ec3f9f703c33f4228f6b03c6e66cbd3acbbf46ba1e45407cde088c3fb95",
+      "bytes": 225861
+    },
+    "reaction_seed42": {
+      "path": "artifacts/v4_reaction_baseline/reaction_seed42.pt",
+      "sha256": "e3636ef615da3f166ff947342a0f6e51652da9ff945b8c59eafb717556756448",
+      "bytes": 566945
+    }
+  },
+  "selection": "validation-only: GINE+SupCon 3 seeds is best verified structure model; no shared model passed",
+  "key_metrics": {
+    "gine_sup_val_hit1_mean": 0.873486,
+    "gine_sup_test_tieaware_hit1": 0.881781,
+    "morgan_test_tieaware_hit1": 0.723033
+  },
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.16.0",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "mps": true,
+    "device": "cpu/mps"
+  },
+  "example_sources": [
+    "reports/v4_image_error_analysis.json",
+    "reports/v4_d2_unified_eval.json",
+    "artifacts/v4_d2_per_query_test.npz",
+    "data/eval_v4/index.json"
+  ],
+  "notes": [
+    "best available frozen baseline, not a winning unified multimodal model",
+    "artifact_hashes.json remains canonical full list"
+  ]
+}

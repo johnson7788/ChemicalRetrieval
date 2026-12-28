@@ -1,0 +1,38 @@
+{
+  "args": {
+    "seed": 42,
+    "epochs": 1,
+    "batch_size": 512,
+    "threshold": 0.7,
+    "scale": 10.0,
+    "lr": 0.0001,
+    "init": "artifacts/scale_gine_super/entity_level_pretrained_seed42_e5_lr0.0003_T0.1.pt",
+    "report": "/tmp/gine_threshold_e1.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.849957712834939,
+      "avg_pos_rows": 9.096296296296297
+    }
+  ],
+  "val_same_scaffold": {
+    "hit@1": 0.852794,
+    "hit@5": 0.925884,
+    "hit@10": 0.943786,
+    "mrr@10": 0.884762
+  },
+  "val_tanimoto_threshold": {
+    "0.7": {
+      "hit@1": 0.3239,
+      "hit@5": 0.4238,
+      "hit@10": 0.4515
+    },
+    "0.8": {
+      "hit@1": 0.1692,
+      "hit@5": 0.2194,
+      "hit@10": 0.231
+    }
+  },
+  "checkpoint": "artifacts/scale_gine_threshold/entity_level_seed42_e1.pt"
+}

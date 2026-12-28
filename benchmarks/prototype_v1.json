@@ -1,0 +1,38 @@
+{
+  "name": "chemretrieval-prototype-v1",
+  "version": 1,
+  "seed": 42,
+  "candidate_corpus": {
+    "source": "data/sample",
+    "scope": "all 28 entities (unsupervised retrieval; no learned parameters)",
+    "exclude_query_entity_from_ranking": true
+  },
+  "exact": {
+    "queries_per_entity": 2,
+    "top_k": 10,
+    "query_generation": "canonical SMILES + one randomized non-canonical SMILES"
+  },
+  "similarity": {
+    "top_k": [1, 5, 10],
+    "relevance": "same Bemis-Murcko scaffold (not the fingerprint's own threshold)",
+    "exclude_self": true,
+    "skip_queries_without_relevant": true
+  },
+  "substructure": {
+    "query_kind": "smarts",
+    "top_k": 100,
+    "queries": [
+      "c1ccccc1",
+      "C(=O)O",
+      "Oc1ccccc1",
+      "[NX3;H2]",
+      "O=c1[nX3]c(=O)c2[nX3]cnc2[nX3]1",
+      "C1CCOCC1"
+    ]
+  },
+  "invalid_inputs": {
+    "exact": ["", "not-a-molecule", "C1CC", "C(C)(C)(C)(C)(C)C"],
+    "similarity": ["", "not-a-molecule", "C1CC"],
+    "substructure": ["", "C1CC", "[not-an-atom]"]
+  }
+}

@@ -1,0 +1,1277 @@
+{
+  "name": "reranker-comparison-v1",
+  "candidate_pool": {
+    "size": 20,
+    "rule": "top Morgan/Tanimoto candidates excluding query",
+    "n_queries": 24,
+    "splits": {
+      "train": 18,
+      "val": 3,
+      "test": 3
+    },
+    "feature_names": [
+      "tanimoto",
+      "graph_cosine",
+      "alignment_structure_cosine",
+      "attribute_cosine",
+      "mw_diff_scaled",
+      "xlogp_diff_scaled"
+    ],
+    "label_rule": "same Bemis-Murcko scaffold (same as prototype benchmark)",
+    "pool_positive_coverage": 0.9339
+  },
+  "epochs": 300,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "baselines": {
+    "fingerprint_before": {
+      "train": {
+        "n_queries": 18,
+        "top1_accuracy": 0.944444,
+        "recall@1": 0.14474,
+        "recall@5": 0.552757,
+        "recall@10": 0.738248,
+        "mrr": 0.951389
+      },
+      "val": {
+        "n_queries": 3,
+        "top1_accuracy": 1.0,
+        "recall@1": 0.218254,
+        "recall@5": 0.785714,
+        "recall@10": 0.857143,
+        "mrr": 1.0
+      },
+      "test": {
+        "n_queries": 3,
+        "top1_accuracy": 1.0,
+        "recall@1": 0.134921,
+        "recall@5": 0.563492,
+        "recall@10": 0.742063,
+        "mrr": 1.0
+      },
+      "all": {
+        "n_queries": 24,
+        "top1_accuracy": 0.958333,
+        "recall@1": 0.152701,
+        "recall@5": 0.583219,
+        "recall@10": 0.753587,
+        "mrr": 0.963542
+      }
+    },
+    "graph_cosine_independent": {
+      "train": {
+        "n_queries": 18,
+        "top1_accuracy": 0.888889,
+        "recall@1": 0.140771,
+        "recall@5": 0.458639,
+        "recall@10": 0.633293,
+        "mrr": 0.927778
+      },
+      "val": {
+        "n_queries": 3,
+        "top1_accuracy": 1.0,
+        "recall@1": 0.218254,
+        "recall@5": 0.678571,
+        "recall@10": 0.75,
+        "mrr": 1.0
+      },
+      "test": {
+        "n_queries": 3,
+        "top1_accuracy": 1.0,
+        "recall@1": 0.134921,
+        "recall@5": 0.428571,
+        "recall@10": 0.555556,
+        "mrr": 1.0
+      },
+      "all": {
+        "n_queries": 24,
+        "top1_accuracy": 0.916667,
+        "recall@1": 0.149725,
+        "recall@5": 0.482372,
+        "recall@10": 0.638164,
+        "mrr": 0.945833
+      }
+    }
+  },
+  "methods": {
+    "triplet": {
+      "runs": [
+        {
+          "seed": 42,
+          "final_loss": 0.0036334700416773558,
+          "train": {
+            "n_queries": 18,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.149369,
+            "recall@5": 0.594068,
+            "recall@10": 0.850173,
+            "mrr": 1.0
+          },
+          "val": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.218254,
+            "recall@5": 0.702381,
+            "recall@10": 0.904762,
+            "mrr": 1.0
+          },
+          "test": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.134921,
+            "recall@5": 0.480159,
+            "recall@10": 0.738095,
+            "mrr": 1.0
+          },
+          "all": {
+            "n_queries": 24,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.156174,
+            "recall@5": 0.593368,
+            "recall@10": 0.842987,
+            "mrr": 1.0
+          },
+          "category": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 21,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.158643,
+              "recall@5": 0.590834,
+              "recall@10": 0.840398,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.3,
+              "recall@5": 0.9,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.083333,
+              "recall@5": 0.416667,
+              "recall@10": 0.75,
+              "mrr": 1.0
+            },
+            "image_confusable_proxy": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.072527,
+              "recall@5": 0.362637,
+              "recall@10": 0.725275,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 13,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.138631,
+              "recall@5": 0.577768,
+              "recall@10": 0.835024,
+              "mrr": 1.0
+            }
+          },
+          "category_heldout": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 6,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.176587,
+              "recall@5": 0.59127,
+              "recall@10": 0.821429,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 2,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.25,
+              "recall@5": 0.75,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 0,
+              "top1_accuracy": null,
+              "recall@1": null,
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null
+            },
+            "image_confusable_proxy": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 3,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.162698,
+              "recall@5": 0.563492,
+              "recall@10": 0.738095,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "final_loss": 0.005363523960113525,
+          "train": {
+            "n_queries": 18,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.149369,
+            "recall@5": 0.594068,
+            "recall@10": 0.845899,
+            "mrr": 1.0
+          },
+          "val": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.218254,
+            "recall@5": 0.702381,
+            "recall@10": 0.904762,
+            "mrr": 1.0
+          },
+          "test": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.134921,
+            "recall@5": 0.480159,
+            "recall@10": 0.710317,
+            "mrr": 1.0
+          },
+          "all": {
+            "n_queries": 24,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.156174,
+            "recall@5": 0.593368,
+            "recall@10": 0.83631,
+            "mrr": 1.0
+          },
+          "category": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 21,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.158643,
+              "recall@5": 0.590834,
+              "recall@10": 0.832766,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.3,
+              "recall@5": 0.9,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.083333,
+              "recall@5": 0.416667,
+              "recall@10": 0.75,
+              "mrr": 1.0
+            },
+            "image_confusable_proxy": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.072527,
+              "recall@5": 0.362637,
+              "recall@10": 0.725275,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 13,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.138631,
+              "recall@5": 0.577768,
+              "recall@10": 0.822697,
+              "mrr": 1.0
+            }
+          },
+          "category_heldout": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 6,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.176587,
+              "recall@5": 0.59127,
+              "recall@10": 0.80754,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 2,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.25,
+              "recall@5": 0.75,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 0,
+              "top1_accuracy": null,
+              "recall@1": null,
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null
+            },
+            "image_confusable_proxy": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 3,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.162698,
+              "recall@5": 0.563492,
+              "recall@10": 0.710317,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "final_loss": 0.005641495808959007,
+          "train": {
+            "n_queries": 18,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.149369,
+            "recall@5": 0.594068,
+            "recall@10": 0.845899,
+            "mrr": 1.0
+          },
+          "val": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.218254,
+            "recall@5": 0.702381,
+            "recall@10": 0.904762,
+            "mrr": 1.0
+          },
+          "test": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.134921,
+            "recall@5": 0.424603,
+            "recall@10": 0.710317,
+            "mrr": 1.0
+          },
+          "all": {
+            "n_queries": 24,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.156174,
+            "recall@5": 0.586424,
+            "recall@10": 0.83631,
+            "mrr": 1.0
+          },
+          "category": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 21,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.158643,
+              "recall@5": 0.582897,
+              "recall@10": 0.832766,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.3,
+              "recall@5": 0.9,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.083333,
+              "recall@5": 0.416667,
+              "recall@10": 0.75,
+              "mrr": 1.0
+            },
+            "image_confusable_proxy": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.072527,
+              "recall@5": 0.362637,
+              "recall@10": 0.725275,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 13,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.138631,
+              "recall@5": 0.564948,
+              "recall@10": 0.822697,
+              "mrr": 1.0
+            }
+          },
+          "category_heldout": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 6,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.176587,
+              "recall@5": 0.563492,
+              "recall@10": 0.80754,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 2,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.25,
+              "recall@5": 0.75,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 0,
+              "top1_accuracy": null,
+              "recall@1": null,
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null
+            },
+            "image_confusable_proxy": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 3,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.162698,
+              "recall@5": 0.507937,
+              "recall@10": 0.710317,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "mean_seed": {
+        "train": {
+          "n_queries": 18.0,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.149369,
+          "recall@5": 0.594068,
+          "recall@10": 0.847324,
+          "mrr": 1.0
+        },
+        "val": {
+          "n_queries": 3.0,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.218254,
+          "recall@5": 0.702381,
+          "recall@10": 0.904762,
+          "mrr": 1.0
+        },
+        "test": {
+          "n_queries": 3.0,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.134921,
+          "recall@5": 0.46164,
+          "recall@10": 0.719576,
+          "mrr": 1.0
+        },
+        "all": {
+          "n_queries": 24.0,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.156174,
+          "recall@5": 0.591053,
+          "recall@10": 0.838536,
+          "mrr": 1.0
+        }
+      },
+      "category_metrics_all24": {
+        "same_scaffold_different_substituent": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.158643,
+          "recall@5": 0.588188,
+          "recall@10": 0.83531,
+          "mrr": 1.0
+        },
+        "constitutional_isomer": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.3,
+          "recall@5": 0.9,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "high_similarity_different_scaffold": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.083333,
+          "recall@5": 0.416667,
+          "recall@10": 0.75,
+          "mrr": 1.0
+        },
+        "image_confusable_proxy": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.072527,
+          "recall@5": 0.362637,
+          "recall@10": 0.725275,
+          "mrr": 1.0
+        },
+        "ordinary": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.138631,
+          "recall@5": 0.573495,
+          "recall@10": 0.826806,
+          "mrr": 1.0
+        }
+      },
+      "category_metrics_heldout": {
+        "same_scaffold_different_substituent": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.176587,
+          "recall@5": 0.582011,
+          "recall@10": 0.81217,
+          "mrr": 1.0
+        },
+        "constitutional_isomer": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.25,
+          "recall@5": 0.75,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "high_similarity_different_scaffold": {
+          "top1_accuracy": null,
+          "recall@1": null,
+          "recall@5": null,
+          "recall@10": null,
+          "mrr": null
+        },
+        "image_confusable_proxy": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.071429,
+          "recall@5": 0.357143,
+          "recall@10": 0.714286,
+          "mrr": 1.0
+        },
+        "ordinary": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.162698,
+          "recall@5": 0.544974,
+          "recall@10": 0.719576,
+          "mrr": 1.0
+        }
+      },
+      "final_model": {
+        "path": "artifacts/reranker/triplet.pt",
+        "seed": 42
+      }
+    },
+    "listwise": {
+      "runs": [
+        {
+          "seed": 42,
+          "final_loss": 2.367100954055786,
+          "train": {
+            "n_queries": 18,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.149369,
+            "recall@5": 0.589438,
+            "recall@10": 0.818478,
+            "mrr": 1.0
+          },
+          "val": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.218254,
+            "recall@5": 0.785714,
+            "recall@10": 0.904762,
+            "mrr": 1.0
+          },
+          "test": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.134921,
+            "recall@5": 0.563492,
+            "recall@10": 0.738095,
+            "mrr": 1.0
+          },
+          "all": {
+            "n_queries": 24,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.156174,
+            "recall@5": 0.61073,
+            "recall@10": 0.819216,
+            "mrr": 1.0
+          },
+          "category": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 21,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.158643,
+              "recall@5": 0.614643,
+              "recall@10": 0.821167,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.3,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.083333,
+              "recall@5": 0.333333,
+              "recall@10": 0.583333,
+              "mrr": 1.0
+            },
+            "image_confusable_proxy": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.072527,
+              "recall@5": 0.362637,
+              "recall@10": 0.725275,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 13,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.138631,
+              "recall@5": 0.577768,
+              "recall@10": 0.803959,
+              "mrr": 1.0
+            }
+          },
+          "category_heldout": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 6,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.176587,
+              "recall@5": 0.674603,
+              "recall@10": 0.821429,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 2,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.25,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 0,
+              "top1_accuracy": null,
+              "recall@1": null,
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null
+            },
+            "image_confusable_proxy": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 3,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.162698,
+              "recall@5": 0.563492,
+              "recall@10": 0.738095,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "final_loss": 2.366624355316162,
+          "train": {
+            "n_queries": 18,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.149369,
+            "recall@5": 0.589438,
+            "recall@10": 0.818478,
+            "mrr": 1.0
+          },
+          "val": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.218254,
+            "recall@5": 0.785714,
+            "recall@10": 0.904762,
+            "mrr": 1.0
+          },
+          "test": {
+            "n_queries": 3,
+            "top1_accuracy": 0.666667,
+            "recall@1": 0.107143,
+            "recall@5": 0.563492,
+            "recall@10": 0.738095,
+            "mrr": 0.833333
+          },
+          "all": {
+            "n_queries": 24,
+            "top1_accuracy": 0.958333,
+            "recall@1": 0.152701,
+            "recall@5": 0.61073,
+            "recall@10": 0.819216,
+            "mrr": 0.979167
+          },
+          "category": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 21,
+              "top1_accuracy": 0.952381,
+              "recall@1": 0.154675,
+              "recall@5": 0.614643,
+              "recall@10": 0.821167,
+              "mrr": 0.97619
+            },
+            "constitutional_isomer": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.3,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.083333,
+              "recall@5": 0.333333,
+              "recall@10": 0.583333,
+              "mrr": 1.0
+            },
+            "image_confusable_proxy": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.072527,
+              "recall@5": 0.362637,
+              "recall@10": 0.725275,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 13,
+              "top1_accuracy": 0.923077,
+              "recall@1": 0.13222,
+              "recall@5": 0.577768,
+              "recall@10": 0.803959,
+              "mrr": 0.961538
+            }
+          },
+          "category_heldout": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 6,
+              "top1_accuracy": 0.833333,
+              "recall@1": 0.162698,
+              "recall@5": 0.674603,
+              "recall@10": 0.821429,
+              "mrr": 0.916667
+            },
+            "constitutional_isomer": {
+              "n_queries": 2,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.25,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 0,
+              "top1_accuracy": null,
+              "recall@1": null,
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null
+            },
+            "image_confusable_proxy": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 3,
+              "top1_accuracy": 0.666667,
+              "recall@1": 0.134921,
+              "recall@5": 0.563492,
+              "recall@10": 0.738095,
+              "mrr": 0.833333
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "final_loss": 2.3596737384796143,
+          "train": {
+            "n_queries": 18,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.149369,
+            "recall@5": 0.589438,
+            "recall@10": 0.822751,
+            "mrr": 1.0
+          },
+          "val": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.218254,
+            "recall@5": 0.785714,
+            "recall@10": 0.904762,
+            "mrr": 1.0
+          },
+          "test": {
+            "n_queries": 3,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.134921,
+            "recall@5": 0.535714,
+            "recall@10": 0.710317,
+            "mrr": 1.0
+          },
+          "all": {
+            "n_queries": 24,
+            "top1_accuracy": 1.0,
+            "recall@1": 0.156174,
+            "recall@5": 0.607257,
+            "recall@10": 0.818948,
+            "mrr": 1.0
+          },
+          "category": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 21,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.158643,
+              "recall@5": 0.610675,
+              "recall@10": 0.820862,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.3,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.083333,
+              "recall@5": 0.333333,
+              "recall@10": 0.583333,
+              "mrr": 1.0
+            },
+            "image_confusable_proxy": {
+              "n_queries": 5,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.072527,
+              "recall@5": 0.362637,
+              "recall@10": 0.725275,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 13,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.138631,
+              "recall@5": 0.571358,
+              "recall@10": 0.803466,
+              "mrr": 1.0
+            }
+          },
+          "category_heldout": {
+            "same_scaffold_different_substituent": {
+              "n_queries": 6,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.176587,
+              "recall@5": 0.660714,
+              "recall@10": 0.80754,
+              "mrr": 1.0
+            },
+            "constitutional_isomer": {
+              "n_queries": 2,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.25,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "mrr": 1.0
+            },
+            "high_similarity_different_scaffold": {
+              "n_queries": 0,
+              "top1_accuracy": null,
+              "recall@1": null,
+              "recall@5": null,
+              "recall@10": null,
+              "mrr": null
+            },
+            "image_confusable_proxy": {
+              "n_queries": 1,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0
+            },
+            "ordinary": {
+              "n_queries": 3,
+              "top1_accuracy": 1.0,
+              "recall@1": 0.162698,
+              "recall@5": 0.535714,
+              "recall@10": 0.710317,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "mean_seed": {
+        "train": {
+          "n_queries": 18.0,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.149369,
+          "recall@5": 0.589438,
+          "recall@10": 0.819902,
+          "mrr": 1.0
+        },
+        "val": {
+          "n_queries": 3.0,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.218254,
+          "recall@5": 0.785714,
+          "recall@10": 0.904762,
+          "mrr": 1.0
+        },
+        "test": {
+          "n_queries": 3.0,
+          "top1_accuracy": 0.888889,
+          "recall@1": 0.125662,
+          "recall@5": 0.554233,
+          "recall@10": 0.728836,
+          "mrr": 0.944444
+        },
+        "all": {
+          "n_queries": 24.0,
+          "top1_accuracy": 0.986111,
+          "recall@1": 0.155016,
+          "recall@5": 0.609572,
+          "recall@10": 0.819127,
+          "mrr": 0.993056
+        }
+      },
+      "category_metrics_all24": {
+        "same_scaffold_different_substituent": {
+          "top1_accuracy": 0.984127,
+          "recall@1": 0.15732,
+          "recall@5": 0.61332,
+          "recall@10": 0.821065,
+          "mrr": 0.992063
+        },
+        "constitutional_isomer": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.3,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "high_similarity_different_scaffold": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.083333,
+          "recall@5": 0.333333,
+          "recall@10": 0.583333,
+          "mrr": 1.0
+        },
+        "image_confusable_proxy": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.072527,
+          "recall@5": 0.362637,
+          "recall@10": 0.725275,
+          "mrr": 1.0
+        },
+        "ordinary": {
+          "top1_accuracy": 0.974359,
+          "recall@1": 0.136494,
+          "recall@5": 0.575631,
+          "recall@10": 0.803795,
+          "mrr": 0.987179
+        }
+      },
+      "category_metrics_heldout": {
+        "same_scaffold_different_substituent": {
+          "top1_accuracy": 0.944444,
+          "recall@1": 0.171957,
+          "recall@5": 0.669973,
+          "recall@10": 0.816799,
+          "mrr": 0.972222
+        },
+        "constitutional_isomer": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.25,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "high_similarity_different_scaffold": {
+          "top1_accuracy": null,
+          "recall@1": null,
+          "recall@5": null,
+          "recall@10": null,
+          "mrr": null
+        },
+        "image_confusable_proxy": {
+          "top1_accuracy": 1.0,
+          "recall@1": 0.071429,
+          "recall@5": 0.357143,
+          "recall@10": 0.714286,
+          "mrr": 1.0
+        },
+        "ordinary": {
+          "top1_accuracy": 0.888889,
+          "recall@1": 0.153439,
+          "recall@5": 0.554233,
+          "recall@10": 0.728836,
+          "mrr": 0.944444
+        }
+      },
+      "final_model": {
+        "path": "artifacts/reranker/listwise.pt",
+        "seed": 42
+      }
+    }
+  },
+  "confusion_groups": {
+    "same_scaffold_different_substituent": {
+      "n_queries": 21,
+      "heldout_n": 6,
+      "query_ids": [
+        "pubchem:CID2244",
+        "pubchem:CID338",
+        "pubchem:CID4133",
+        "pubchem:CID243",
+        "pubchem:CID240",
+        "pubchem:CID1140",
+        "pubchem:CID996",
+        "pubchem:CID6115",
+        "pubchem:CID7416",
+        "pubchem:CID2519",
+        "pubchem:CID5429",
+        "pubchem:CID2153",
+        "pubchem:CID4687",
+        "pubchem:CID681",
+        "pubchem:CID439260",
+        "pubchem:CID5816",
+        "pubchem:CID5610",
+        "pubchem:CID6106",
+        "pubchem:CID6306",
+        "pubchem:CID6287",
+        "pubchem:CID5950"
+      ],
+      "query_names": [
+        "Aspirin",
+        "Salicylic Acid",
+        "Methyl Salicylate",
+        "Benzoic Acid",
+        "Benzaldehyde",
+        "Toluene",
+        "Phenol",
+        "Aniline",
+        "Nitrobenzene",
+        "Caffeine",
+        "Theobromine",
+        "Theophylline",
+        "Paraxanthine",
+        "Dopamine",
+        "Norepinephrine",
+        "Epinephrine",
+        "Tyramine",
+        "L-Leucine",
+        "L-Isoleucine",
+        "L-Valine",
+        "L-Alanine"
+      ]
+    },
+    "constitutional_isomer": {
+      "n_queries": 5,
+      "heldout_n": 2,
+      "query_ids": [
+        "pubchem:CID5429",
+        "pubchem:CID2153",
+        "pubchem:CID4687",
+        "pubchem:CID6106",
+        "pubchem:CID6306"
+      ],
+      "query_names": [
+        "Theobromine",
+        "Theophylline",
+        "Paraxanthine",
+        "L-Leucine",
+        "L-Isoleucine"
+      ]
+    },
+    "high_similarity_different_scaffold": {
+      "n_queries": 1,
+      "heldout_n": 0,
+      "query_ids": [
+        "pubchem:CID3672"
+      ],
+      "query_names": [
+        "Ibuprofen, (+-)-"
+      ]
+    },
+    "image_confusable_proxy": {
+      "n_queries": 5,
+      "heldout_n": 1,
+      "query_ids": [
+        "pubchem:CID240",
+        "pubchem:CID1140",
+        "pubchem:CID996",
+        "pubchem:CID6115",
+        "pubchem:CID7416"
+      ],
+      "query_names": [
+        "Benzaldehyde",
+        "Toluene",
+        "Phenol",
+        "Aniline",
+        "Nitrobenzene"
+      ]
+    },
+    "ordinary": {
+      "n_queries": 13,
+      "heldout_n": 3,
+      "query_ids": [
+        "pubchem:CID2244",
+        "pubchem:CID338",
+        "pubchem:CID4133",
+        "pubchem:CID243",
+        "pubchem:CID241",
+        "pubchem:CID2519",
+        "pubchem:CID681",
+        "pubchem:CID439260",
+        "pubchem:CID5816",
+        "pubchem:CID5610",
+        "pubchem:CID6287",
+        "pubchem:CID5950",
+        "pubchem:CID750"
+      ],
+      "query_names": [
+        "Aspirin",
+        "Salicylic Acid",
+        "Methyl Salicylate",
+        "Benzoic Acid",
+        "Benzene",
+        "Caffeine",
+        "Dopamine",
+        "Norepinephrine",
+        "Epinephrine",
+        "Tyramine",
+        "L-Valine",
+        "L-Alanine",
+        "Glycine"
+      ]
+    }
+  },
+  "baseline_category_all24": {
+    "same_scaffold_different_substituent": {
+      "n_queries": 21,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.158643,
+      "recall@5": 0.599076,
+      "recall@10": 0.769972,
+      "mrr": 1.0
+    },
+    "constitutional_isomer": {
+      "n_queries": 5,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.3,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "high_similarity_different_scaffold": {
+      "n_queries": 1,
+      "top1_accuracy": 0.0,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.25,
+      "mrr": 0.125
+    },
+    "image_confusable_proxy": {
+      "n_queries": 5,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.072527,
+      "recall@5": 0.362637,
+      "recall@10": 0.667033,
+      "mrr": 1.0
+    },
+    "ordinary": {
+      "n_queries": 13,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.138631,
+      "recall@5": 0.55262,
+      "recall@10": 0.73084,
+      "mrr": 1.0
+    }
+  },
+  "baseline_category_heldout": {
+    "same_scaffold_different_substituent": {
+      "n_queries": 6,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.176587,
+      "recall@5": 0.674603,
+      "recall@10": 0.799603,
+      "mrr": 1.0
+    },
+    "constitutional_isomer": {
+      "n_queries": 2,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.25,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "high_similarity_different_scaffold": {
+      "n_queries": 0,
+      "top1_accuracy": null,
+      "recall@1": null,
+      "recall@5": null,
+      "recall@10": null,
+      "mrr": null
+    },
+    "image_confusable_proxy": {
+      "n_queries": 1,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.071429,
+      "recall@5": 0.357143,
+      "recall@10": 0.642857,
+      "mrr": 1.0
+    },
+    "ordinary": {
+      "n_queries": 3,
+      "top1_accuracy": 1.0,
+      "recall@1": 0.162698,
+      "recall@5": 0.563492,
+      "recall@10": 0.718254,
+      "mrr": 1.0
+    }
+  },
+  "notes": [
+    "Candidate pools are fixed top-20 fingerprint candidates; pools miss some same-scaffold positives (coverage shown).",
+    "Training queries are the 18 eligible train-split queries; val=3, test=3. All24 includes training queries and is in-sample.",
+    "Triplet uses all positive-negative candidate pairs per query with margin 0.1; Listwise is multi-positive ListNet softmax.",
+    "Confusion groups come from structural mining; categories overlap. 'ordinary' = eligible queries with no constitutional-isomer/high-sim-cross-scaffold/image-proxy negative in mining output.",
+    "Held-out confusion cells are tiny (often 0-2 queries); treat them as descriptive only."
+  ],
+  "_deprecated": "v1 candidate pools included validation/test entities; only query-level evidence. Use reranker_comparison_v2.json (protocol-isolated) instead."
+}

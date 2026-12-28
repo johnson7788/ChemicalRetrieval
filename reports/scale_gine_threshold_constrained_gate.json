@@ -1,0 +1,8 @@
+{
+  "name": "scale-gine-threshold-constrained-gate-v1",
+  "created_at": "2026-12-25T16:35:00+08:00",
+  "status": "frozen after entity validation, before entity test evaluation",
+  "config": {"GINE": "entity_level seed42 GINE+SupCon", "K": 20, "threshold": 0.7, "rule": "among union of GINE top20 and Morgan top20 candidates with Tanimoto>=0.7, pick highest GINE cosine; if none, GINE top1"},
+  "validation": {"n": 8770, "morgan": {"same1": 0.8025, "tani1": 0.5111}, "constrained": {"same1": 0.8921, "tani1": 0.5111}, "same_diff_ci": [0.083238, 0.096693]},
+  "success_requires": ["entity test same-scaffold Hit@1 > Morgan .7972", "entity test Tanimoto>=.7 Hit@1 >= Morgan .5078 (no drop)", "report paired CIs; hybrid uses Morgan Tanimoto at retrieval time"]
+}

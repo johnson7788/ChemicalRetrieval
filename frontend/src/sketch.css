@@ -1,0 +1,87 @@
+.mol-sketch {
+  --ms-blue: var(--primary, #2466d9);
+  color: #293d57;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mol-sketch .ms-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.mol-sketch .ms-row > span {
+  color: #53657c;
+  margin-right: 6px;
+}
+.mol-sketch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 6px;
+  border: 1px solid #dae2ed;
+  min-width: 34px;
+  min-height: 32px;
+  padding: 4px 9px;
+  cursor: pointer;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.mol-sketch button:not(:disabled):hover,
+.mol-sketch button[aria-pressed="true"] {
+  background: #eff6ff;
+  border-color: var(--ms-blue);
+  color: var(--ms-blue);
+}
+.mol-sketch button:focus-visible {
+  outline: 2px solid var(--ms-blue);
+  outline-offset: 2px;
+}
+.mol-sketch button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mol-sketch .ms-undo,
+.mol-sketch .ms-apply {
+  margin-left: auto;
+}
+.mol-sketch .ms-pad {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #d5e0ee;
+  background: radial-gradient(#dce5f0 1px, transparent 1px) center / 20px 20px
+    white;
+  cursor: crosshair;
+  user-select: none;
+}
+.mol-sketch .ms-pad g {
+  cursor: pointer;
+}
+.mol-sketch .ms-note {
+  color: #576981;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.mol-sketch .ms-error {
+  color: #ad2430;
+  overflow-wrap: anywhere;
+}
+.mol-sketch .ms-bottom {
+  margin: 14px 0 0;
+}
+.mol-sketch button.ms-apply {
+  padding: 7px 19px;
+  background: var(--ms-blue);
+  color: white;
+  border-color: transparent;
+}
+.mol-sketch button.ms-apply:not(:disabled):hover {
+  background: #174db5;
+  color: white;
+}

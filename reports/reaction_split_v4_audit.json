@@ -1,0 +1,43 @@
+{
+  "name": "reaction-split-v4-audit-v1",
+  "summary": {
+    "train": {
+      "n_reactions": 50037,
+      "n_products": 1317,
+      "n_reactants": 1552
+    },
+    "val": {
+      "n_reactions": 5587,
+      "n_products": 164,
+      "n_reactants": 267
+    },
+    "test": {
+      "n_reactions": 3570,
+      "n_products": 170,
+      "n_reactants": 310
+    },
+    "quarantined": {
+      "n_reactions": 11722,
+      "by_old_split": {
+        "test": 894,
+        "train": 10130,
+        "val": 698
+      }
+    }
+  },
+  "product_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "reactant_overlap": {
+    "train_val": 144,
+    "train_test": 157,
+    "val_test": 60
+  },
+  "conflict_molecules": 314,
+  "checks": {
+    "retained_train_val_test_touch_holdout_scaffold_or_connectivity": 0,
+    "sum_reactions_equals_source": true
+  }
+}

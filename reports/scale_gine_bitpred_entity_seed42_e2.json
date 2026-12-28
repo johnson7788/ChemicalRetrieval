@@ -1,0 +1,44 @@
+{
+  "args": {
+    "seed": 42,
+    "epochs": 2,
+    "batch_size": 512,
+    "lr": 0.0001,
+    "bit_weight": 1.0,
+    "sup_weight": 0.2,
+    "init": "artifacts/scale_gine_super/entity_level_pretrained_seed42_e5_lr0.0003_T0.1.pt",
+    "report": "/tmp/gine_bitpred_e2.json",
+    "out": "artifacts/scale_gine_bitpred"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "bit_bce": 0.4507,
+      "supcon": 3.7782
+    },
+    {
+      "epoch": 2,
+      "bit_bce": 0.0886,
+      "supcon": 3.6777
+    }
+  ],
+  "val_same_scaffold": {
+    "hit@1": 0.927708,
+    "hit@5": 0.973774,
+    "hit@10": 0.98187,
+    "mrr@10": 0.947986
+  },
+  "val_tanimoto_threshold": {
+    "0.7": {
+      "hit@1": 0.3292,
+      "hit@5": 0.4281,
+      "hit@10": 0.4491
+    },
+    "0.8": {
+      "hit@1": 0.1665,
+      "hit@5": 0.2147,
+      "hit@10": 0.2251
+    }
+  },
+  "checkpoint": "artifacts/scale_gine_bitpred/entity_level_seed42_e2.pt"
+}

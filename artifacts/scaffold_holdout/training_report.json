@@ -1,0 +1,20 @@
+{
+  "name": "scaffold-holdout-training",
+  "scaffold_split_sizes": {
+    "train": 19,
+    "val": 5,
+    "test": 4
+  },
+  "graph_epochs": 60,
+  "alignment_epochs": 500,
+  "seed": 42,
+  "graph_final_loss": 0.828880786895752,
+  "alignment_final_loss": 0.4464602470397949,
+  "graph_checkpoint": "artifacts/scaffold_holdout/graph.pt",
+  "alignment_checkpoint": "artifacts/scaffold_holdout/alignment.pt",
+  "notes": [
+    "Trained from random initialization using scaffold_split.train only.",
+    "scaffold_split.val is not used for selection; no tuning on test.",
+    "scaffold_split.test contains xanthines whose Murcko scaffold is absent from train."
+  ]
+}

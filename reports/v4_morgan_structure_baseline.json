@@ -1,0 +1,37 @@
+{
+  "name": "v4-morgan-structure-baseline-v1",
+  "direction": "structure_to_structure_scaffold",
+  "candidate_library": "data/eval_v4/candidate_library.json all_100k",
+  "splits": {
+    "val": {
+      "n_valid": 7791,
+      "hit@1": 0.703376,
+      "hit@5": 0.883712,
+      "hit@10": 0.921705,
+      "mrr@10": 0.779488,
+      "ci_hit@1": {
+        "mean": 0.703376,
+        "ci_low": 0.693749,
+        "ci_high": 0.713904,
+        "n": 7791,
+        "n_resamples": 1000,
+        "seed": 20261224
+      }
+    },
+    "test": {
+      "n_valid": 8019,
+      "hit@1": 0.717671,
+      "hit@5": 0.891134,
+      "hit@10": 0.923931,
+      "mrr@10": 0.79168,
+      "ci_hit@1": {
+        "mean": 0.717671,
+        "ci_low": 0.707941,
+        "ci_high": 0.727397,
+        "n": 8019,
+        "n_resamples": 1000,
+        "seed": 20261224
+      }
+    }
+  }
+}

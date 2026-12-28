@@ -1,0 +1,50 @@
+{
+  "name": "v4-r2-smoke-seed42",
+  "stage": "smoke_only_unmatched_budget_exploratory",
+  "n_train": 2048,
+  "steps": 4,
+  "history": {
+    "shared": {
+      "loss": 9.5882,
+      "steps": 4
+    },
+    "ind_image": {
+      "loss": 3.9047,
+      "steps": 4
+    },
+    "ind_name": {
+      "loss": 1.7795,
+      "steps": 4
+    },
+    "ind_deid": {
+      "loss": 3.8045,
+      "steps": 4
+    }
+  },
+  "shared": {
+    "structure_to_image": 0.0018,
+    "image_to_structure": 0.0018,
+    "structure_to_name": 0.026,
+    "name_to_structure": 0.0382,
+    "structure_to_description_deid": 0.0026,
+    "description_deid_to_structure": 0.0029
+  },
+  "independent": {
+    "structure_to_image": 0.0018,
+    "image_to_structure": 0.0022,
+    "structure_to_name": 0.0268,
+    "name_to_structure": 0.0382,
+    "structure_to_description_deid": 0.0024,
+    "description_deid_to_structure": 0.0026
+  },
+  "shared_guard_hit1": 0.8749,
+  "independent_guard_hit1": [
+    0.8752,
+    0.8746,
+    0.874
+  ],
+  "independent_guard_hit1_mean": 0.8746,
+  "shared_macro": 0.0122,
+  "independent_macro": 0.0123,
+  "guard_recheck_note": "self-exclusion fixed; _eval_rank is not valid for scaffold guard"
+}

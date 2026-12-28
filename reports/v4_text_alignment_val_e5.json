@@ -1,0 +1,150 @@
+{
+  "name": "v4-text-alignment-val-v1",
+  "seed": 42,
+  "epochs": 5,
+  "structure_tower": "V4 GINE+SupCon seed42 (frozen)",
+  "variants": {
+    "name": {
+      "train_history": [
+        {
+          "epoch": 1,
+          "loss": 5.072251977799814,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 2,
+          "loss": 3.5535304863241652,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 3,
+          "loss": 3.1934374706654607,
+          "seconds": 0.6
+        },
+        {
+          "epoch": 4,
+          "loss": 3.0032805438283123,
+          "seconds": 0.6
+        },
+        {
+          "epoch": 5,
+          "loss": 2.882838511768776,
+          "seconds": 0.5
+        }
+      ],
+      "val": {
+        "structure_to_name": {
+          "hit@1": 0.0134,
+          "hit@5": 0.0569,
+          "hit@10": 0.0931,
+          "mrr@10": 0.0327,
+          "n_queries": 10000
+        },
+        "name_to_structure": {
+          "hit@1": 0.0242,
+          "hit@5": 0.0785,
+          "hit@10": 0.1244,
+          "mrr@10": 0.0487,
+          "n_queries": 10000
+        }
+      },
+      "checkpoint": "artifacts/v4_text_alignment/name_seed42.pt"
+    },
+    "description": {
+      "train_history": [
+        {
+          "epoch": 1,
+          "loss": 6.6093114418319505,
+          "seconds": 0.4
+        },
+        {
+          "epoch": 2,
+          "loss": 4.903105065792421,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 3,
+          "loss": 4.324485013756571,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 4,
+          "loss": 4.067629005335554,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 5,
+          "loss": 3.9024750914754747,
+          "seconds": 0.5
+        }
+      ],
+      "val": {
+        "structure_to_description": {
+          "hit@1": 0.0051,
+          "hit@5": 0.0208,
+          "hit@10": 0.0362,
+          "mrr@10": 0.0125,
+          "n_queries": 10000
+        },
+        "description_to_structure": {
+          "hit@1": 0.006,
+          "hit@5": 0.0229,
+          "hit@10": 0.0414,
+          "mrr@10": 0.0138,
+          "n_queries": 10000
+        }
+      },
+      "checkpoint": "artifacts/v4_text_alignment/description_seed42.pt"
+    },
+    "description_deid": {
+      "train_history": [
+        {
+          "epoch": 1,
+          "loss": 6.940902474560315,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 2,
+          "loss": 6.199889306780658,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 3,
+          "loss": 5.739674317685863,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 4,
+          "loss": 5.49763404870335,
+          "seconds": 0.5
+        },
+        {
+          "epoch": 5,
+          "loss": 5.357079575333414,
+          "seconds": 0.6
+        }
+      ],
+      "val": {
+        "structure_to_description_deid": {
+          "hit@1": 0.0004,
+          "hit@5": 0.0028,
+          "hit@10": 0.004,
+          "mrr@10": 0.0013,
+          "n_queries": 10000
+        },
+        "description_deid_to_structure": {
+          "hit@1": 0.0023,
+          "hit@5": 0.0056,
+          "hit@10": 0.0087,
+          "mrr@10": 0.0038,
+          "n_queries": 10000
+        }
+      },
+      "checkpoint": "artifacts/v4_text_alignment/description_deid_seed42.pt"
+    }
+  },
+  "notes": [
+    "deid rule: replace exact leading 'name (PubChem CID n) ' with 'This compound '",
+    "name is the only non-template source text in 100k; description is a property template"
+  ]
+}

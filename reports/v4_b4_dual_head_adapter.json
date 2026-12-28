@@ -1,0 +1,88 @@
+{
+  "name": "v4-b4-dual-head-adapter-v1",
+  "before": {
+    "structure_to_image": {
+      "hit@1": 0.0002,
+      "hit@5": 0.0011,
+      "hit@10": 0.0023,
+      "mrr@10": 0.0006,
+      "n": 10000
+    },
+    "structure_to_name": {
+      "hit@1": 0.0196,
+      "hit@5": 0.0741,
+      "hit@10": 0.1183,
+      "mrr@10": 0.0433,
+      "n": 10000
+    },
+    "image_to_structure": {
+      "hit@1": 0.0004,
+      "hit@5": 0.0034,
+      "hit@10": 0.0064,
+      "mrr@10": 0.0019,
+      "n": 10000
+    },
+    "name_to_structure": {
+      "hit@1": 0.0305,
+      "hit@5": 0.1021,
+      "hit@10": 0.16,
+      "mrr@10": 0.0622,
+      "n": 10000
+    },
+    "structure_to_structure_scaffold": {
+      "hit@1": 0.8777
+    }
+  },
+  "after": {
+    "structure_to_image": {
+      "hit@1": 0.0052,
+      "hit@5": 0.023,
+      "hit@10": 0.0404,
+      "mrr@10": 0.0132,
+      "n": 10000
+    },
+    "structure_to_name": {
+      "hit@1": 0.0325,
+      "hit@5": 0.108,
+      "hit@10": 0.1711,
+      "mrr@10": 0.0668,
+      "n": 10000
+    },
+    "image_to_structure": {
+      "hit@1": 0.0047,
+      "hit@5": 0.0196,
+      "hit@10": 0.0331,
+      "mrr@10": 0.0111,
+      "n": 10000
+    },
+    "name_to_structure": {
+      "hit@1": 0.0442,
+      "hit@5": 0.1394,
+      "hit@10": 0.2064,
+      "mrr@10": 0.0857,
+      "n": 10000
+    },
+    "structure_to_structure_scaffold": {
+      "hit@1": 0.8777
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 4.504360328054732,
+      "seconds": 25.6
+    },
+    {
+      "epoch": 2,
+      "loss": 3.7968499106206712,
+      "seconds": 24.2
+    },
+    {
+      "epoch": 3,
+      "loss": 3.5556438234960956,
+      "seconds": 24.7
+    }
+  ],
+  "guard_same_scaffold": 0.8777,
+  "note": "structure guard uses frozen z0; crossmodal uses shared residual adapter output"
+}

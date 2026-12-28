@@ -1,0 +1,47 @@
+{
+  "args": {
+    "seed": 42,
+    "epochs": 2,
+    "anchors": 256,
+    "threshold": 0.7,
+    "scale": 20.0,
+    "sup_weight": 0.1,
+    "lr": 0.0001,
+    "init": "artifacts/scale_gine_hardpos/entity_level_seed42_e1_sup0.5_scale20.0.pt",
+    "report": "reports/scale_gine_hardpos_entity_seed42_e3sup01.json",
+    "out": "artifacts/scale_gine_hardpos"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "threshold_loss": 0.28241873295218856,
+      "supcon_loss": 3.6145331859588623,
+      "seconds": 4.5
+    },
+    {
+      "epoch": 2,
+      "threshold_loss": 0.2274761841252998,
+      "supcon_loss": 3.5755341282597293,
+      "seconds": 4.1
+    }
+  ],
+  "val_same_scaffold": {
+    "hit@1": 0.828848,
+    "hit@5": 0.91813,
+    "hit@10": 0.93854,
+    "mrr@10": 0.867384
+  },
+  "val_tanimoto_threshold": {
+    "0.7": {
+      "hit@1": 0.3613,
+      "hit@5": 0.4568,
+      "hit@10": 0.4782
+    },
+    "0.8": {
+      "hit@1": 0.1935,
+      "hit@5": 0.2336,
+      "hit@10": 0.2409
+    }
+  },
+  "checkpoint": "artifacts/scale_gine_hardpos/entity_level_seed42_e2_sup0.1_scale20.0.pt"
+}

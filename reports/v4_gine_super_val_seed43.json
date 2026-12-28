@@ -1,0 +1,86 @@
+{
+  "name": "v4-gine-supervised-val-v1",
+  "seed": 43,
+  "epochs": 5,
+  "train": {
+    "groups_ge2": 3768,
+    "steps_per_epoch": 140,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.5260035510574068,
+        "seconds": 5.5
+      },
+      {
+        "epoch": 2,
+        "loss": 0.7760189120258604,
+        "seconds": 5.2
+      },
+      {
+        "epoch": 3,
+        "loss": 0.6090228383030211,
+        "seconds": 5.6
+      },
+      {
+        "epoch": 4,
+        "loss": 0.52685455594744,
+        "seconds": 5.6
+      },
+      {
+        "epoch": 5,
+        "loss": 0.48319379155124936,
+        "seconds": 6.2
+      }
+    ]
+  },
+  "val": {
+    "split": "v4_scaffold_val",
+    "query_count": 10000,
+    "eligible_query_count": 7791,
+    "excluded_no_same_scaffold_candidate": 2209,
+    "n_relevant_total": 533036,
+    "mean_relevant_per_query": 68.417,
+    "candidate_gallery_size": 100000,
+    "labels": "same Bemis-Murcko scaffold; query itself excluded",
+    "hit@1": 0.876396,
+    "hit@5": 0.957387,
+    "hit@10": 0.972789,
+    "mrr@10": 0.910916,
+    "micro_recall@10": 0.09309878,
+    "bootstrap_ci_95": {
+      "hit@1": {
+        "mean": 0.876396,
+        "ci_low": 0.869208,
+        "ci_high": 0.883715,
+        "n": 7791,
+        "n_resamples": 1000,
+        "seed": 20261224
+      },
+      "hit@5": {
+        "mean": 0.957387,
+        "ci_low": 0.95302,
+        "ci_high": 0.962136,
+        "n": 7791,
+        "n_resamples": 1000,
+        "seed": 20261224
+      },
+      "hit@10": {
+        "mean": 0.972789,
+        "ci_low": 0.96881,
+        "ci_high": 0.976386,
+        "n": 7791,
+        "n_resamples": 1000,
+        "seed": 20261224
+      },
+      "mrr@10": {
+        "mean": 0.910916,
+        "ci_low": 0.905756,
+        "ci_high": 0.916574,
+        "n": 7791,
+        "n_resamples": 1000,
+        "seed": 20261224
+      }
+    }
+  },
+  "checkpoint": "artifacts/v4_gine_super/v4_scaffold_pretrained_seed43_e5.pt"
+}

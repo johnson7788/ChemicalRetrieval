@@ -1,0 +1,12 @@
+{
+  "n_train": 80000,
+  "n_anchors_with_top1_ge_0.7": 34775,
+  "n_anchors_with_any_top10_ge_0.7": 34775,
+  "n_anchors_with_top1_ge_0.8": 16586,
+  "top1_sim_median": 0.6744186282157898,
+  "top1_sim_mean": 0.6761743426322937,
+  "n_top10_ge_0.7_pairs": 103466,
+  "n_top10_ge_0.8_pairs": 45307,
+  "n_top10_ge_0.5_pairs": 463929,
+  "top10_mean": 0.5335837006568909
+}

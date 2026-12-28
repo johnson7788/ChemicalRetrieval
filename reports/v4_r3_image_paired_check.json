@@ -1,0 +1,37 @@
+{
+  "name": "v4-r3-image-paired-check-v1",
+  "subset_n": 1000,
+  "seed": 20261225,
+  "preprocessing": "PIL convert L -> resize(64,64) uint8 -> x/255-.5/.5 -> image tensor",
+  "model": "B3 finetune seed42",
+  "variants": {
+    "original_160": {
+      "hit@1": 0.115,
+      "hit@5": 0.28,
+      "median_rank": 20.0,
+      "mean_rank": 287.9,
+      "mean_cos_to_original_embedding": 1.0,
+      "mean_abs_pixel_diff": 0.0,
+      "fraction_pixels_different": 0.0
+    },
+    "rdkit_default_160": {
+      "hit@1": 0.115,
+      "hit@5": 0.28,
+      "median_rank": 20.0,
+      "mean_rank": 287.9,
+      "mean_cos_to_original_embedding": 1.0,
+      "mean_abs_pixel_diff": 0.0,
+      "fraction_pixels_different": 0.0
+    },
+    "rdkit_default_128": {
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "median_rank": 7933.0,
+      "mean_rank": 16161.9,
+      "mean_cos_to_original_embedding": 0.3857,
+      "mean_abs_pixel_diff": 2.3112,
+      "fraction_pixels_different": 0.1176
+    }
+  },
+  "seconds": 3.3
+}

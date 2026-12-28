@@ -1,0 +1,9 @@
+{
+  "name": "v4-b3-finetune-same-scaffold-val-v1",
+  "n": 7791,
+  "hit@1": 0.6217,
+  "hit@5": 0.7922,
+  "hit@10": 0.8374,
+  "mrr@10": 0.694,
+  "baseline_gine_sup_hit@1": 0.8777
+}

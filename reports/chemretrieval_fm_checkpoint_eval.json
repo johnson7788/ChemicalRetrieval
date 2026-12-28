@@ -1,0 +1,869 @@
+{
+  "similarity_and_attributes_and_knowledge": {
+    "all28": {
+      "similarity_retrieval": {
+        "n_queries": 24,
+        "recall@1": 0.152282,
+        "recall@5": 0.595238,
+        "recall@10": 0.8125,
+        "mrr": 1.0
+      },
+      "local_structure": {
+        "all_attribute_mae": 0.017575,
+        "functional_group_accuracy": 1.0,
+        "functional_group_f1": 1.0,
+        "n_entities": 28
+      },
+      "knowledge_retrieval": {
+        "n_queries": 28,
+        "gallery_size": 28,
+        "recall@1": 0.714286,
+        "recall@5": 0.928571,
+        "recall@10": 0.928571,
+        "mrr": 0.805826
+      },
+      "knowledge_ranks": [
+        18,
+        11,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        4,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "attribute_logits_shape": [
+        28,
+        25
+      ]
+    },
+    "val": {
+      "similarity_retrieval": {
+        "n_queries": 3,
+        "recall@1": 0.218254,
+        "recall@5": 0.785714,
+        "recall@10": 0.904762,
+        "mrr": 1.0
+      },
+      "local_structure": {
+        "all_attribute_mae": 0.022738,
+        "functional_group_accuracy": 1.0,
+        "functional_group_f1": 1.0,
+        "n_entities": 3
+      },
+      "knowledge_retrieval": {
+        "n_queries": 3,
+        "gallery_size": 28,
+        "recall@1": 0.0,
+        "recall@5": 0.666667,
+        "recall@10": 0.666667,
+        "mrr": 0.224747
+      },
+      "knowledge_ranks": [
+        4,
+        11,
+        3
+      ],
+      "attribute_logits_shape": [
+        28,
+        25
+      ]
+    },
+    "test": {
+      "similarity_retrieval": {
+        "n_queries": 3,
+        "recall@1": 0.130952,
+        "recall@5": 0.547619,
+        "recall@10": 0.738095,
+        "mrr": 1.0
+      },
+      "local_structure": {
+        "all_attribute_mae": 0.030754,
+        "functional_group_accuracy": 1.0,
+        "functional_group_f1": 1.0,
+        "n_entities": 3
+      },
+      "knowledge_retrieval": {
+        "n_queries": 3,
+        "gallery_size": 28,
+        "recall@1": 0.0,
+        "recall@5": 0.666667,
+        "recall@10": 0.666667,
+        "mrr": 0.351852
+      },
+      "knowledge_ranks": [
+        2,
+        18,
+        2
+      ],
+      "attribute_logits_shape": [
+        28,
+        25
+      ]
+    }
+  },
+  "cross_modal": {
+    "val": {
+      "gallery_size": 28,
+      "query_count": 3,
+      "directions": {
+        "structure->image": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 0.666667,
+          "recall@10": 0.666667,
+          "mrr": 0.275641,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID2519",
+              "expected_entity_id": "pubchem:CID2519",
+              "predicted_entity_id": "pubchem:CID2153",
+              "predicted_score": 0.321685,
+              "target_score": 0.318188,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID338",
+              "expected_entity_id": "pubchem:CID338",
+              "predicted_entity_id": "pubchem:CID243",
+              "predicted_score": 0.271751,
+              "target_score": 0.156372,
+              "target_rank": 4
+            },
+            {
+              "query_entity_id": "pubchem:CID6306",
+              "expected_entity_id": "pubchem:CID6306",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.290823,
+              "target_score": -0.018423,
+              "target_rank": 13
+            }
+          ]
+        },
+        "image->structure": {
+          "n_queries": 3,
+          "recall@1": 0.333333,
+          "recall@5": 0.666667,
+          "recall@10": 1.0,
+          "mrr": 0.45,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID338",
+              "expected_entity_id": "pubchem:CID338",
+              "predicted_entity_id": "pubchem:CID2244",
+              "predicted_score": 0.365664,
+              "target_score": 0.156372,
+              "target_rank": 4
+            },
+            {
+              "query_entity_id": "pubchem:CID6306",
+              "expected_entity_id": "pubchem:CID6306",
+              "predicted_entity_id": "pubchem:CID5793",
+              "predicted_score": 0.442357,
+              "target_score": -0.018423,
+              "target_rank": 10
+            }
+          ]
+        },
+        "structure->description": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.361111,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID2519",
+              "expected_entity_id": "pubchem:CID2519",
+              "predicted_entity_id": "pubchem:CID5429",
+              "predicted_score": 0.28852,
+              "target_score": 0.220213,
+              "target_rank": 4
+            },
+            {
+              "query_entity_id": "pubchem:CID338",
+              "expected_entity_id": "pubchem:CID338",
+              "predicted_entity_id": "pubchem:CID243",
+              "predicted_score": 0.473163,
+              "target_score": 0.404183,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID6306",
+              "expected_entity_id": "pubchem:CID6306",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.522,
+              "target_score": 0.147844,
+              "target_rank": 3
+            }
+          ]
+        },
+        "description->structure": {
+          "n_queries": 3,
+          "recall@1": 0.666667,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.833333,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID6306",
+              "expected_entity_id": "pubchem:CID6306",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.169342,
+              "target_score": 0.147844,
+              "target_rank": 2
+            }
+          ]
+        },
+        "structure->name": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 0.666667,
+          "recall@10": 0.666667,
+          "mrr": 0.269608,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID2519",
+              "expected_entity_id": "pubchem:CID2519",
+              "predicted_entity_id": "pubchem:CID4687",
+              "predicted_score": 0.255008,
+              "target_score": 0.124101,
+              "target_rank": 4
+            },
+            {
+              "query_entity_id": "pubchem:CID338",
+              "expected_entity_id": "pubchem:CID338",
+              "predicted_entity_id": "pubchem:CID243",
+              "predicted_score": 0.462719,
+              "target_score": 0.359649,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID6306",
+              "expected_entity_id": "pubchem:CID6306",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.486406,
+              "target_score": -0.247999,
+              "target_rank": 17
+            }
+          ]
+        },
+        "name->structure": {
+          "n_queries": 3,
+          "recall@1": 0.666667,
+          "recall@5": 0.666667,
+          "recall@10": 0.666667,
+          "mrr": 0.686275,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID6306",
+              "expected_entity_id": "pubchem:CID6306",
+              "predicted_entity_id": "pubchem:CID241",
+              "predicted_score": 0.111028,
+              "target_score": -0.247999,
+              "target_rank": 17
+            }
+          ]
+        }
+      }
+    },
+    "test": {
+      "gallery_size": 28,
+      "query_count": 3,
+      "directions": {
+        "structure->image": {
+          "n_queries": 3,
+          "recall@1": 0.333333,
+          "recall@5": 0.666667,
+          "recall@10": 1.0,
+          "mrr": 0.458333,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID2244",
+              "expected_entity_id": "pubchem:CID2244",
+              "predicted_entity_id": "pubchem:CID4133",
+              "predicted_score": 0.396725,
+              "target_score": 0.216242,
+              "target_rank": 4
+            },
+            {
+              "query_entity_id": "pubchem:CID6106",
+              "expected_entity_id": "pubchem:CID6106",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.288013,
+              "target_score": 0.10486,
+              "target_rank": 8
+            }
+          ]
+        },
+        "image->structure": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 0.666667,
+          "recall@10": 1.0,
+          "mrr": 0.37037,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID1140",
+              "expected_entity_id": "pubchem:CID1140",
+              "predicted_entity_id": "pubchem:CID241",
+              "predicted_score": 0.314878,
+              "target_score": 0.238883,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID2244",
+              "expected_entity_id": "pubchem:CID2244",
+              "predicted_entity_id": "pubchem:CID156391",
+              "predicted_score": 0.442302,
+              "target_score": 0.216242,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID6106",
+              "expected_entity_id": "pubchem:CID6106",
+              "predicted_entity_id": "pubchem:CID4133",
+              "predicted_score": 0.280358,
+              "target_score": 0.10486,
+              "target_rank": 9
+            }
+          ]
+        },
+        "structure->description": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 0.666667,
+          "recall@10": 0.666667,
+          "mrr": 0.361111,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID1140",
+              "expected_entity_id": "pubchem:CID1140",
+              "predicted_entity_id": "pubchem:CID241",
+              "predicted_score": 0.364021,
+              "target_score": -0.129424,
+              "target_rank": 12
+            },
+            {
+              "query_entity_id": "pubchem:CID2244",
+              "expected_entity_id": "pubchem:CID2244",
+              "predicted_entity_id": "pubchem:CID4133",
+              "predicted_score": 0.444154,
+              "target_score": 0.228439,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID6106",
+              "expected_entity_id": "pubchem:CID6106",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.498509,
+              "target_score": 0.155253,
+              "target_rank": 2
+            }
+          ]
+        },
+        "description->structure": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.333333,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID1140",
+              "expected_entity_id": "pubchem:CID1140",
+              "predicted_entity_id": "pubchem:CID5816",
+              "predicted_score": -0.062178,
+              "target_score": -0.129424,
+              "target_rank": 4
+            },
+            {
+              "query_entity_id": "pubchem:CID2244",
+              "expected_entity_id": "pubchem:CID2244",
+              "predicted_entity_id": "pubchem:CID156391",
+              "predicted_score": 0.232216,
+              "target_score": 0.228439,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID6106",
+              "expected_entity_id": "pubchem:CID6106",
+              "predicted_entity_id": "pubchem:CID5950",
+              "predicted_score": 0.246466,
+              "target_score": 0.155254,
+              "target_rank": 4
+            }
+          ]
+        },
+        "structure->name": {
+          "n_queries": 3,
+          "recall@1": 0.0,
+          "recall@5": 0.333333,
+          "recall@10": 0.666667,
+          "mrr": 0.215873,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID1140",
+              "expected_entity_id": "pubchem:CID1140",
+              "predicted_entity_id": "pubchem:CID241",
+              "predicted_score": 0.280794,
+              "target_score": 0.212654,
+              "target_rank": 2
+            },
+            {
+              "query_entity_id": "pubchem:CID2244",
+              "expected_entity_id": "pubchem:CID2244",
+              "predicted_entity_id": "pubchem:CID4133",
+              "predicted_score": 0.443644,
+              "target_score": -0.090738,
+              "target_rank": 10
+            },
+            {
+              "query_entity_id": "pubchem:CID6106",
+              "expected_entity_id": "pubchem:CID6106",
+              "predicted_entity_id": "pubchem:CID6287",
+              "predicted_score": 0.462768,
+              "target_score": -0.279471,
+              "target_rank": 21
+            }
+          ]
+        },
+        "name->structure": {
+          "n_queries": 3,
+          "recall@1": 0.333333,
+          "recall@5": 0.333333,
+          "recall@10": 0.666667,
+          "mrr": 0.394608,
+          "errors": [
+            {
+              "query_entity_id": "pubchem:CID2244",
+              "expected_entity_id": "pubchem:CID2244",
+              "predicted_entity_id": "pubchem:CID3825",
+              "predicted_score": 0.151639,
+              "target_score": -0.090738,
+              "target_rank": 8
+            },
+            {
+              "query_entity_id": "pubchem:CID6106",
+              "expected_entity_id": "pubchem:CID6106",
+              "predicted_entity_id": "pubchem:CID2519",
+              "predicted_score": -0.03796,
+              "target_score": -0.279471,
+              "target_rank": 17
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reaction": {
+    "val": {
+      "split": "val",
+      "n_reactions": 59,
+      "n_unique_products": 45,
+      "gallery_size": 454,
+      "recall@1": 0.677966,
+      "recall@5": 0.983051,
+      "recall@10": 1.0,
+      "mrr": 0.792655,
+      "top1_errors": [
+        {
+          "reaction_id": "ord:ord-0f54af454e1c49e3950d93f112c4112b",
+          "true_product": "CNC(=O)c1c(Nc2cc(Nc3cc(C)nn3C)ncc2C(F)(F)F)cccc1OC",
+          "predicted_product": "CNC(=O)c1c(Nc2cc(Nc3cn(C)nc3C)ncc2C(F)(F)F)cccc1OC",
+          "predicted_score": 0.465829,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-1208d74fc7a748139625e9e704ab1724",
+          "true_product": "CC(C)(C)OC(=O)N1CCN(c2cccc3ccn(C(=O)OC(C)(C)C)c23)CC1",
+          "predicted_product": "Cc1ncccc1N1CCN(C(=O)OC(C)(C)C)CC1",
+          "predicted_score": 0.413321,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-1e9ec853eb3e43adb71af85c977827e9",
+          "true_product": "CC1CN(c2ccc(Br)cc2)C1",
+          "predicted_product": "Brc1ccc(N2CCC(N3CCCCC3)CC2)cc1",
+          "predicted_score": 0.50048,
+          "target_rank": 3
+        },
+        {
+          "reaction_id": "ord:ord-3016ae12f45142f49e43a15eaa293eb1",
+          "true_product": "CC(C)(C)OC(=O)N1CCC[C@@H](Nc2ccccn2)C1",
+          "predicted_product": "Clc1cccnc1NC1CCC1",
+          "predicted_score": 0.443377,
+          "target_rank": 6
+        },
+        {
+          "reaction_id": "ord:ord-43f679e964f04e22b49e850c529e3849",
+          "true_product": "CCOC(=O)c1cnc(Nc2ccccn2)o1",
+          "predicted_product": "CCOC(=O)c1coc(Nc2cc(Cl)ccn2)n1",
+          "predicted_score": 0.510352,
+          "target_rank": 3
+        },
+        {
+          "reaction_id": "ord:ord-56b1f4bfeebc4b8ab990b9804e798aa7",
+          "true_product": "CCOC(=O)c1cnc2cc(OCC)c(N3CCN(C(C)C)CC3)cc2c1Nc1ccc(F)cc1F",
+          "predicted_product": "CN(C)C(=O)c1cc(C2CCCN2c2cc(F)cc(C#N)c2)c2oc(N3CCOCC3)cc(=O)c2c1",
+          "predicted_score": 0.434855,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-5911a740f60145b0bc355f2a886b772f",
+          "true_product": "NCCNc1ccccc1Cl",
+          "predicted_product": "Clc1ccccc1N1CCNCC1",
+          "predicted_score": 0.464541,
+          "target_rank": 3
+        },
+        {
+          "reaction_id": "ord:ord-62cd397fe6424e97abf226dd021d8df0",
+          "true_product": "COc1nc(Nc2ccc3c(n2)OC(CC(F)(F)F)CN(C)C3)ccc1-c1ccc(=O)n(C)c1",
+          "predicted_product": "COc1nc(Nc2ccc3c(n2)OC(CC(F)(F)F)CN(C)C3)ccc1-c1cnn(C)c1",
+          "predicted_score": 0.445184,
+          "target_rank": 4
+        },
+        {
+          "reaction_id": "ord:ord-62ffd954c4be4ad5b0533c19b263b236",
+          "true_product": "CNC(=O)c1c(Nc2cc(Nc3cc(C)nn3C)ncc2C(F)(F)F)cccc1OC",
+          "predicted_product": "CNC(=O)c1c(Nc2cc(Nc3cn(C)nc3C)ncc2C(F)(F)F)cccc1OC",
+          "predicted_score": 0.456401,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-66ec8d5c98634ce5baad8122520ec3b5",
+          "true_product": "CN1CC(Nc2ncccc2Cl)CCC1=O",
+          "predicted_product": "O=C1NCCC[C@H]1Nc1ncccc1Cl",
+          "predicted_score": 0.560995,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-7c9ead47a3324fac997f2b8af6afca02",
+          "true_product": "CC(C)(C)OC(=O)Nc1cc(C(=O)O)cc(Cl)n1",
+          "predicted_product": "CCOC(=O)c1ccc(Nc2ncc(C(=O)OCC)o2)nc1",
+          "predicted_score": 0.416133,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-7f4bd58c1e854ed5b839b01e20dd39d2",
+          "true_product": "COC(=O)c1cc(Nc2ccccc2)cc(B2OC(C)(C)C(C)(C)O2)c1",
+          "predicted_product": "CN(C(=O)OC(C)(C)C)c1ccc2sc3c(-c4cccc5c(=O)cc(N6CCOCC6)oc45)cccc3c2c1",
+          "predicted_score": 0.408948,
+          "target_rank": 4
+        },
+        {
+          "reaction_id": "ord:ord-a109f4c2b76742478a5e890f91f99d62",
+          "true_product": "CS(=O)(=O)c1ccc(Nc2cncc(Cl)n2)cc1",
+          "predicted_product": "COc1ccc([N+](=O)[O-])cc1Nc1ncc(Cl)c(-c2cnn3ccccc23)n1",
+          "predicted_score": 0.434538,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-effcbe0533904d0880f0ace9776ccb21",
+          "true_product": "CNC(=O)c1cc(Cl)nc(Nc2ccccc2)c1",
+          "predicted_product": "O=C(Nc1ncccc1Cl)c1ccccc1",
+          "predicted_score": 0.408861,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-f20b22261a054781bd10039c93816deb",
+          "true_product": "Cc1cc(Nc2cc(Cl)ccn2)nc(C)n1",
+          "predicted_product": "Cc1ccnc(Nc2cc(Cl)ccn2)n1",
+          "predicted_score": 0.529628,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-f61e41a27de94fdca6031e20c1049254",
+          "true_product": "Cc1csc(NCc2ccccc2)n1",
+          "predicted_product": "CC(Nc1cnccn1)c1ccccc1",
+          "predicted_score": 0.499878,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-fb9234fb5e36477680c49d193f20e84f",
+          "true_product": "CS(=O)(=O)c1ccc(Nc2cncc(Cl)n2)cc1",
+          "predicted_product": "COc1ccc([N+](=O)[O-])cc1Nc1ncc(Cl)c(-c2cnn3ccccc23)n1",
+          "predicted_score": 0.434538,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-fbf696d6dcb34e7c9c731cbe586b831a",
+          "true_product": "COC(=O)c1cc(Nc2ccccc2)cc(B2OC(C)(C)C(C)(C)O2)c1",
+          "predicted_product": "CN(C(=O)OC(C)(C)C)c1ccc2sc3c(-c4cccc5c(=O)cc(N6CCOCC6)oc45)cccc3c2c1",
+          "predicted_score": 0.408948,
+          "target_rank": 4
+        },
+        {
+          "reaction_id": "ord:ord-ffcc436f225c440ca5c8c1a40df255a3",
+          "true_product": "CNC(=O)c1c(Nc2cc(Nc3cc(C)nn3C)ncc2C(F)(F)F)cccc1OC",
+          "predicted_product": "CONC(=O)c1ccc(F)cc1Nc1cc(Nc2cn(C)nc2C)ncc1C(F)(F)F",
+          "predicted_score": 0.425969,
+          "target_rank": 4
+        }
+      ],
+      "n_top1_errors": 19
+    },
+    "test": {
+      "split": "test",
+      "n_reactions": 78,
+      "n_unique_products": 45,
+      "gallery_size": 454,
+      "recall@1": 0.564103,
+      "recall@5": 0.948718,
+      "recall@10": 0.961538,
+      "mrr": 0.723431,
+      "top1_errors": [
+        {
+          "reaction_id": "ord:ord-01bb5c09bf964bc095ad839c85efa1ae",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1N(C)CCN(C)C",
+          "predicted_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1N(C)CCCN(C)C",
+          "predicted_score": 0.439403,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-05c9f5ab86694790884a2465aacb6f95",
+          "true_product": "c1ccc(Nc2ncco2)nc1",
+          "predicted_product": "Clc1nccc(Nc2ccncc2)n1",
+          "predicted_score": 0.447029,
+          "target_rank": 4
+        },
+        {
+          "reaction_id": "ord:ord-086118e3608c416e9d858ba54c5d1e17",
+          "true_product": "COc1nc(Nc2cc(C)c3c(n2)OC(c2nc(C)cs2)CN(C)C3)ccc1-c1cnn(C)c1",
+          "predicted_product": "COc1nc(Nc2ccc3c(n2)OC(c2ncc(C)s2)CN(C)C3)ccc1-n1cnc(C)c1",
+          "predicted_score": 0.450892,
+          "target_rank": 3
+        },
+        {
+          "reaction_id": "ord:ord-18a40927a9754d74b579f5f2e9251be2",
+          "true_product": "Cc1c(Nc2ccc(OCCN(C)C)cn2)ncnc1-n1cnc2ccccc21",
+          "predicted_product": "COc1nc(Nc2ccc3c(n2)OC(c2nc(C)cs2)CN(C)C3)ccc1-n1cnc(C)c1",
+          "predicted_score": 0.46874,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-1a02b93898c84c3a8a0ec8185fbf85c5",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1N(C)CCN(C)C",
+          "predicted_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1N(C)CCCN(C)C",
+          "predicted_score": 0.439403,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-1aa2de1a9b014f58b717c720b31e4a66",
+          "true_product": "O=C(Nc1cc(Nc2c(Cl)cnc3c2OCO3)ccn1)C1CC1",
+          "predicted_product": "CC(=O)Nc1cc(Nc2c(Cl)ccc3c2OCO3)ccn1",
+          "predicted_score": 0.542356,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-26b0abcb83694e11aba5d8cb57edf605",
+          "true_product": "CN(C(=O)CN1CCOCC1)c1ccc2sc3c(-c4cccn5c(=O)cc(N6CCOCC6)nc45)cccc3c2c1",
+          "predicted_product": "CN(C(=O)OC(C)(C)C)c1ccc2sc3c(-c4cccn5c(=O)cc(N6CCOCC6)nc45)cccc3c2c1",
+          "predicted_score": 0.472354,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-3648f11ef3b2438f8cb66069ce02004a",
+          "true_product": "CC1(C)Cc2ncc(-c3cc(NC(=O)[C@H]4CCC[C@@H](NC(=O)OC(C)(C)C)C4)ncc3F)n2C1",
+          "predicted_product": "CC(C)(C)OC(=O)N[C@@H]1CCC[C@H](C(=O)Nc2cc(-c3cnn4c3CCCC4)c(F)cn2)C1",
+          "predicted_score": 0.513188,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-37aa4a46f5494844887cf9e7ccaf1b0d",
+          "true_product": "CC(C)(C)OC(=O)N1CCN(c2cccs2)CC1",
+          "predicted_product": "Clc1ccccc1N1CCNCC1",
+          "predicted_score": 0.349382,
+          "target_rank": 29
+        },
+        {
+          "reaction_id": "ord:ord-5410161a80384996abaacdd18920aec7",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1N(C)CCN(C)C",
+          "predicted_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1N1CC[C@@H](N)C1",
+          "predicted_score": 0.439747,
+          "target_rank": 3
+        },
+        {
+          "reaction_id": "ord:ord-56f044d6c15d456091eeeb1952199469",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1C",
+          "predicted_product": "CC(=O)Nc1cccc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)c1",
+          "predicted_score": 0.486845,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-5c5d7fac90d14102bcad7fe6bdad56a8",
+          "true_product": "O=C1CCN(c2ccc(F)cc2Cl)CC1",
+          "predicted_product": "C[C@@H]1CN(c2ccc(F)cc2C(F)(F)F)CCN1",
+          "predicted_score": 0.43222,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-609b92e7f381461a936ff9653aaca797",
+          "true_product": "C[C@@H]1CN(c2ccc(Br)cc2)C[C@H](C)N1",
+          "predicted_product": "Brc1ccc(N2CCC(N3CCCCC3)CC2)cc1",
+          "predicted_score": 0.512244,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-74a05ca9ab9042dbb66a38d995757deb",
+          "true_product": "Cc1nn(-c2ccnc(Nc3ccc4c(c3)c(Cl)c(C)n4C)n2)cc1CN1CC(O)C1",
+          "predicted_product": "Cc1cc(Nc2cc(Cl)ccn2)nc(C)n1",
+          "predicted_score": 0.413903,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-76b900b67381471d89fef9247f442cb0",
+          "true_product": "C[C@@H]1CN(c2ccc(Br)cc2)C[C@H](C)N1",
+          "predicted_product": "Brc1ccc(N2CCC(N3CCCCC3)CC2)cc1",
+          "predicted_score": 0.512244,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-7897aa67f78748769844b414acdceeae",
+          "true_product": "Cc1ccc(Oc2ccnc(Nc3ccc(S(=O)(=O)NCCN4CCOCC4)cc3)c2)c(C)n1",
+          "predicted_product": "COCC(C)NS(=O)(=O)c1ccc(Nc2cc(Oc3ccc(C)nc3C)ccn2)cc1",
+          "predicted_score": 0.446161,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-7e7ab408c09a4157a27808089c5163bc",
+          "true_product": "CC(C)(C)OC(=O)N1CCN(c2cccc(C(F)(F)F)n2)CC1",
+          "predicted_product": "CC(C)(C)OC(=O)N1CCN(c2cnc(C(F)(F)F)cn2)CC1",
+          "predicted_score": 0.51704,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-81f0402c864a4618afac454715899838",
+          "true_product": "COc1cc(N(CC(C)C)c2cc(C(F)(F)F)ccc2F)cnc1C(=O)[C@H]1C[C@@H]1C(=O)O",
+          "predicted_product": "COC[C@@H]1Cn2cc(-c3nc(Nc4ccnn4C)ncc3C)nc2C(=O)N1Cc1ccc(F)c(F)c1",
+          "predicted_score": 0.4744,
+          "target_rank": 150
+        },
+        {
+          "reaction_id": "ord:ord-870573203c2744a5906bd6a9d998822e",
+          "true_product": "Clc1ccccc1Nc1ccc2cn[nH]c2c1",
+          "predicted_product": "Clc1ccc(Nc2ccccc2)c(Cl)n1",
+          "predicted_score": 0.47036,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-8e16338c39aa405d9e6607bfaa8d820e",
+          "true_product": "CN1CCN(c2ccc(O)cc2)CC1",
+          "predicted_product": "CC(C)(C)OC(=O)N1CCN(c2cccc3ccoc23)CC1",
+          "predicted_score": 0.300639,
+          "target_rank": 5
+        },
+        {
+          "reaction_id": "ord:ord-97b674af3d2f488bb5058b76b82c316b",
+          "true_product": "c1ccc(Nc2ncco2)nc1",
+          "predicted_product": "Clc1nccc(Nc2ccncc2)n1",
+          "predicted_score": 0.451582,
+          "target_rank": 4
+        },
+        {
+          "reaction_id": "ord:ord-9d52138831044592b5c7c5511d53f49c",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1C",
+          "predicted_product": "CC(=O)Nc1cccc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)c1",
+          "predicted_score": 0.474747,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-9f120d17ec3047d5829b45c5b320d657",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1C",
+          "predicted_product": "CC(=O)Nc1cccc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)c1",
+          "predicted_score": 0.486845,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-9faf2ea031204c63b2d52d8ff6231013",
+          "true_product": "c1ccc(C2CCCN2c2ccccc2)cc1",
+          "predicted_product": "c1ccc(C2CCCCN2c2ccccc2)cc1",
+          "predicted_score": 0.491172,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-a2881fa75a3a4ea0adb4ff5901bc0b55",
+          "true_product": "CC(C)(C)OC(=O)N1CCN(c2cccc(C(F)(F)F)n2)CC1",
+          "predicted_product": "CC(C)(C)OC(=O)N1CCN(c2cnc(C(F)(F)F)cn2)CC1",
+          "predicted_score": 0.51704,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-a63ed86656ab46e9b98fdae5bdec4fe4",
+          "true_product": "CN(C)C(=O)c1cc(C2CCCN2c2ccc(F)cc2)c2oc(N3CCOCC3)cc(=O)c2c1",
+          "predicted_product": "CN(C)C(=O)c1cc(C2CCCN2c2cccc(F)c2)c2oc(N3CCOCC3)cc(=O)c2c1",
+          "predicted_score": 0.474651,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-b36688f4348242fd9c6b24fe5e96aaf0",
+          "true_product": "CC(=O)Nc1cc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)ccc1C",
+          "predicted_product": "CC(=O)Nc1cccc(Nc2cc(NC3CC3)n3ncc(C#N)c3n2)c1",
+          "predicted_score": 0.486845,
+          "target_rank": 2
+        },
+        {
+          "reaction_id": "ord:ord-b3e000ca67494471adc7944fbfb45b78",
+          "true_product": "CC1(C)Cc2c(-c3cc(NC(=O)[C@@H]4CCC[C@@H](NC(=O)OC(C)(C)C)C4)ncc3F)cnn2C1",
+          "predicted_product": "CC(C)(C)OC(=O)N[C@@H]1CCC[C@H](C(=O)Nc2cc(-c3cnn4c3CCCC4)c(F)cn2)C1",
+          "predicted_score": 0.510076,
+          "target_rank": 3
+        },
+        {
+          "reaction_id": "ord:ord-cdacdc2f62e2433897c344ea48603986",
+          "true_product": "c1ccc(Nc2ncco2)nc1",
+          "predicted_product": "Clc1nccc(Nc2ccncc2)n1",
+          "predicted_score": 0.468602,
+          "target_rank": 7
+        },
+        {
+          "reaction_id": "ord:ord-cddf8b0bbaa34d7fad426cd90b95c72f",
+          "true_product": "CN(C(=O)CN1CCOCC1)c1ccc2sc3c(-c4cccn5c(=O)cc(N6CCOCC6)nc45)cccc3c2c1",
+          "predicted_product": "CN(C(=O)OC(C)(C)C)c1ccc2sc3c(-c4cccn5c(=O)cc(N6CCOCC6)nc45)cccc3c2c1",
+          "predicted_score": 0.396696,
+          "target_rank": 3
+        }
+      ],
+      "n_top1_errors": 34
+    },
+    "product_to_reaction_val": {
+      "split": "val",
+      "n_products": 45,
+      "gallery_contexts": 750,
+      "recall@1": 0.688889,
+      "recall@5": 0.866667,
+      "mrr": 0.772884
+    },
+    "product_to_reaction_test": {
+      "split": "test",
+      "n_products": 45,
+      "gallery_contexts": 750,
+      "recall@1": 0.511111,
+      "recall@5": 0.844444,
+      "mrr": 0.65336
+    }
+  },
+  "checkpoint": "artifacts/chemretrieval_fm/entity_level_seed42.pt",
+  "protocol": "entity_level",
+  "seed": 42
+}

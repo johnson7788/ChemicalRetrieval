@@ -1,0 +1,16 @@
+{
+  "name": "v5-r1-relation-distillation-prereg-v1",
+  "date": "2026-12-26",
+  "hypothesis": "top-k relational distillation from frozen GINE+SupCon z0 preserves scaffold neighborhood geometry while joint multimodal alignment adapts",
+  "init": "V4 B3 finetune seed42 structure+image, B2 name/deid text towers",
+  "data": "V4 scaffold_split_v4 train 79,961; val R1 six main directions + guard 7,791",
+  "seed": 42,
+  "epochs": 3,
+  "batch_size": 512,
+  "optimizer": "AdamW lr 1e-4 wd 1e-4 (all towers)",
+  "loss_terms": ["InfoNCE(struct,image)", "InfoNCE(struct,name)", "multi-positive InfoNCE(struct,description_deid)", "lambda * KL(teacher_top20 || student_top20)"],
+  "distill": {"k": 20, "temperature": 0.05, "teacher": "frozen z0 cosine within same minibatch, self excluded", "student": "zs cosine on same top20 indices", "formula": "mean_i KL(softmax(sim0_topk_i/tau) || softmax(sim_s_topk_i/tau))"},
+  "weight_sweep_budget": {"max_runs": 2, "weights": [0.5, 1.0], "control": 0.0},
+  "screen_thresholds": {"guard_hit1_min": 0.867679, "macro_diff_vs_control_gt": 0, "max_direction_drop": 0.02},
+  "no_data_leak": "no scaffold ID as model input; val only for screening; no test used"
+}

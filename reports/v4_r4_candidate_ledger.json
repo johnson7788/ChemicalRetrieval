@@ -1,0 +1,153 @@
+{
+  "name": "v4-r4-candidate-ledger-v1",
+  "threshold": 0.867679,
+  "candidates": [
+    {
+      "id": "joint",
+      "report": "reports/v4_joint_multimodal_val_joint.json",
+      "guard_hit1": 0.6801,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "joint_scaffold",
+      "report": "reports/v4_joint_multimodal_val_joint_scaffold.json",
+      "guard_hit1": 0.7421,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "joint_scaffold_w15",
+      "report": "reports/v4_joint_multimodal_val_joint_scaffold_w15.json",
+      "guard_hit1": 0.7799,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "joint_anchor5",
+      "report": "reports/v4_joint_multimodal_val_joint_anchor5.json",
+      "guard_hit1": 0.7542,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "b4_lora",
+      "report": "reports/v4_b4_lora_val.json",
+      "guard_hit1": 0.7614,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "b4_pcgrad",
+      "report": "reports/v4_b4_pcgrad_val.json",
+      "guard_hit1": 0.77,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "b4_dual_head_adapter",
+      "report": "reports/v4_b4_dual_head_adapter.json",
+      "guard_hit1": 0.8777,
+      "guard_threshold": 0.867679,
+      "guard_pass": true,
+      "guard_evidence": "reported_constant_by_construction",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "evidence_insufficient_missing_main_directions"
+    },
+    {
+      "id": "b4_per_modality_adapter",
+      "report": "reports/v4_b4_per_modality_adapter.json",
+      "guard_hit1": 0.8777,
+      "guard_threshold": 0.867679,
+      "guard_pass": true,
+      "guard_evidence": "reported_constant_by_construction",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "evidence_insufficient_missing_main_directions"
+    },
+    {
+      "id": "b4_recovery_head",
+      "report": "reports/v4_b4_recovery_head.json",
+      "guard_hit1": 0.7246,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 2,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "b4_scaffold_head",
+      "report": "reports/v4_b4_scaffold_head.json",
+      "guard_hit1": 0.7727,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 0,
+      "six_main_directions": false,
+      "status": "fail_guard"
+    },
+    {
+      "id": "b4_adapter_experiment",
+      "report": "reports/v4_b4_adapter_experiment.json",
+      "guard_hit1": 0.8777,
+      "guard_threshold": 0.867679,
+      "guard_pass": true,
+      "guard_evidence": "reported_constant_by_construction_old_directions",
+      "n_main_directions": 4,
+      "six_main_directions": false,
+      "status": "evidence_insufficient_missing_main_directions"
+    },
+    {
+      "id": "b4_adapter_mlp",
+      "report": "reports/v4_b4_adapter_mlp.json",
+      "guard_hit1": 0.8777,
+      "guard_threshold": 0.867679,
+      "guard_pass": true,
+      "guard_evidence": "reported_constant_by_construction",
+      "n_main_directions": 0,
+      "six_main_directions": false,
+      "status": "evidence_insufficient_missing_main_directions"
+    },
+    {
+      "id": "r2_shared_full_seed42",
+      "report": "reports/v4_r2_paired_val.json",
+      "guard_hit1": 0.8138,
+      "guard_threshold": 0.867679,
+      "guard_pass": false,
+      "guard_evidence": "measured",
+      "n_main_directions": 6,
+      "six_main_directions": true,
+      "status": "fail_guard_and_budget_unmatched",
+      "budget_matched": false
+    }
+  ],
+  "n_candidates": 13,
+  "any_eligible_six_direction_guard_pass": false,
+  "note": "no candidate passes seed42 screen; guard-passing but incomplete models are evidence insufficient, not eligible; by-construction guard constants are not accepted as measured evidence"
+}

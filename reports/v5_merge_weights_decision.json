@@ -1,0 +1,235 @@
+{
+  "name": "v5-merge-weights-decision-v1",
+  "date": "2026-12-26",
+  "probe": {
+    "name": "v5-merge-weights-probe-v1",
+    "threshold": 0.867679,
+    "alphas": [
+      {
+        "alpha": 0.1,
+        "guard_hit1": 0.8738,
+        "guard_pass": true,
+        "seconds": 2.7
+      },
+      {
+        "alpha": 0.2,
+        "guard_hit1": 0.8619,
+        "guard_pass": false,
+        "seconds": 2.6
+      },
+      {
+        "alpha": 0.3,
+        "guard_hit1": 0.8441,
+        "guard_pass": false,
+        "seconds": 2.5
+      },
+      {
+        "alpha": 0.4,
+        "guard_hit1": 0.824,
+        "guard_pass": false,
+        "seconds": 2.3
+      },
+      {
+        "alpha": 0.5,
+        "guard_hit1": 0.7954,
+        "guard_pass": false,
+        "seconds": 2.5
+      },
+      {
+        "alpha": 0.6,
+        "guard_hit1": 0.7688,
+        "guard_pass": false,
+        "seconds": 2.5
+      },
+      {
+        "alpha": 0.7,
+        "guard_hit1": 0.7362,
+        "guard_pass": false,
+        "seconds": 2.6
+      },
+      {
+        "alpha": 0.8,
+        "guard_hit1": 0.6997,
+        "guard_pass": false,
+        "seconds": 2.3
+      },
+      {
+        "alpha": 0.9,
+        "guard_hit1": 0.6559,
+        "guard_pass": false,
+        "seconds": 2.5
+      }
+    ],
+    "any_guard_pass": true
+  },
+  "alpha_eval": {
+    "name": "v5-merge-alpha-eval-v1",
+    "alphas": [
+      0.0,
+      0.1
+    ],
+    "results": {
+      "0.0": {
+        "metrics": {
+          "structure_to_image": 0.0003,
+          "image_to_structure": 0.0008,
+          "structure_to_name": 0.0234,
+          "name_to_structure": 0.0414,
+          "structure_to_description_deid": 0.0012,
+          "description_deid_to_structure": 0.0023,
+          "structure_to_structure_scaffold": 0.8777
+        },
+        "macro_hit1": 0.0116
+      },
+      "0.1": {
+        "metrics": {
+          "structure_to_image": 0.0003,
+          "image_to_structure": 0.0009,
+          "structure_to_name": 0.0249,
+          "name_to_structure": 0.0376,
+          "structure_to_description_deid": 0.0023,
+          "description_deid_to_structure": 0.0025,
+          "structure_to_structure_scaffold": 0.8738
+        },
+        "macro_hit1": 0.0114
+      }
+    },
+    "threshold_guard": 0.867679,
+    "alpha01_guard_pass": true,
+    "seconds": 92.8
+  },
+  "alpha01_finetune": {
+    "w0": {
+      "name": "v5-r1-distill-seed42",
+      "tag": "a01_w0",
+      "seed": 42,
+      "epochs": 3,
+      "distill_weight": 0.0,
+      "distill_k": 20,
+      "distill_temp": 0.05,
+      "history": [
+        {
+          "epoch": 1,
+          "img": 2.9312,
+          "name": 1.4293,
+          "deid": 3.0907,
+          "total": 7.4513,
+          "seconds": 26.4
+        },
+        {
+          "epoch": 2,
+          "img": 2.1895,
+          "name": 1.1925,
+          "deid": 2.6822,
+          "total": 6.0641,
+          "seconds": 26.3
+        },
+        {
+          "epoch": 3,
+          "img": 1.9254,
+          "name": 1.0823,
+          "deid": 2.4841,
+          "total": 5.4919,
+          "seconds": 26.9
+        }
+      ],
+      "metrics": {
+        "structure_to_image": 0.0295,
+        "image_to_structure": 0.0223,
+        "structure_to_name": 0.0738,
+        "name_to_structure": 0.0928,
+        "structure_to_description_deid": 0.0081,
+        "description_deid_to_structure": 0.0051,
+        "structure_to_structure_scaffold": 0.7428
+      },
+      "macro_hit1": 0.0386,
+      "guard_threshold": 0.867679,
+      "seconds": 166.4
+    },
+    "w05": {
+      "name": "v5-r1-distill-seed42",
+      "tag": "a01_w05",
+      "seed": 42,
+      "epochs": 3,
+      "distill_weight": 0.5,
+      "distill_k": 20,
+      "distill_temp": 0.05,
+      "history": [
+        {
+          "epoch": 1,
+          "img": 3.0645,
+          "name": 1.413,
+          "deid": 3.1399,
+          "kd": 0.8233,
+          "total": 8.029,
+          "seconds": 26.6
+        },
+        {
+          "epoch": 2,
+          "img": 2.449,
+          "name": 1.1833,
+          "deid": 2.8,
+          "kd": 1.1956,
+          "total": 7.03,
+          "seconds": 26.9
+        },
+        {
+          "epoch": 3,
+          "img": 2.2201,
+          "name": 1.0881,
+          "deid": 2.6382,
+          "kd": 1.3511,
+          "total": 6.6219,
+          "seconds": 27.1
+        }
+      ],
+      "metrics": {
+        "structure_to_image": 0.017,
+        "image_to_structure": 0.0156,
+        "structure_to_name": 0.0686,
+        "name_to_structure": 0.0938,
+        "structure_to_description_deid": 0.0046,
+        "description_deid_to_structure": 0.0044,
+        "structure_to_structure_scaffold": 0.8049
+      },
+      "macro_hit1": 0.034,
+      "guard_threshold": 0.867679,
+      "seconds": 167.5
+    }
+  },
+  "summary": "alpha .1 guard .8738 passes alone but image .0003 and macro .0114 ~ alpha0 baseline .0116. Fine tuning from alpha.1 destroys guard (.7428 w0/.8049 w.5) and yields only image .0295/.017; screen fails. Extra alpha grid image scan: no sweet spot; at 0.2 guard already fails (.8619) while image only .0023/.0010.",
+  "decision": "no eligible candidate; interpolation is not success. Continue search.",
+  "extra_image_probe": {
+    "0.15": {
+      "s_to_i": 0.0014,
+      "i_to_s": 0.0013
+    },
+    "0.2": {
+      "s_to_i": 0.0023,
+      "i_to_s": 0.001
+    },
+    "0.25": {
+      "s_to_i": 0.0026,
+      "i_to_s": 0.0022
+    },
+    "0.5": {
+      "s_to_i": 0.0092,
+      "i_to_s": 0.0125
+    }
+  },
+  "similarity_fusion_probe": {
+    "z0_guard": 0.877551,
+    "z1_guard": 0.621743,
+    "max": 0.845334,
+    "add_relu_0.05": 0.874085,
+    "oracle_union_top1_or": 0.896291,
+    "rrf_top200": {
+      "0.1": 0.27339,
+      "0.25": 0.38262,
+      "0.5": 0.47041,
+      "0.75": 0.42562,
+      "1.0": 0.32974
+    },
+    "conclusion": "all usable fusion rules below z0 alone; oracle union not usable"
+  }
+}

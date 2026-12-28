@@ -1,0 +1,90 @@
+{
+  "name": "v4-r3-image-multi-resolution-v1",
+  "subset_n": 1000,
+  "subset_seed": 20261225,
+  "setting": "frozen z_sft; image tower from B3 finetune; 5 epochs; same steps",
+  "control": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.1397,
+        "seconds": 36.6
+      },
+      {
+        "epoch": 2,
+        "loss": 0.9064,
+        "seconds": 35.7
+      },
+      {
+        "epoch": 3,
+        "loss": 0.8935,
+        "seconds": 36.7
+      },
+      {
+        "epoch": 4,
+        "loss": 0.8653,
+        "seconds": 37.0
+      },
+      {
+        "epoch": 5,
+        "loss": 0.8524,
+        "seconds": 40.1
+      }
+    ],
+    "eval": {
+      "orig": {
+        "hit@1": 0.09,
+        "hit@5": 0.238,
+        "median_rank": 24.5
+      },
+      "rerender128": {
+        "hit@1": 0.0,
+        "hit@5": 0.0,
+        "median_rank": 9302.0
+      }
+    }
+  },
+  "multi_resolution_aug": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.7861,
+        "seconds": 40.9
+      },
+      {
+        "epoch": 2,
+        "loss": 1.3532,
+        "seconds": 40.9
+      },
+      {
+        "epoch": 3,
+        "loss": 1.2799,
+        "seconds": 40.4
+      },
+      {
+        "epoch": 4,
+        "loss": 1.2151,
+        "seconds": 37.0
+      },
+      {
+        "epoch": 5,
+        "loss": 1.1727,
+        "seconds": 35.7
+      }
+    ],
+    "eval": {
+      "orig": {
+        "hit@1": 0.059,
+        "hit@5": 0.173,
+        "median_rank": 58.5
+      },
+      "rerender128": {
+        "hit@1": 0.054,
+        "hit@5": 0.174,
+        "median_rank": 45.5
+      }
+    },
+    "sampling": "50% original64 + 50% RDKit128 rerender per batch"
+  },
+  "seconds": 454.5
+}

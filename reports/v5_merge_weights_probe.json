@@ -1,0 +1,61 @@
+{
+  "name": "v5-merge-weights-probe-v1",
+  "threshold": 0.867679,
+  "alphas": [
+    {
+      "alpha": 0.1,
+      "guard_hit1": 0.8738,
+      "guard_pass": true,
+      "seconds": 2.7
+    },
+    {
+      "alpha": 0.2,
+      "guard_hit1": 0.8619,
+      "guard_pass": false,
+      "seconds": 2.6
+    },
+    {
+      "alpha": 0.3,
+      "guard_hit1": 0.8441,
+      "guard_pass": false,
+      "seconds": 2.5
+    },
+    {
+      "alpha": 0.4,
+      "guard_hit1": 0.824,
+      "guard_pass": false,
+      "seconds": 2.3
+    },
+    {
+      "alpha": 0.5,
+      "guard_hit1": 0.7954,
+      "guard_pass": false,
+      "seconds": 2.5
+    },
+    {
+      "alpha": 0.6,
+      "guard_hit1": 0.7688,
+      "guard_pass": false,
+      "seconds": 2.5
+    },
+    {
+      "alpha": 0.7,
+      "guard_hit1": 0.7362,
+      "guard_pass": false,
+      "seconds": 2.6
+    },
+    {
+      "alpha": 0.8,
+      "guard_hit1": 0.6997,
+      "guard_pass": false,
+      "seconds": 2.3
+    },
+    {
+      "alpha": 0.9,
+      "guard_hit1": 0.6559,
+      "guard_pass": false,
+      "seconds": 2.5
+    }
+  ],
+  "any_guard_pass": true
+}

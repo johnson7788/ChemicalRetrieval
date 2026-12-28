@@ -1,0 +1,47 @@
+{
+  "name": "v5-r1-distill-seed42",
+  "tag": "w0",
+  "seed": 42,
+  "epochs": 3,
+  "distill_weight": 0.0,
+  "distill_k": 20,
+  "distill_temp": 0.05,
+  "history": [
+    {
+      "epoch": 1,
+      "img": 1.0457,
+      "name": 2.4954,
+      "deid": 3.2659,
+      "total": 6.807,
+      "seconds": 55.3
+    },
+    {
+      "epoch": 2,
+      "img": 1.1051,
+      "name": 1.6544,
+      "deid": 2.7103,
+      "total": 5.4698,
+      "seconds": 42.1
+    },
+    {
+      "epoch": 3,
+      "img": 1.1152,
+      "name": 1.3558,
+      "deid": 2.4667,
+      "total": 4.9377,
+      "seconds": 48.1
+    }
+  ],
+  "metrics": {
+    "structure_to_image": 0.1118,
+    "image_to_structure": 0.0957,
+    "structure_to_name": 0.0725,
+    "name_to_structure": 0.0867,
+    "structure_to_description_deid": 0.0092,
+    "description_deid_to_structure": 0.0123,
+    "structure_to_structure_scaffold": 0.6748
+  },
+  "macro_hit1": 0.0647,
+  "guard_threshold": 0.867679,
+  "seconds": 253.1
+}

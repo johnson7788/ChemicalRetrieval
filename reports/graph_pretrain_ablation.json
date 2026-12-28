@@ -1,0 +1,224 @@
+{
+  "name": "graph-pretrain-ablation-v1",
+  "dataset": "data/sample",
+  "seed": 42,
+  "epochs": 60,
+  "n_train_graphs": 22,
+  "n_all_graphs": 28,
+  "pretrain_objective": {
+    "atom_masking_rate": 0.15,
+    "bond_masking_rate": 0.15,
+    "contrastive": "two dropout views, symmetric InfoNCE",
+    "loss_weights": {
+      "atom": 1.0,
+      "bond": 1.0,
+      "contrastive": 0.5
+    }
+  },
+  "fingerprint_baseline_similarity_scaffold": {
+    "n_queries": 24,
+    "n_skipped_no_relevant": 4,
+    "skipped_entity_ids": [
+      "pubchem:CID156391",
+      "pubchem:CID3825",
+      "pubchem:CID3394",
+      "pubchem:CID5793"
+    ],
+    "n_errors": 0,
+    "mrr": 0.963542,
+    "hit@1": 0.958333,
+    "recall@1": 0.149306,
+    "recall@5": 0.568452,
+    "recall@10": 0.726191,
+    "worst_queries": [
+      {
+        "entity_id": "pubchem:CID3672",
+        "name": "Ibuprofen, (+-)-",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 0.125,
+        "hit@1": 0.0,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.214286
+      },
+      {
+        "entity_id": "pubchem:CID2244",
+        "name": "Aspirin",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.285714,
+        "recall@10": 0.5
+      },
+      {
+        "entity_id": "pubchem:CID4133",
+        "name": "Methyl Salicylate",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.357143,
+        "recall@10": 0.5
+      },
+      {
+        "entity_id": "pubchem:CID439260",
+        "name": "Norepinephrine",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.285714,
+        "recall@10": 0.5
+      },
+      {
+        "entity_id": "pubchem:CID5816",
+        "name": "Epinephrine",
+        "scaffold": "c1ccccc1",
+        "n_relevant": 14,
+        "self_in_ranking": false,
+        "mrr": 1.0,
+        "hit@1": 1.0,
+        "recall@1": 0.071429,
+        "recall@5": 0.285714,
+        "recall@10": 0.5
+      }
+    ],
+    "latency": {
+      "mean_ms": 0.163,
+      "median_ms": 0.159,
+      "p95_ms": 0.232
+    }
+  },
+  "variants": {
+    "graph": {
+      "model_config": {
+        "hidden_dim": 64,
+        "num_layers": 2,
+        "dropout": 0.1,
+        "use_smiles": false,
+        "smiles_dim": 256,
+        "use_3d": false
+      },
+      "num_parameters": 42514,
+      "final_train_loss": 1.133413314819336,
+      "final_atom_masked_accuracy": 0.7894737124443054,
+      "final_bond_masked_accuracy": 0.8648648858070374,
+      "retrieval_same_scaffold_all_entities": {
+        "n_queries": 24,
+        "recall@1": 0.146329,
+        "recall@5": 0.458333,
+        "recall@10": 0.565476,
+        "mrr": 0.945833
+      },
+      "retrieval_same_scaffold_held_out": {
+        "n_queries": 6,
+        "recall@1": 0.174603,
+        "recall@5": 0.535714,
+        "recall@10": 0.619048,
+        "mrr": 1.0
+      },
+      "checkpoint": "artifacts/graph_pretrain/graph.pt"
+    },
+    "graph+smiles": {
+      "model_config": {
+        "hidden_dim": 64,
+        "num_layers": 2,
+        "dropout": 0.1,
+        "use_smiles": true,
+        "smiles_dim": 256,
+        "use_3d": false
+      },
+      "num_parameters": 58962,
+      "final_train_loss": 1.0121523141860962,
+      "final_atom_masked_accuracy": 0.7631579041481018,
+      "final_bond_masked_accuracy": 0.8648648858070374,
+      "retrieval_same_scaffold_all_entities": {
+        "n_queries": 24,
+        "recall@1": 0.141865,
+        "recall@5": 0.391865,
+        "recall@10": 0.555556,
+        "mrr": 0.979167
+      },
+      "retrieval_same_scaffold_held_out": {
+        "n_queries": 6,
+        "recall@1": 0.174603,
+        "recall@5": 0.535714,
+        "recall@10": 0.672619,
+        "mrr": 1.0
+      },
+      "checkpoint": "artifacts/graph_pretrain/graph_smiles.pt"
+    },
+    "graph+3d": {
+      "model_config": {
+        "hidden_dim": 64,
+        "num_layers": 2,
+        "dropout": 0.1,
+        "use_smiles": false,
+        "smiles_dim": 256,
+        "use_3d": true
+      },
+      "num_parameters": 42770,
+      "final_train_loss": 1.1115856170654297,
+      "final_atom_masked_accuracy": 0.8157894611358643,
+      "final_bond_masked_accuracy": 0.837837815284729,
+      "retrieval_same_scaffold_all_entities": {
+        "n_queries": 24,
+        "recall@1": 0.072421,
+        "recall@5": 0.333333,
+        "recall@10": 0.518849,
+        "mrr": 0.695833
+      },
+      "retrieval_same_scaffold_held_out": {
+        "n_queries": 6,
+        "recall@1": 0.121032,
+        "recall@5": 0.299603,
+        "recall@10": 0.539683,
+        "mrr": 0.741667
+      },
+      "checkpoint": "artifacts/graph_pretrain/graph_3d.pt"
+    },
+    "graph+smiles+3d": {
+      "model_config": {
+        "hidden_dim": 64,
+        "num_layers": 2,
+        "dropout": 0.1,
+        "use_smiles": true,
+        "smiles_dim": 256,
+        "use_3d": true
+      },
+      "num_parameters": 59218,
+      "final_train_loss": 1.0418696403503418,
+      "final_atom_masked_accuracy": 0.7631579041481018,
+      "final_bond_masked_accuracy": 0.8648648858070374,
+      "retrieval_same_scaffold_all_entities": {
+        "n_queries": 24,
+        "recall@1": 0.132937,
+        "recall@5": 0.378472,
+        "recall@10": 0.608631,
+        "mrr": 0.909722
+      },
+      "retrieval_same_scaffold_held_out": {
+        "n_queries": 6,
+        "recall@1": 0.174603,
+        "recall@5": 0.440476,
+        "recall@10": 0.642857,
+        "mrr": 1.0
+      },
+      "checkpoint": "artifacts/graph_pretrain/graph_smiles_3d.pt"
+    }
+  },
+  "notes": [
+    "Pretraining used only the 22 training-split entities; retrieval evaluation uses the same-scaffold relevance rule from benchmarks/prototype_v1.json.",
+    "The seed set is deliberately tiny (28 entities, 24 queries with relevant items), so these numbers validate the ablation pipeline and are NOT a reliable estimate of large-scale benefit.",
+    "All variants use the same seed, architecture width, epochs, and objective weights; only the input-feature branch changes."
+  ]
+}

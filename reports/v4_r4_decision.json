@@ -1,0 +1,93 @@
+{
+  "name": "v4-r4-decision-v1",
+  "date": "2026-12-26",
+  "protocol": "v4-evaluation-protocol-supplement-20261226",
+  "candidate": "r2_shared_full_seed42_exploratory",
+  "candidate_budget_matched": false,
+  "seed42_baseline_gine_supcon_hit1": 0.877679,
+  "seed42_guard": 0.8138,
+  "seed42_macro": 0.019283,
+  "seed42_independent_macro": 0.0219,
+  "checks": {
+    "budget_matched": {
+      "passed": false,
+      "verdict": "evidence_insufficient",
+      "reason": "R2 comparison is unmatched exploratory; cannot stand as the equal-budget control"
+    },
+    "seed42_scaffold_guard": {
+      "candidate": 0.8138,
+      "reference": 0.877679,
+      "absolute_drop": -0.063879,
+      "allowed_drop": 0.01,
+      "threshold": 0.867679,
+      "passed": false,
+      "verdict": "fail"
+    },
+    "seed42_macro_positive": {
+      "candidate_macro": 0.019283,
+      "reference_unmatched_macro": 0.0219,
+      "diff": -0.002617,
+      "passed": false,
+      "verdict": "fail"
+    },
+    "seed42_no_direction_drop_over_.02": {
+      "direction_diffs": {
+        "structure_to_image": -0.0039,
+        "image_to_structure": -0.0035,
+        "structure_to_name": 0.0003,
+        "name_to_structure": -0.0076,
+        "structure_to_description_deid": -0.0011,
+        "description_deid_to_structure": 0.0001
+      },
+      "max_drop": 0.0076,
+      "allowed": 0.02,
+      "passed": true,
+      "verdict": "pass (descriptive only)"
+    }
+  },
+  "seed42_screen_passed": false,
+  "screen_verdict": "fail_seed42_and_evidence_insufficient_budget",
+  "seeds_run": [
+    42
+  ],
+  "seeds_skipped": [
+    43,
+    44
+  ],
+  "skip_reason": "seed42 screen failed -> per R4 rule do not run 43/44",
+  "seed_metrics": {
+    "42": {
+      "macro": 0.019283,
+      "guard": 0.8138
+    },
+    "43": null,
+    "44": null
+  },
+  "seed_mean_sd": {
+    "mean": null,
+    "sd": null,
+    "note": "not available: only seed42; seeds43/44 skipped by rule"
+  },
+  "formal_bootstrap": {
+    "status": "not run",
+    "reason": "requires 3 seeds and eligible candidate"
+  },
+  "exploratory_seed42_bootstrap": {
+    "point_diff": -0.002617,
+    "n_resamples": 1000,
+    "seed": 20261224,
+    "query_bootstrap_95ci": [
+      -0.0037,
+      -0.0015
+    ],
+    "scaffold_cluster_bootstrap_95ci": [
+      -0.003959,
+      -0.001496
+    ],
+    "method": "paired per-query mean over six Hit@1 (same entity synchronized); query resample or scaffold cluster resample",
+    "label": "descriptive only; not formal R4 evidence (single seed, unmatched budget)"
+  },
+  "final_status": "no_candidate_passed_seed42_screen",
+  "decision": "R4 fails at seed42: candidate guard .8138 < .867679 and macro diff negative; budget unmatched too. Do not seed43/44. R5 follows failure branch.",
+  "candidate_ledger": "reports/v4_r4_candidate_ledger.json"
+}

@@ -1,0 +1,11 @@
+{
+  "property_cards": 100000,
+  "property_unique_texts": 84861,
+  "assoc_cards": 6760,
+  "assoc_unique_texts": 5647,
+  "assoc_duplicate_text_groups": 178,
+  "missing_association_entities": 93240,
+  "missing_association_from_rich": 3240,
+  "identifier_removed": "properties text excludes name/cid/iupac_name; association text uses only aggregate counts and assay names",
+  "assoc_name_masked": "entity name substrings replaced by [MOLECULE] in association text"
+}

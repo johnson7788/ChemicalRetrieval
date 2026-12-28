@@ -1,0 +1,246 @@
+{
+  "config": {
+    "epochs": 20,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "atom_mask_rate": 0.15,
+    "bond_mask_rate": 0.15,
+    "atom_loss_weight": 1.0,
+    "bond_loss_weight": 1.0,
+    "contrastive_weight": 0.5,
+    "temperature": 0.2,
+    "seed": 44,
+    "device": "cpu"
+  },
+  "model_config": {
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "dropout": 0.1,
+    "use_smiles": false,
+    "smiles_dim": 256,
+    "use_3d": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.408487788431204,
+      "atom_loss": 0.7499108580267353,
+      "bond_loss": 0.3276452625253398,
+      "contrastive_loss": 2.661863322470598,
+      "atom_masked_accuracy": 0.7791438165719912,
+      "bond_masked_accuracy": 0.8916930375964778,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3248407643312
+    },
+    {
+      "epoch": 2,
+      "loss": 1.6277900307801119,
+      "atom_loss": 0.5021116152690475,
+      "bond_loss": 0.07816869611288332,
+      "contrastive_loss": 2.095019446057119,
+      "atom_masked_accuracy": 0.845733153212602,
+      "bond_masked_accuracy": 0.9768717824273808,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.312101910828
+    },
+    {
+      "epoch": 3,
+      "loss": 1.4700161340130362,
+      "atom_loss": 0.4274756667340637,
+      "bond_loss": 0.049397513555113674,
+      "contrastive_loss": 1.9862859055494806,
+      "atom_masked_accuracy": 0.8640427980453346,
+      "bond_masked_accuracy": 0.9853907500862316,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3375796178343
+    },
+    {
+      "epoch": 4,
+      "loss": 1.3909245995199604,
+      "atom_loss": 0.3928743018086549,
+      "bond_loss": 0.03848774655229727,
+      "contrastive_loss": 1.9191250964334816,
+      "atom_masked_accuracy": 0.8739109806194427,
+      "bond_masked_accuracy": 0.9880693699144254,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3057324840765
+    },
+    {
+      "epoch": 5,
+      "loss": 1.3484321566903668,
+      "atom_loss": 0.37461451588162953,
+      "bond_loss": 0.03321438511703045,
+      "contrastive_loss": 1.8812065109325822,
+      "atom_masked_accuracy": 0.8789822592097483,
+      "bond_masked_accuracy": 0.9893623347495012,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3248407643312
+    },
+    {
+      "epoch": 6,
+      "loss": 1.3114142144561574,
+      "atom_loss": 0.35884734836353616,
+      "bond_loss": 0.029228773015509746,
+      "contrastive_loss": 1.8466761909472715,
+      "atom_masked_accuracy": 0.8822462721994728,
+      "bond_masked_accuracy": 0.9902455298004637,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3248407643312
+    },
+    {
+      "epoch": 7,
+      "loss": 1.2898775198657042,
+      "atom_loss": 0.35052436628159445,
+      "bond_loss": 0.025228470065601312,
+      "contrastive_loss": 1.8282493743926855,
+      "atom_masked_accuracy": 0.8842427286372823,
+      "bond_masked_accuracy": 0.9917394746640685,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.2866242038217
+    },
+    {
+      "epoch": 8,
+      "loss": 1.2709696175186498,
+      "atom_loss": 0.3412041597685237,
+      "bond_loss": 0.024802851994895632,
+      "contrastive_loss": 1.8099252129815946,
+      "atom_masked_accuracy": 0.8866358946083458,
+      "bond_masked_accuracy": 0.9916094499788467,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3566878980891
+    },
+    {
+      "epoch": 9,
+      "loss": 1.2580488578529114,
+      "atom_loss": 0.3362643415001547,
+      "bond_loss": 0.02284824848175049,
+      "contrastive_loss": 1.7978725323251858,
+      "atom_masked_accuracy": 0.8875395405064722,
+      "bond_masked_accuracy": 0.9922188554599787,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.2993630573249
+    },
+    {
+      "epoch": 10,
+      "loss": 1.2455326018819384,
+      "atom_loss": 0.33016855132048295,
+      "bond_loss": 0.02179595330955496,
+      "contrastive_loss": 1.7871361860803738,
+      "atom_masked_accuracy": 0.8897610132101994,
+      "bond_masked_accuracy": 0.9925953218132068,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3503184713377
+    },
+    {
+      "epoch": 11,
+      "loss": 1.2374202290158363,
+      "atom_loss": 0.3271882710563149,
+      "bond_loss": 0.02123385196207625,
+      "contrastive_loss": 1.7779962059798513,
+      "atom_masked_accuracy": 0.890224350485832,
+      "bond_masked_accuracy": 0.9925024748607806,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.2929936305732
+    },
+    {
+      "epoch": 12,
+      "loss": 1.2339965021534332,
+      "atom_loss": 0.3281246159866357,
+      "bond_loss": 0.020414510961313536,
+      "contrastive_loss": 1.7709147512533103,
+      "atom_masked_accuracy": 0.8907261893248103,
+      "bond_masked_accuracy": 0.9928590351608908,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3630573248408
+    },
+    {
+      "epoch": 13,
+      "loss": 1.2195197924686845,
+      "atom_loss": 0.31746618250373065,
+      "bond_loss": 0.019678813826506304,
+      "contrastive_loss": 1.7647496006291383,
+      "atom_masked_accuracy": 0.8937575832294051,
+      "bond_masked_accuracy": 0.993083789090442,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3248407643312
+    },
+    {
+      "epoch": 14,
+      "loss": 1.2170676448542601,
+      "atom_loss": 0.31886417262113775,
+      "bond_loss": 0.019007125703297604,
+      "contrastive_loss": 1.7583926897140065,
+      "atom_masked_accuracy": 0.8932020743941046,
+      "bond_masked_accuracy": 0.9933727448153647,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3057324840765
+    },
+    {
+      "epoch": 15,
+      "loss": 1.2126047842821497,
+      "atom_loss": 0.3181962365177786,
+      "bond_loss": 0.017621477081137857,
+      "contrastive_loss": 1.7535741321600167,
+      "atom_masked_accuracy": 0.8935752704644658,
+      "bond_masked_accuracy": 0.9936976144268255,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3375796178343
+    },
+    {
+      "epoch": 16,
+      "loss": 1.2057427380495012,
+      "atom_loss": 0.3136982845652635,
+      "bond_loss": 0.017907883936337604,
+      "contrastive_loss": 1.7482731353705097,
+      "atom_masked_accuracy": 0.8943891965659561,
+      "bond_masked_accuracy": 0.9936290911048841,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3248407643312
+    },
+    {
+      "epoch": 17,
+      "loss": 1.2006016943105466,
+      "atom_loss": 0.3112887603462122,
+      "bond_loss": 0.01647931722342778,
+      "contrastive_loss": 1.7456672366257686,
+      "atom_masked_accuracy": 0.8950819327573108,
+      "bond_masked_accuracy": 0.9942163844017466,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.312101910828
+    },
+    {
+      "epoch": 18,
+      "loss": 1.1952895848614395,
+      "atom_loss": 0.30724823379972177,
+      "bond_loss": 0.016132044620740756,
+      "contrastive_loss": 1.7438186080592453,
+      "atom_masked_accuracy": 0.8963605898201086,
+      "bond_masked_accuracy": 0.9942942474298416,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3821656050955
+    },
+    {
+      "epoch": 19,
+      "loss": 1.1930540800094604,
+      "atom_loss": 0.30689614584111863,
+      "bond_loss": 0.015900496805715522,
+      "contrastive_loss": 1.740514874458313,
+      "atom_masked_accuracy": 0.8969703453361608,
+      "bond_masked_accuracy": 0.9941101966390185,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.3184713375797
+    },
+    {
+      "epoch": 20,
+      "loss": 1.189802610570458,
+      "atom_loss": 0.3050338743598598,
+      "bond_loss": 0.015239863092922102,
+      "contrastive_loss": 1.7390577375509177,
+      "atom_masked_accuracy": 0.8979248674052536,
+      "bond_masked_accuracy": 0.9944981260664144,
+      "masked_atoms": 1505.3630573248408,
+      "masked_bonds": 1561.312101910828
+    }
+  ]
+}

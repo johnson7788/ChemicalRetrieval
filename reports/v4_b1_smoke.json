@@ -1,0 +1,48 @@
+{
+  "name": "v4-b1-smoke-v1",
+  "n_sample": 1024,
+  "batch": 64,
+  "image_batch": 64,
+  "graph_cache": {
+    "hit": true,
+    "file": "artifacts/v4_b1_smoke/sample_graphs.pt",
+    "load_ms": 123.3
+  },
+  "image_load_seconds": 0.38,
+  "loss_first": 10.0919,
+  "grad_params": 68,
+  "n_params_requires_grad": 72,
+  "no_grad_param_names": [
+    "structure_encoder.atom_type_head.weight",
+    "structure_encoder.atom_type_head.bias",
+    "structure_encoder.bond_type_head.weight",
+    "structure_encoder.bond_type_head.bias"
+  ],
+  "negative_dedup": {
+    "in_batch_ids_unique": true,
+    "in_batch_negatives_per_query": 63,
+    "duplicate_negatives": 0,
+    "self_in_negatives": 0,
+    "note": "in-batch peers excluding self; V4 train-only pool policy"
+  },
+  "resume_loss_abs_diff": 0.0,
+  "reload_max_diff": 0.0,
+  "epoch_seconds_sample": 0.5,
+  "throughput_rows_per_s": 2032.6,
+  "estimated_full_train_epoch_seconds": 39.3,
+  "peak_rss": 2261843968,
+  "rss_unit_note": "ru_maxrss (macOS bytes)",
+  "chunked_retrieval": {
+    "n_query": 64,
+    "gallery": 100000,
+    "chunk": 32,
+    "max_chunk_bytes": 12800000,
+    "max_chunk_shape": [
+      32,
+      100000
+    ],
+    "full_matrix_bytes_avoided": 40000000000,
+    "equals_unchunked_top1": true
+  },
+  "seconds_total": 52.1
+}

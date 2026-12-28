@@ -1,0 +1,49 @@
+{
+  "name": "v4-b4-recovery-head-v1",
+  "history": [
+    {
+      "epoch": 50,
+      "loss": 0.3272,
+      "val_cos": 0.4328
+    },
+    {
+      "epoch": 100,
+      "loss": 0.2619,
+      "val_cos": 0.5303
+    },
+    {
+      "epoch": 150,
+      "loss": 0.2348,
+      "val_cos": 0.5698
+    },
+    {
+      "epoch": 200,
+      "loss": 0.2179,
+      "val_cos": 0.5964
+    }
+  ],
+  "after": {
+    "structure_to_structure_scaffold": {
+      "hit@1": 0.7246
+    },
+    "structure_to_name": {
+      "hit@1": 0.0106,
+      "hit@5": 0.0418,
+      "hit@10": 0.0693,
+      "mrr@10": 0.0244,
+      "n": 10000
+    },
+    "name_to_structure": {
+      "hit@1": 0.0136,
+      "hit@5": 0.0536,
+      "hit@10": 0.0899,
+      "mrr@10": 0.0319,
+      "n": 10000
+    }
+  },
+  "image_retained_from_B3": {
+    "structure_to_image": 0.1326,
+    "image_to_structure": 0.1168
+  },
+  "note": "same-scaffold/name use h(z_sft); image uses z_sft (same encoder, task head)"
+}

@@ -1,0 +1,126 @@
+{
+  "name": "split-v4-isolation-audit-v1",
+  "dataset": "data/pubchem_100k/splits_v4.json",
+  "alignment": {
+    "train": {
+      "entities": 79961,
+      "records": 319844,
+      "modalities": {
+        "description": 79961,
+        "image": 79961,
+        "name": 79961,
+        "structure": 79961
+      },
+      "knowledge_records": 79961,
+      "rich_knowledge_records": 8052
+    },
+    "val": {
+      "entities": 10000,
+      "records": 40000,
+      "modalities": {
+        "description": 10000,
+        "image": 10000,
+        "name": 10000,
+        "structure": 10000
+      },
+      "knowledge_records": 10000,
+      "rich_knowledge_records": 938
+    },
+    "test": {
+      "entities": 10039,
+      "records": 40156,
+      "modalities": {
+        "description": 10039,
+        "image": 10039,
+        "name": 10039,
+        "structure": 10039
+      },
+      "knowledge_records": 10039,
+      "rich_knowledge_records": 1010
+    }
+  },
+  "source_sets_vs_v4": {
+    "old_entity_train": {
+      "n": 80000,
+      "overlap_v4_val": 8021,
+      "overlap_v4_test": 8047
+    },
+    "old_entity_val": {
+      "n": 10000,
+      "overlap_v4_val": 965,
+      "overlap_v4_test": 990
+    },
+    "old_entity_test": {
+      "n": 10000,
+      "overlap_v4_val": 1014,
+      "overlap_v4_test": 1002
+    },
+    "old_scaffold_train": {
+      "n": 74577,
+      "overlap_v4_val": 9005,
+      "overlap_v4_test": 8781
+    },
+    "old_scaffold_val": {
+      "n": 16101,
+      "overlap_v4_val": 0,
+      "overlap_v4_test": 0
+    },
+    "old_scaffold_test": {
+      "n": 9322,
+      "overlap_v4_val": 995,
+      "overlap_v4_test": 1258
+    },
+    "sample_entity_train": {
+      "n": 22,
+      "overlap_v4_val": 1,
+      "overlap_v4_test": 4
+    },
+    "sample_scaffold_train": {
+      "n": 19,
+      "overlap_v4_val": 1,
+      "overlap_v4_test": 1
+    }
+  },
+  "legacy_checkpoint_count": 49,
+  "legacy_weight_dirs": [
+    "ablation",
+    "alignment",
+    "chemretrieval_fm",
+    "graph_pretrain",
+    "multitask",
+    "reaction_matching",
+    "reranker_v2",
+    "scaffold_holdout",
+    "scale_gine_bitpred",
+    "scale_gine_distill",
+    "scale_gine_hardpos",
+    "scale_gine_super",
+    "scale_gine_super_random",
+    "scale_gine_threshold",
+    "scale_graph"
+  ],
+  "legacy_weight_status": "all legacy checkpoints contaminated: old entity/scaffold train sets contain V4 val/test; must retrain from scratch for V4",
+  "ord": {
+    "n_reactions": 70916,
+    "n_unique_molecules": 4350,
+    "n_unique_reactants": 2263,
+    "n_unique_products": 2121,
+    "n_molecules_in_100k": 518,
+    "molecules_in_100k_by_v4_split": {
+      "train": 466,
+      "val": 23,
+      "test": 29
+    },
+    "n_v4_val_reactions": 1160,
+    "n_v4_test_reactions": 551,
+    "old_ord_train_reactions_containing_v4_test_entities": 542,
+    "old_ord_train_reactions_containing_v4_val_entities": 856
+  },
+  "negatives": {
+    "legacy_sample_negative_file_exists": true,
+    "legacy_sample_negative_file": "data/sample/hard_negatives_train.jsonl",
+    "v4_100k_candidate_or_negative_file_exists": false,
+    "note": "must build V4 candidate/negative pools from V4 train only; not yet created"
+  },
+  "decision": "V4 training is paused until V4-consistent reaction split and fresh V4-only weights/candidates are built; legacy weights cannot be used as initialization for V4 evaluation claims"
+}

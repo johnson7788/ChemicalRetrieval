@@ -1,0 +1,950 @@
+{
+  "name": "reranker-comparison-v2",
+  "epochs": 300,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "protocols": {
+    "query_level_leave_out": {
+      "definition": {
+        "train_query_split": "train",
+        "train_candidate_universe": "all",
+        "eval_candidate_universe": "all entities (self excluded)",
+        "candidate_pool_k": 20,
+        "same_scaffold_relevance": true,
+        "note": "test/scaffold entities are excluded from training when universe=train_only"
+      },
+      "queries": {
+        "train": [
+          "pubchem:CID2153",
+          "pubchem:CID240",
+          "pubchem:CID241",
+          "pubchem:CID243",
+          "pubchem:CID3672",
+          "pubchem:CID4133",
+          "pubchem:CID439260",
+          "pubchem:CID4687",
+          "pubchem:CID5429",
+          "pubchem:CID5610",
+          "pubchem:CID5816",
+          "pubchem:CID5950",
+          "pubchem:CID6115",
+          "pubchem:CID6287",
+          "pubchem:CID681",
+          "pubchem:CID7416",
+          "pubchem:CID750",
+          "pubchem:CID996"
+        ],
+        "val": [
+          "pubchem:CID2519",
+          "pubchem:CID338",
+          "pubchem:CID6306"
+        ],
+        "test": [
+          "pubchem:CID1140",
+          "pubchem:CID2244",
+          "pubchem:CID6106"
+        ]
+      },
+      "n_queries": {
+        "train": 18,
+        "val": 3,
+        "test": 3
+      },
+      "pool_positive_counts": {
+        "train": 175,
+        "val": 21,
+        "test": 30
+      },
+      "baseline_fingerprint": {
+        "train": {
+          "n_queries": 18,
+          "top1_accuracy": 0.944444,
+          "recall@1": 0.14474,
+          "recall@5": 0.552757,
+          "recall@10": 0.738248,
+          "mrr": 0.951389
+        },
+        "val": {
+          "n_queries": 3,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.218254,
+          "recall@5": 0.785714,
+          "recall@10": 0.857143,
+          "mrr": 1.0
+        },
+        "test": {
+          "n_queries": 3,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.134921,
+          "recall@5": 0.563492,
+          "recall@10": 0.742063,
+          "mrr": 1.0
+        }
+      },
+      "methods": {
+        "triplet": {
+          "runs": [
+            {
+              "seed": 42,
+              "final_loss": 0.0036498508416116238,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.149369,
+                "recall@5": 0.594068,
+                "recall@10": 0.850173,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.702381,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.134921,
+                "recall@5": 0.480159,
+                "recall@10": 0.738095,
+                "mrr": 1.0
+              }
+            },
+            {
+              "seed": 43,
+              "final_loss": 0.00537322461605072,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.149369,
+                "recall@5": 0.594068,
+                "recall@10": 0.845899,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.702381,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.134921,
+                "recall@5": 0.480159,
+                "recall@10": 0.710317,
+                "mrr": 1.0
+              }
+            },
+            {
+              "seed": 44,
+              "final_loss": 0.0056606181897223,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.149369,
+                "recall@5": 0.594068,
+                "recall@10": 0.845899,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.702381,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.134921,
+                "recall@5": 0.424603,
+                "recall@10": 0.710317,
+                "mrr": 1.0
+              }
+            }
+          ],
+          "mean_seed": {
+            "train": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.149369,
+              "recall@5": 0.594068,
+              "recall@10": 0.847324,
+              "mrr": 1.0,
+              "n_queries": 18
+            },
+            "val": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.218254,
+              "recall@5": 0.702381,
+              "recall@10": 0.904762,
+              "mrr": 1.0,
+              "n_queries": 3
+            },
+            "test": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.134921,
+              "recall@5": 0.46164,
+              "recall@10": 0.719576,
+              "mrr": 1.0,
+              "n_queries": 3
+            }
+          }
+        },
+        "listwise": {
+          "runs": [
+            {
+              "seed": 42,
+              "final_loss": 2.3671979904174805,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.149369,
+                "recall@5": 0.589438,
+                "recall@10": 0.818478,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.785714,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.134921,
+                "recall@5": 0.563492,
+                "recall@10": 0.738095,
+                "mrr": 1.0
+              }
+            },
+            {
+              "seed": 43,
+              "final_loss": 2.3666865825653076,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.149369,
+                "recall@5": 0.589438,
+                "recall@10": 0.818478,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.785714,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.563492,
+                "recall@10": 0.738095,
+                "mrr": 0.833333
+              }
+            },
+            {
+              "seed": 44,
+              "final_loss": 2.3597795963287354,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.149369,
+                "recall@5": 0.589438,
+                "recall@10": 0.822751,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.785714,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.134921,
+                "recall@5": 0.535714,
+                "recall@10": 0.710317,
+                "mrr": 1.0
+              }
+            }
+          ],
+          "mean_seed": {
+            "train": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.149369,
+              "recall@5": 0.589438,
+              "recall@10": 0.819902,
+              "mrr": 1.0,
+              "n_queries": 18
+            },
+            "val": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.218254,
+              "recall@5": 0.785714,
+              "recall@10": 0.904762,
+              "mrr": 1.0,
+              "n_queries": 3
+            },
+            "test": {
+              "top1_accuracy": 0.888889,
+              "recall@1": 0.125662,
+              "recall@5": 0.554233,
+              "recall@10": 0.728836,
+              "mrr": 0.944444,
+              "n_queries": 3
+            }
+          }
+        }
+      }
+    },
+    "entity_level_holdout": {
+      "definition": {
+        "train_query_split": "train",
+        "train_candidate_universe": "train_only",
+        "eval_candidate_universe": "all entities (self excluded)",
+        "candidate_pool_k": 20,
+        "same_scaffold_relevance": true,
+        "note": "test/scaffold entities are excluded from training when universe=train_only"
+      },
+      "queries": {
+        "train": [
+          "pubchem:CID2153",
+          "pubchem:CID240",
+          "pubchem:CID241",
+          "pubchem:CID243",
+          "pubchem:CID3672",
+          "pubchem:CID4133",
+          "pubchem:CID439260",
+          "pubchem:CID4687",
+          "pubchem:CID5429",
+          "pubchem:CID5610",
+          "pubchem:CID5816",
+          "pubchem:CID5950",
+          "pubchem:CID6115",
+          "pubchem:CID6287",
+          "pubchem:CID681",
+          "pubchem:CID7416",
+          "pubchem:CID750",
+          "pubchem:CID996"
+        ],
+        "val": [
+          "pubchem:CID2519",
+          "pubchem:CID338",
+          "pubchem:CID6306"
+        ],
+        "test": [
+          "pubchem:CID1140",
+          "pubchem:CID2244",
+          "pubchem:CID6106"
+        ]
+      },
+      "n_queries": {
+        "train": 18,
+        "val": 3,
+        "test": 3
+      },
+      "pool_positive_counts": {
+        "train": 142,
+        "val": 21,
+        "test": 30
+      },
+      "baseline_fingerprint": {
+        "train": {
+          "n_queries": 18,
+          "top1_accuracy": 0.944444,
+          "recall@1": 0.223232,
+          "recall@5": 0.574747,
+          "recall@10": 0.769192,
+          "mrr": 0.953704
+        },
+        "val": {
+          "n_queries": 3,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.218254,
+          "recall@5": 0.785714,
+          "recall@10": 0.857143,
+          "mrr": 1.0
+        },
+        "test": {
+          "n_queries": 3,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.134921,
+          "recall@5": 0.563492,
+          "recall@10": 0.742063,
+          "mrr": 1.0
+        }
+      },
+      "methods": {
+        "triplet": {
+          "runs": [
+            {
+              "seed": 42,
+              "final_loss": 0.00404338538646698,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.228283,
+                "recall@5": 0.641414,
+                "recall@10": 0.928788,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.619048,
+                "recall@10": 0.821429,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.34127,
+                "recall@10": 0.626984,
+                "mrr": 0.833333
+              }
+            },
+            {
+              "seed": 43,
+              "final_loss": 0.005845142528414726,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.228283,
+                "recall@5": 0.641414,
+                "recall@10": 0.923737,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.619048,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.34127,
+                "recall@10": 0.738095,
+                "mrr": 0.833333
+              }
+            },
+            {
+              "seed": 44,
+              "final_loss": 0.0062615820206701756,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.228283,
+                "recall@5": 0.641414,
+                "recall@10": 0.918687,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.619048,
+                "recall@10": 0.821429,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.34127,
+                "recall@10": 0.626984,
+                "mrr": 0.833333
+              }
+            }
+          ],
+          "mean_seed": {
+            "train": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.228283,
+              "recall@5": 0.641414,
+              "recall@10": 0.923737,
+              "mrr": 1.0,
+              "n_queries": 18
+            },
+            "val": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.218254,
+              "recall@5": 0.619048,
+              "recall@10": 0.849207,
+              "mrr": 1.0,
+              "n_queries": 3
+            },
+            "test": {
+              "top1_accuracy": 0.666667,
+              "recall@1": 0.107143,
+              "recall@5": 0.34127,
+              "recall@10": 0.664021,
+              "mrr": 0.833333,
+              "n_queries": 3
+            }
+          }
+        },
+        "listwise": {
+          "runs": [
+            {
+              "seed": 42,
+              "final_loss": 2.101828098297119,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.228283,
+                "recall@5": 0.631313,
+                "recall@10": 0.892424,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.785714,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.424603,
+                "recall@10": 0.68254,
+                "mrr": 0.833333
+              }
+            },
+            {
+              "seed": 43,
+              "final_loss": 2.1050100326538086,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.228283,
+                "recall@5": 0.631313,
+                "recall@10": 0.887374,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.785714,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.452381,
+                "recall@10": 0.710317,
+                "mrr": 0.833333
+              }
+            },
+            {
+              "seed": 44,
+              "final_loss": 2.093208074569702,
+              "train": {
+                "n_queries": 18,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.228283,
+                "recall@5": 0.631313,
+                "recall@10": 0.903535,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 3,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.218254,
+                "recall@5": 0.702381,
+                "recall@10": 0.904762,
+                "mrr": 1.0
+              },
+              "test": {
+                "n_queries": 3,
+                "top1_accuracy": 0.666667,
+                "recall@1": 0.107143,
+                "recall@5": 0.452381,
+                "recall@10": 0.710317,
+                "mrr": 0.833333
+              }
+            }
+          ],
+          "mean_seed": {
+            "train": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.228283,
+              "recall@5": 0.631313,
+              "recall@10": 0.894444,
+              "mrr": 1.0,
+              "n_queries": 18
+            },
+            "val": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.218254,
+              "recall@5": 0.757936,
+              "recall@10": 0.904762,
+              "mrr": 1.0,
+              "n_queries": 3
+            },
+            "test": {
+              "top1_accuracy": 0.666667,
+              "recall@1": 0.107143,
+              "recall@5": 0.443122,
+              "recall@10": 0.701058,
+              "mrr": 0.833333,
+              "n_queries": 3
+            }
+          }
+        }
+      }
+    },
+    "scaffold_level_holdout": {
+      "definition": {
+        "train_query_split": "train",
+        "train_candidate_universe": "train_only",
+        "eval_candidate_universe": "all entities (self excluded)",
+        "candidate_pool_k": 18,
+        "same_scaffold_relevance": true,
+        "note": "test/scaffold entities are excluded from training when universe=train_only"
+      },
+      "queries": {
+        "train": [
+          "pubchem:CID1140",
+          "pubchem:CID2244",
+          "pubchem:CID240",
+          "pubchem:CID241",
+          "pubchem:CID243",
+          "pubchem:CID338",
+          "pubchem:CID3672",
+          "pubchem:CID4133",
+          "pubchem:CID439260",
+          "pubchem:CID5610",
+          "pubchem:CID5816",
+          "pubchem:CID6115",
+          "pubchem:CID681",
+          "pubchem:CID7416",
+          "pubchem:CID996"
+        ],
+        "val": [
+          "pubchem:CID5950",
+          "pubchem:CID6106",
+          "pubchem:CID6287",
+          "pubchem:CID6306",
+          "pubchem:CID750"
+        ],
+        "test": [
+          "pubchem:CID2153",
+          "pubchem:CID2519",
+          "pubchem:CID4687",
+          "pubchem:CID5429"
+        ]
+      },
+      "n_queries": {
+        "train": 15,
+        "val": 5,
+        "test": 4
+      },
+      "pool_positive_counts": {
+        "train": 210,
+        "val": 20,
+        "test": 12
+      },
+      "baseline_fingerprint": {
+        "train": {
+          "n_queries": 15,
+          "top1_accuracy": 0.933333,
+          "recall@1": 0.066667,
+          "recall@5": 0.32381,
+          "recall@10": 0.590476,
+          "mrr": 0.95
+        },
+        "val": {
+          "n_queries": 5,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.25,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        },
+        "test": {
+          "n_queries": 4,
+          "top1_accuracy": 1.0,
+          "recall@1": 0.333333,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "methods": {
+        "triplet": {
+          "runs": [
+            {
+              "seed": 42,
+              "final_loss": 0.0010351610835641623,
+              "train": {
+                "n_queries": 15,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.071429,
+                "recall@5": 0.357143,
+                "recall@10": 0.714286,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 5,
+                "top1_accuracy": 0.8,
+                "recall@1": 0.2,
+                "recall@5": 0.8,
+                "recall@10": 1.0,
+                "mrr": 0.9
+              },
+              "test": {
+                "n_queries": 4,
+                "top1_accuracy": 0.5,
+                "recall@1": 0.166667,
+                "recall@5": 1.0,
+                "recall@10": 1.0,
+                "mrr": 0.75
+              }
+            },
+            {
+              "seed": 43,
+              "final_loss": 0.001025332952849567,
+              "train": {
+                "n_queries": 15,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.071429,
+                "recall@5": 0.357143,
+                "recall@10": 0.714286,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 5,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.1,
+                "recall@10": 0.6,
+                "mrr": 0.224127
+              },
+              "test": {
+                "n_queries": 4,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.083333,
+                "recall@10": 0.166667,
+                "mrr": 0.125778
+              }
+            },
+            {
+              "seed": 44,
+              "final_loss": 0.0020140523556619883,
+              "train": {
+                "n_queries": 15,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.071429,
+                "recall@5": 0.357143,
+                "recall@10": 0.714286,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 5,
+                "top1_accuracy": 0.6,
+                "recall@1": 0.15,
+                "recall@5": 0.5,
+                "recall@10": 0.85,
+                "mrr": 0.683333
+              },
+              "test": {
+                "n_queries": 4,
+                "top1_accuracy": 0.5,
+                "recall@1": 0.166667,
+                "recall@5": 0.666667,
+                "recall@10": 0.666667,
+                "mrr": 0.708333
+              }
+            }
+          ],
+          "mean_seed": {
+            "train": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.714286,
+              "mrr": 1.0,
+              "n_queries": 15
+            },
+            "val": {
+              "top1_accuracy": 0.466667,
+              "recall@1": 0.116667,
+              "recall@5": 0.466667,
+              "recall@10": 0.816667,
+              "mrr": 0.602487,
+              "n_queries": 5
+            },
+            "test": {
+              "top1_accuracy": 0.333333,
+              "recall@1": 0.111111,
+              "recall@5": 0.583333,
+              "recall@10": 0.611111,
+              "mrr": 0.528037,
+              "n_queries": 4
+            }
+          }
+        },
+        "listwise": {
+          "runs": [
+            {
+              "seed": 42,
+              "final_loss": 2.7025246620178223,
+              "train": {
+                "n_queries": 15,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.071429,
+                "recall@5": 0.357143,
+                "recall@10": 0.709524,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 5,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.05,
+                "recall@10": 0.45,
+                "mrr": 0.146667
+              },
+              "test": {
+                "n_queries": 4,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.0,
+                "recall@10": 0.0,
+                "mrr": 0.073317
+              }
+            },
+            {
+              "seed": 43,
+              "final_loss": 2.7073657512664795,
+              "train": {
+                "n_queries": 15,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.071429,
+                "recall@5": 0.357143,
+                "recall@10": 0.704762,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 5,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.0,
+                "recall@10": 0.4,
+                "mrr": 0.14
+              },
+              "test": {
+                "n_queries": 4,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.0,
+                "recall@10": 0.0,
+                "mrr": 0.070833
+              }
+            },
+            {
+              "seed": 44,
+              "final_loss": 2.71343994140625,
+              "train": {
+                "n_queries": 15,
+                "top1_accuracy": 1.0,
+                "recall@1": 0.071429,
+                "recall@5": 0.357143,
+                "recall@10": 0.709524,
+                "mrr": 1.0
+              },
+              "val": {
+                "n_queries": 5,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.05,
+                "recall@10": 0.65,
+                "mrr": 0.16381
+              },
+              "test": {
+                "n_queries": 4,
+                "top1_accuracy": 0.0,
+                "recall@1": 0.0,
+                "recall@5": 0.0,
+                "recall@10": 0.25,
+                "mrr": 0.102672
+              }
+            }
+          ],
+          "mean_seed": {
+            "train": {
+              "top1_accuracy": 1.0,
+              "recall@1": 0.071429,
+              "recall@5": 0.357143,
+              "recall@10": 0.707937,
+              "mrr": 1.0,
+              "n_queries": 15
+            },
+            "val": {
+              "top1_accuracy": 0.0,
+              "recall@1": 0.0,
+              "recall@5": 0.033333,
+              "recall@10": 0.5,
+              "mrr": 0.150159,
+              "n_queries": 5
+            },
+            "test": {
+              "top1_accuracy": 0.0,
+              "recall@1": 0.0,
+              "recall@5": 0.0,
+              "recall@10": 0.083333,
+              "mrr": 0.082274,
+              "n_queries": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "feature_names": [
+    "tanimoto",
+    "graph_cosine",
+    "alignment_structure_cosine",
+    "attribute_cosine",
+    "mw_diff_scaled",
+    "xlogp_diff_scaled"
+  ],
+  "notes": [
+    "query_level_leave_out: same as v1 legacy protocol; test entities appear as candidate negatives during training. Valid only as query-disjoint evaluation.",
+    "entity_level_holdout: training candidate pools only use entity_split.train entities; val/test entities never appear in training.",
+    "scaffold_level_holdout: training uses scaffold_split.train only, with graph/alignment features from scaffold_holdout model trained on the same split; test scaffold is unseen.",
+    "Eval candidate universes are all 28 entities (self excluded); same-scaffold relevance.",
+    "v1 report artifacts/reranker was deprecated because its candidate pool was not entity-disjoint."
+  ]
+}

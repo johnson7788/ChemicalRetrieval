@@ -1,0 +1,72 @@
+{
+  "name": "v5-r1-distill-decision-v1",
+  "date": "2026-12-26",
+  "prereg": "reports/v5_r1_distill_prereg.json",
+  "seed": 42,
+  "control": {
+    "tag": "w0",
+    "macro_hit1": 0.0647,
+    "guard_hit1": 0.6748,
+    "metrics": {
+      "structure_to_image": 0.1118,
+      "image_to_structure": 0.0957,
+      "structure_to_name": 0.0725,
+      "name_to_structure": 0.0867,
+      "structure_to_description_deid": 0.0092,
+      "description_deid_to_structure": 0.0123,
+      "structure_to_structure_scaffold": 0.6748
+    }
+  },
+  "candidates": [
+    {
+      "tag": "w05",
+      "distill_weight": 0.5,
+      "macro_hit1": 0.0534,
+      "macro_diff_vs_control": -0.0113,
+      "guard_hit1": 0.7443,
+      "guard_pass": false,
+      "macro_positive": false,
+      "max_direction_drop": 0.0429,
+      "direction_diffs": {
+        "structure_to_image": -0.0429,
+        "image_to_structure": -0.0278,
+        "structure_to_name": 0.0009,
+        "name_to_structure": 0.0066,
+        "structure_to_description_deid": -0.0025,
+        "description_deid_to_structure": -0.0022
+      },
+      "screen_pass": false
+    },
+    {
+      "tag": "w10",
+      "distill_weight": 1.0,
+      "macro_hit1": 0.0448,
+      "macro_diff_vs_control": -0.0199,
+      "guard_hit1": 0.766,
+      "guard_pass": false,
+      "macro_positive": false,
+      "max_direction_drop": 0.0636,
+      "direction_diffs": {
+        "structure_to_image": -0.0636,
+        "image_to_structure": -0.042,
+        "structure_to_name": -0.0066,
+        "name_to_structure": -0.0006,
+        "structure_to_description_deid": -0.0035,
+        "description_deid_to_structure": -0.0032
+      },
+      "screen_pass": false
+    }
+  ],
+  "guard_threshold": 0.867679,
+  "any_screen_pass": false,
+  "screen_decision": "fail_seed42",
+  "best_guard": 0.766,
+  "best_guard_tag": "w10",
+  "interpretation": "distillation improves guard monotonic .6748->.7443->.7660 but never reaches .867679; macro falls .0647->.0534->.0448",
+  "next": "V5-2 NOT started (gate failed); follow V5-3 stop branch; do not run seed43/44 or C4",
+  "per_query": {
+    "w0": "artifacts/v5_r1/per_query_w0.npz",
+    "w05": "artifacts/v5_r1/per_query_w05.npz",
+    "w10": "artifacts/v5_r1/per_query_w10.npz"
+  }
+}

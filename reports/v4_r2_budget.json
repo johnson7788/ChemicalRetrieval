@@ -1,0 +1,63 @@
+{
+  "name": "v4-r2-budget-v1",
+  "date": "2026-12-26",
+  "status": "pre-registered before R2 training; parameter-unmatched exploratory comparison only",
+  "same_controls": {
+    "data": "V4 scaffold_split_v4 train (full later) / same V4 val manifests from R1",
+    "seed": 42,
+    "initialization": "same V4 GINE+SupCon seed42 for all structure towers; same pre-trained modality towers for both groups",
+    "batch_size": 512,
+    "epochs": 1,
+    "optimizer": "AdamW lr 1e-4 weight_decay 1e-4",
+    "validation": "R1 six main directions + guard; single final epoch, no model selection",
+    "compute_cap": "pilot <=30min; full <=6h; if over remains unfinished",
+    "loss": "symmetric InfoNCE(zs,zm,T=.07) per modality; shared group sums three modality losses per step",
+    "deid_multipositive": "use same-deid-text group positive mask (not diagonal-only); never treat same-text entity as false negative",
+    "id_order": "save query/candidate order arrays and sha256"
+  },
+  "groups": {
+    "independent": {
+      "count": 3,
+      "structure_encoders": 3,
+      "modality_encoders": {
+        "image": 1,
+        "name": 1,
+        "description_deid": 1
+      },
+      "training": "each pair trained on its own modality; same number of steps per task as shared"
+    },
+    "shared": {
+      "count": 1,
+      "structure_encoders": 1,
+      "modality_encoders": {
+        "image": 1,
+        "name": 1,
+        "description_deid": 1
+      },
+      "training": "one structure encoder receives summed image+name+deid losses"
+    }
+  },
+  "parameter_counts": {
+    "gine": 42514,
+    "image_encoder": 35968,
+    "text_encoder": 55648,
+    "independent_total": 274806,
+    "shared_total": 189778,
+    "difference": 85028,
+    "difference_equals": 2,
+    "difference_equals_note": "2x GINE"
+  },
+  "matching": {
+    "matched": false,
+    "method": "not matched in this registration; record as exploratory only",
+    "needed": [
+      "widen shared group to 274,806 with a principled shared capacity, or reduce independent to same total"
+    ],
+    "claim_policy": "no fairness win can be claimed until total and trainable parameter budgets are matched"
+  },
+  "artifacts": [
+    "reports/v4_r2_budget.json",
+    "reports/v4_r2_paired_val.json",
+    "artifacts/v4_r2/"
+  ]
+}

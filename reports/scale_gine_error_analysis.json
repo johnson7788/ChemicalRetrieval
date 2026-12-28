@@ -1,0 +1,481 @@
+{
+  "name": "scale-gine-supervised-error-analysis-v1",
+  "protocols": {
+    "entity_level": {
+      "eligible": 8754,
+      "win_loss": {
+        "both_hit": 6883,
+        "both_miss": 468,
+        "gine_only": 1307,
+        "morgan_only": 96
+      },
+      "groups": {
+        "scaffold_size": {
+          "2-5": {
+            "n": 1202,
+            "morgan_hit@1": 0.5532,
+            "gine_sup_hit@1": 0.7995,
+            "delta": 0.2463
+          },
+          "6-20": {
+            "n": 1033,
+            "morgan_hit@1": 0.6805,
+            "gine_sup_hit@1": 0.8761,
+            "delta": 0.1955
+          },
+          "21-100": {
+            "n": 1091,
+            "morgan_hit@1": 0.7278,
+            "gine_sup_hit@1": 0.9166,
+            "delta": 0.1888
+          },
+          "101-1000": {
+            "n": 1739,
+            "morgan_hit@1": 0.7918,
+            "gine_sup_hit@1": 0.9488,
+            "delta": 0.157
+          },
+          "1001-inf": {
+            "n": 3689,
+            "morgan_hit@1": 0.9325,
+            "gine_sup_hit@1": 0.9959,
+            "delta": 0.0634
+          }
+        },
+        "mw": {
+          "0-200": {
+            "n": 2686,
+            "morgan_hit@1": 0.8042,
+            "gine_sup_hit@1": 0.9412,
+            "delta": 0.137
+          },
+          "200-300": {
+            "n": 3128,
+            "morgan_hit@1": 0.7932,
+            "gine_sup_hit@1": 0.9345,
+            "delta": 0.1413
+          },
+          "300-400": {
+            "n": 1687,
+            "morgan_hit@1": 0.7825,
+            "gine_sup_hit@1": 0.9348,
+            "delta": 0.1523
+          },
+          "400-500": {
+            "n": 695,
+            "morgan_hit@1": 0.8115,
+            "gine_sup_hit@1": 0.9295,
+            "delta": 0.118
+          },
+          "500-99999": {
+            "n": 558,
+            "morgan_hit@1": 0.8136,
+            "gine_sup_hit@1": 0.9247,
+            "delta": 0.1111
+          }
+        },
+        "stereo_flag": {
+          "no_stereo_marker": {
+            "n": 7951,
+            "morgan_hit@1": 0.7946,
+            "gine_sup_hit@1": 0.9365,
+            "delta": 0.1419
+          },
+          "stereo_marker": {
+            "n": 803,
+            "morgan_hit@1": 0.8232,
+            "gine_sup_hit@1": 0.9265,
+            "delta": 0.1034
+          }
+        },
+        "acyclic_scaffold": {
+          "acyclic": {
+            "n": 2025,
+            "morgan_hit@1": 0.9921,
+            "gine_sup_hit@1": 1.0,
+            "delta": 0.0079
+          },
+          "non_acyclic": {
+            "n": 6729,
+            "morgan_hit@1": 0.7386,
+            "gine_sup_hit@1": 0.9162,
+            "delta": 0.1776
+          }
+        }
+      },
+      "failure_examples_morgan_hit_gine_miss": [
+        {
+          "entity_id": "pubchem:CID100133",
+          "name": "2-hydroxy-N-methyl-N-(1,2,3,10-tetramethoxy-9-oxo-6,7-dihydro-5H-benzo[a]heptalen-7-yl)acetamide",
+          "smiles": "COc1cc2c(c(OC)c1OC)-c1ccc(OC)c(=O)cc1C(N(C)C(=O)CO)CC2",
+          "scaffold": "O=c1cccc2c(c1)CCCc1ccccc1-2",
+          "scaffold_size": 56,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID101651",
+          "name": "2,2,3,3,4,4,5,5,6-nonafluoro-6-(1,1,2,2,3,3,3-heptafluoropropyl)oxane",
+          "smiles": "FC(F)(F)C(F)(F)C(F)(F)C1(F)OC(F)(F)C(F)(F)C(F)(F)C1(F)F",
+          "scaffold": "C1CCOCC1",
+          "scaffold_size": 327,
+          "gine_seed_hits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID102028",
+          "name": "(5S,8S,9S,10S,13S,14S)-10,13-dimethyl-1,2,4,5,6,7,8,9,11,12,14,15,16,17-tetradecahydrocyclopenta[a]phenanthren-3-one",
+          "smiles": "C[C@@]12CCC[C@H]1[C@@H]1CC[C@H]3CC(=O)CC[C@]3(C)[C@H]1CC2",
+          "scaffold": "O=C1CCC2C(CCC3C4CCCC4CCC23)C1",
+          "scaffold_size": 46,
+          "gine_seed_hits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID10278",
+          "name": "methyl 2-[3,4,5-trihydroxy-6-[(3,4,5-trihydroxyoxan-2-yl)oxymethyl]oxan-2-yl]oxybenzoate",
+          "smiles": "COC(=O)c1ccccc1OC1OC(COC2OCC(O)C(O)C2O)C(O)C(O)C1O",
+          "scaffold": "c1ccc(OC2CCCC(COC3CCCCO3)O2)cc1",
+          "scaffold_size": 4,
+          "gine_seed_hits": [
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID104035",
+          "name": "(dicyclohexylamino) N,N-dimethylcarbamodithioate",
+          "smiles": "CN(C)C(=S)SN(C1CCCCC1)C1CCCCC1",
+          "scaffold": "C1CCC(NC2CCCCC2)CC1",
+          "scaffold_size": 14,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID104134",
+          "name": "4-[2-[[9,10-dioxo-4-[2-(4-sulfamoylphenyl)ethylamino]anthracen-1-yl]amino]ethyl]benzenesulfonamide",
+          "smiles": "NS(=O)(=O)c1ccc(CCNc2ccc(NCCc3ccc(S(N)(=O)=O)cc3)c3c2C(=O)c2ccccc2C3=O)cc1",
+          "scaffold": "O=C1c2ccccc2C(=O)c2c(NCCc3ccccc3)ccc(NCCc3ccccc3)c21",
+          "scaffold_size": 3,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID10505",
+          "name": "3-[(3S,10R,13R,14S)-3,14-dihydroxy-10,13-dimethyl-1,2,3,4,7,8,9,11,12,15,16,17-dodecahydrocyclopenta[a]phenanthren-17-yl]-2H-furan-5-one",
+          "smiles": "C[C@]12CC[C@H](O)CC1=CCC1C2CC[C@]2(C)C(C3=CC(=O)OC3)CC[C@]12O",
+          "scaffold": "O=C1C=C(C2CCC3C2CCC2C4CCCCC4=CCC23)CO1",
+          "scaffold_size": 4,
+          "gine_seed_hits": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID10625",
+          "name": "7-(3-methylbut-2-enyl)purin-6-amine",
+          "smiles": "CC(C)=CCn1cnc2ncnc(N)c21",
+          "scaffold": "c1ncc2[nH]cnc2n1",
+          "scaffold_size": 85,
+          "gine_seed_hits": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "gain_examples_morgan_miss_gine_hit": [
+        {
+          "entity_id": "pubchem:CID100008",
+          "name": "5-fluoro-1-(thiolan-2-yl)pyrimidine-2,4-dione",
+          "smiles": "O=c1[nH]c(=O)n(C2CCCS2)cc1F",
+          "scaffold": "O=c1ccn(C2CCCS2)c(=O)[nH]1",
+          "scaffold_size": 3
+        },
+        {
+          "entity_id": "pubchem:CID100030",
+          "name": "7-oxabicyclo[4.1.0]heptan-2-one",
+          "smiles": "O=C1CCCC2OC12",
+          "scaffold": "O=C1CCCC2OC12",
+          "scaffold_size": 6
+        },
+        {
+          "entity_id": "pubchem:CID1001",
+          "name": "2-phenylethanamine",
+          "smiles": "NCCc1ccccc1",
+          "scaffold": "c1ccccc1",
+          "scaffold_size": 16101
+        },
+        {
+          "entity_id": "pubchem:CID100185",
+          "name": "6,7-dihydroxy-1-methyl-3,4-dihydro-2H-isoquinoline-1-carboxylic acid",
+          "smiles": "CC1(C(=O)O)NCCc2cc(O)c(O)cc21",
+          "scaffold": "c1ccc2c(c1)CCNC2",
+          "scaffold_size": 93
+        },
+        {
+          "entity_id": "pubchem:CID100329",
+          "name": "2,5-dihydroxy-3,6-bis[1-(2-methylbut-3-en-2-yl)indol-3-yl]cyclohexa-2,5-diene-1,4-dione",
+          "smiles": "C=CC(C)(C)n1cc(C2=C(O)C(=O)C(c3cn(C(C)(C)C=C)c4ccccc34)=C(O)C2=O)c2ccccc21",
+          "scaffold": "O=C1C=C(c2c[nH]c3ccccc23)C(=O)C=C1c1c[nH]c2ccccc12",
+          "scaffold_size": 2
+        }
+      ]
+    },
+    "scaffold_level": {
+      "eligible": 7944,
+      "win_loss": {
+        "both_hit": 5604,
+        "both_miss": 687,
+        "gine_only": 1498,
+        "morgan_only": 155
+      },
+      "groups": {
+        "scaffold_size": {
+          "2-5": {
+            "n": 1275,
+            "morgan_hit@1": 0.5561,
+            "gine_sup_hit@1": 0.7812,
+            "delta": 0.2251
+          },
+          "6-20": {
+            "n": 1175,
+            "morgan_hit@1": 0.6664,
+            "gine_sup_hit@1": 0.8426,
+            "delta": 0.1762
+          },
+          "21-100": {
+            "n": 1169,
+            "morgan_hit@1": 0.7459,
+            "gine_sup_hit@1": 0.9384,
+            "delta": 0.1925
+          },
+          "101-1000": {
+            "n": 3148,
+            "morgan_hit@1": 0.7875,
+            "gine_sup_hit@1": 0.9072,
+            "delta": 0.1198
+          },
+          "1001-inf": {
+            "n": 1177,
+            "morgan_hit@1": 0.7782,
+            "gine_sup_hit@1": 0.9881,
+            "delta": 0.2099
+          }
+        },
+        "mw": {
+          "0-200": {
+            "n": 2236,
+            "morgan_hit@1": 0.6601,
+            "gine_sup_hit@1": 0.8734,
+            "delta": 0.2133
+          },
+          "200-300": {
+            "n": 2946,
+            "morgan_hit@1": 0.7325,
+            "gine_sup_hit@1": 0.9019,
+            "delta": 0.1694
+          },
+          "300-400": {
+            "n": 1696,
+            "morgan_hit@1": 0.7712,
+            "gine_sup_hit@1": 0.9062,
+            "delta": 0.135
+          },
+          "400-500": {
+            "n": 542,
+            "morgan_hit@1": 0.7565,
+            "gine_sup_hit@1": 0.9022,
+            "delta": 0.1458
+          },
+          "500-99999": {
+            "n": 524,
+            "morgan_hit@1": 0.7767,
+            "gine_sup_hit@1": 0.8893,
+            "delta": 0.1126
+          }
+        },
+        "stereo_flag": {
+          "no_stereo_marker": {
+            "n": 7268,
+            "morgan_hit@1": 0.7199,
+            "gine_sup_hit@1": 0.8917,
+            "delta": 0.1718
+          },
+          "stereo_marker": {
+            "n": 676,
+            "morgan_hit@1": 0.7796,
+            "gine_sup_hit@1": 0.9186,
+            "delta": 0.1391
+          }
+        },
+        "acyclic_scaffold": {
+          "acyclic": {
+            "n": 0,
+            "morgan_hit@1": null,
+            "gine_sup_hit@1": null,
+            "delta": null
+          },
+          "non_acyclic": {
+            "n": 7944,
+            "morgan_hit@1": 0.7249,
+            "gine_sup_hit@1": 0.894,
+            "delta": 0.1691
+          }
+        }
+      },
+      "failure_examples_morgan_hit_gine_miss": [
+        {
+          "entity_id": "pubchem:CID100337",
+          "name": "[(4R,5R,6R,7S,11S,12R,13S,17S,18S,19R)-4,5,17-trihydroxy-6,14,18-trimethyl-9,16-dioxo-3,10-dioxapentacyclo[9.8.0.01,7.04,19.013,18]nonadec-14-en-12-yl] 3-methylbut-2-enoate",
+          "smiles": "CC(C)=CC(=O)O[C@H]1[C@H]2OC(=O)C[C@H]3[C@@H](C)[C@@H](O)[C@]4(O)OCC23[C@H]4[C@@]2(C)[C@H](O)C(=O)C=C(C)[C@H]12",
+          "scaffold": "O=C1C=CC2CC3OC(=O)CC4CCC5OCC43C5C2C1",
+          "scaffold_size": 4,
+          "gine_seed_hits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID101161",
+          "name": "bis(prop-2-enyl) cyclohexane-1,2-dicarboxylate",
+          "smiles": "C=CCOC(=O)C1CCCCC1C(=O)OCC=C",
+          "scaffold": "C1CCCCC1",
+          "scaffold_size": 892,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID101163",
+          "name": "ethyl 2-cyano-2-(cyclohexen-1-yl)propanoate",
+          "smiles": "CCOC(=O)C(C)(C#N)C1=CCCCC1",
+          "scaffold": "C1=CCCCC1",
+          "scaffold_size": 383,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID10128",
+          "name": "2,6,6-trimethylbicyclo[3.1.1]heptan-2-ol",
+          "smiles": "CC1(O)CCC2CC1C2(C)C",
+          "scaffold": "C1CC2CC(C1)C2",
+          "scaffold_size": 31,
+          "gine_seed_hits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID101653",
+          "name": "1,2-dibromo-1,2,3,3,4,4,5,5,6,6-decafluorocyclohexane",
+          "smiles": "FC1(F)C(F)(F)C(F)(F)C(F)(Br)C(F)(Br)C1(F)F",
+          "scaffold": "C1CCCCC1",
+          "scaffold_size": 892,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID102911",
+          "name": "2-methoxycyclohexan-1-ol",
+          "smiles": "COC1CCCCC1O",
+          "scaffold": "C1CCCCC1",
+          "scaffold_size": 892,
+          "gine_seed_hits": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID102954",
+          "name": "2-(3,3,5-trimethylcyclohexyl)acetic acid",
+          "smiles": "CC1CC(CC(=O)O)CC(C)(C)C1",
+          "scaffold": "C1CCCCC1",
+          "scaffold_size": 892,
+          "gine_seed_hits": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "entity_id": "pubchem:CID103776",
+          "name": "(5-methyl-2-propan-2-ylcyclohexyl)oxyboronic acid",
+          "smiles": "CC1CCC(C(C)C)C(OB(O)O)C1",
+          "scaffold": "C1CCCCC1",
+          "scaffold_size": 892,
+          "gine_seed_hits": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "gain_examples_morgan_miss_gine_hit": [
+        {
+          "entity_id": "pubchem:CID100164",
+          "name": "1,3,5-trimethylpiperidine",
+          "smiles": "CC1CC(C)CN(C)C1",
+          "scaffold": "C1CCNCC1",
+          "scaffold_size": 275
+        },
+        {
+          "entity_id": "pubchem:CID100244",
+          "name": "1-(2-hydroxyethyl)-3-nitropyrazole-4-carboxamide",
+          "smiles": "NC(=O)c1cn(CCO)nc1[N+](=O)[O-]",
+          "scaffold": "c1cn[nH]c1",
+          "scaffold_size": 63
+        },
+        {
+          "entity_id": "pubchem:CID100254",
+          "name": "1-(2-chloroethyl)-3-[(2S,6R)-2,6-dihydroxy-4-methylcyclohexyl]-1-nitrosourea",
+          "smiles": "CC1C[C@@H](O)C(NC(=O)N(CCCl)N=O)[C@@H](O)C1",
+          "scaffold": "C1CCCCC1",
+          "scaffold_size": 892
+        },
+        {
+          "entity_id": "pubchem:CID100429",
+          "name": "N-[dimethylamino(piperidin-1-yl)phosphoryl]-N-methylmethanamine",
+          "smiles": "CN(C)P(=O)(N(C)C)N1CCCCC1",
+          "scaffold": "C1CCNCC1",
+          "scaffold_size": 275
+        },
+        {
+          "entity_id": "pubchem:CID100456",
+          "name": "2-nitro-1-[(4-nitrophenyl)methyl]imidazole",
+          "smiles": "O=[N+]([O-])c1ccc(Cn2ccnc2[N+](=O)[O-])cc1",
+          "scaffold": "c1ccc(Cn2ccnc2)cc1",
+          "scaffold_size": 21
+        }
+      ]
+    }
+  }
+}

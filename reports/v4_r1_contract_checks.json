@@ -1,0 +1,32 @@
+{
+  "tie_sort_entity_id": {
+    "order": [
+      "entity:A",
+      "entity:B",
+      "entity:C"
+    ],
+    "passes": true
+  },
+  "tie_any_sensitivity": {
+    "deterministic_hit": false,
+    "tie_any": true,
+    "passes": true
+  },
+  "candidate_order_invariance": {
+    "passes": true
+  },
+  "positive_omission_detected": {
+    "passes": true
+  },
+  "duplicate_text_positive": {
+    "hit1": true,
+    "set_recall1": 0.5,
+    "passes": true
+  },
+  "missing_direction_blocks_macro": {
+    "passes": true
+  },
+  "all_main_query_sets_identical": {
+    "passes": true
+  }
+}

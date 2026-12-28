@@ -1,0 +1,339 @@
+{
+  "name": "scale-graph-protocol-audit-v1",
+  "created_at": "2026-12-25T05:39:23Z",
+  "dataset": {
+    "n_entities": 100000,
+    "candidate_gallery": "all 100,000 structures; query removed"
+  },
+  "splits": {
+    "entity_split": {
+      "train": {
+        "n": 80000,
+        "ids_sha256_16": "9d0648df4f122239"
+      },
+      "val": {
+        "n": 10000,
+        "ids_sha256_16": "ab9399ab8a6a346f"
+      },
+      "test": {
+        "n": 10000,
+        "ids_sha256_16": "a8aaf14c35c400a5"
+      }
+    },
+    "scaffold_split": {
+      "train": {
+        "n": 74577,
+        "ids_sha256_16": "efb783065f71f77e"
+      },
+      "val": {
+        "n": 16101,
+        "ids_sha256_16": "bc71093185ece85a"
+      },
+      "test": {
+        "n": 9322,
+        "ids_sha256_16": "18ff4e5390403ef9"
+      }
+    }
+  },
+  "leakage": {
+    "unique_entity_id": 100000,
+    "unique_inchikey": 100000,
+    "unique_canonical_smiles": 100000,
+    "any_dot_disconnected": 0,
+    "definition": "connectivity block = first InChIKey block; cross-split means one molecule appears in >1 split",
+    "n_connectivity_blocks_with_stereo_or_duplicate": 2718,
+    "n_entities_in_those_blocks": 6234,
+    "entity_level": {
+      "connectivity_blocks_cross_split": 1022,
+      "stereo_multi_blocks_cross_split": 1022,
+      "scaffold_leaks_train_test": 2003
+    },
+    "scaffold_level": {
+      "connectivity_blocks_cross_split": 6,
+      "stereo_multi_blocks_cross_split": 6,
+      "scaffold_leaks_train_test": 0
+    },
+    "scaffold_test_to_train_morgan_top1": {
+      "n": 9322,
+      "median": 0.5405405163764954,
+      "p90": 0.761904776096344,
+      "max": 1.0,
+      "n_ge_0.9": 375,
+      "n_ge_0.8": 714,
+      "n_ge_0.7": 1616
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "same_queries": {
+    "entity_level": {
+      "morgan_eligible_query_count": 8754,
+      "morgan_eligible_sha16": "694bf7789e386851",
+      "gine_eligible_query_count": 8754
+    },
+    "scaffold_level": {
+      "morgan_eligible_query_count": 7944,
+      "morgan_eligible_sha16": "9ab26a5662cdf26e",
+      "gine_eligible_query_count": 7944
+    }
+  },
+  "paired_difference": {
+    "entity_level": {
+      "hit@1": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.120288,
+          "mean": -0.120288,
+          "ci_low": -0.1308,
+          "ci_high": -0.110344,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.107836,
+          "mean": -0.107836,
+          "ci_low": -0.117318,
+          "ci_high": -0.098124,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.107494,
+          "mean": -0.107494,
+          "ci_low": -0.117321,
+          "ci_high": -0.097895,
+          "n": 8754,
+          "n_resamples": 1000
+        }
+      ],
+      "hit@5": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.157414,
+          "mean": -0.157414,
+          "ci_low": -0.165867,
+          "ci_high": -0.149646,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.146219,
+          "mean": -0.146219,
+          "ci_low": -0.154329,
+          "ci_high": -0.138334,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.142221,
+          "mean": -0.142221,
+          "ci_low": -0.149877,
+          "ci_high": -0.134336,
+          "n": 8754,
+          "n_resamples": 1000
+        }
+      ],
+      "hit@10": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.144048,
+          "mean": -0.144048,
+          "ci_low": -0.151245,
+          "ci_high": -0.136509,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.135938,
+          "mean": -0.135938,
+          "ci_low": -0.143363,
+          "ci_high": -0.128398,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.13114,
+          "mean": -0.13114,
+          "ci_low": -0.137997,
+          "ci_high": -0.124169,
+          "n": 8754,
+          "n_resamples": 1000
+        }
+      ],
+      "mrr@10": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.136732,
+          "mean": -0.136732,
+          "ci_low": -0.144896,
+          "ci_high": -0.128914,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.124762,
+          "mean": -0.124762,
+          "ci_low": -0.13238,
+          "ci_high": -0.116842,
+          "n": 8754,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.123068,
+          "mean": -0.123068,
+          "ci_low": -0.130718,
+          "ci_high": -0.11517,
+          "n": 8754,
+          "n_resamples": 1000
+        }
+      ]
+    },
+    "scaffold_level": {
+      "hit@1": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.179003,
+          "mean": -0.179003,
+          "ci_low": -0.190461,
+          "ci_high": -0.167674,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.156093,
+          "mean": -0.156093,
+          "ci_low": -0.167925,
+          "ci_high": -0.145141,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.157729,
+          "mean": -0.157729,
+          "ci_low": -0.169184,
+          "ci_high": -0.146274,
+          "n": 7944,
+          "n_resamples": 1000
+        }
+      ],
+      "hit@5": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.22067,
+          "mean": -0.22067,
+          "ci_low": -0.230366,
+          "ci_high": -0.210977,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.206949,
+          "mean": -0.206949,
+          "ci_low": -0.216641,
+          "ci_high": -0.197382,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.198137,
+          "mean": -0.198137,
+          "ci_low": -0.208462,
+          "ci_high": -0.188318,
+          "n": 7944,
+          "n_resamples": 1000
+        }
+      ],
+      "hit@10": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.203046,
+          "mean": -0.203046,
+          "ci_low": -0.21211,
+          "ci_high": -0.194231,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.185675,
+          "mean": -0.185675,
+          "ci_low": -0.194993,
+          "ci_high": -0.176986,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.181395,
+          "mean": -0.181395,
+          "ci_low": -0.189958,
+          "ci_high": -0.172076,
+          "n": 7944,
+          "n_resamples": 1000
+        }
+      ],
+      "mrr@10": [
+        {
+          "seed": 20261224,
+          "mean_diff": -0.197848,
+          "mean": -0.197848,
+          "ci_low": -0.207125,
+          "ci_high": -0.188517,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.177549,
+          "mean": -0.177549,
+          "ci_low": -0.187063,
+          "ci_high": -0.168675,
+          "n": 7944,
+          "n_resamples": 1000
+        },
+        {
+          "seed": 20261224,
+          "mean_diff": -0.175243,
+          "mean": -0.175243,
+          "ci_low": -0.184313,
+          "ci_high": -0.165569,
+          "n": 7944,
+          "n_resamples": 1000
+        }
+      ]
+    }
+  },
+  "val_baseline": {
+    "entity_level": {
+      "method": "morgan 2048 radius2",
+      "eligible": 8770,
+      "hit@1": 0.801938,
+      "hit@5": 0.93512,
+      "hit@10": 0.952566,
+      "mrr@10": 0.859076
+    },
+    "scaffold_level": {
+      "method": "morgan 2048 radius2",
+      "eligible": 16101,
+      "hit@1": 0.883051,
+      "hit@5": 0.995777,
+      "hit@10": 0.999193,
+      "mrr@10": 0.934344
+    }
+  }
+}

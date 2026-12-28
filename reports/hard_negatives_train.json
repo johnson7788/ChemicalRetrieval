@@ -1,0 +1,547 @@
+{
+  "params": {
+    "min_tanimoto": 0.4,
+    "image_similarity_threshold": 0.8,
+    "max_per_query": 10,
+    "n_entities": 22,
+    "entity_scope": [
+      "pubchem:CID156391",
+      "pubchem:CID2153",
+      "pubchem:CID240",
+      "pubchem:CID241",
+      "pubchem:CID243",
+      "pubchem:CID3394",
+      "pubchem:CID3672",
+      "pubchem:CID3825",
+      "pubchem:CID4133",
+      "pubchem:CID439260",
+      "pubchem:CID4687",
+      "pubchem:CID5429",
+      "pubchem:CID5610",
+      "pubchem:CID5793",
+      "pubchem:CID5816",
+      "pubchem:CID5950",
+      "pubchem:CID6115",
+      "pubchem:CID6287",
+      "pubchem:CID681",
+      "pubchem:CID7416",
+      "pubchem:CID750",
+      "pubchem:CID996"
+    ]
+  },
+  "label_policy": {
+    "exact_match": "any non-identical entity is a negative",
+    "similarity_scaffold": "same Bemis-Murcko scaffold is relevant and never a negative; different-scaffold candidates are negatives"
+  },
+  "counts": {
+    "pairs": 30,
+    "by_relationship": {
+      "same_scaffold_different_substituent": 20,
+      "constitutional_isomer": 6,
+      "high_similarity_different_scaffold": 4
+    },
+    "by_task": {
+      "exact_match": 30,
+      "similarity_scaffold": 4
+    },
+    "image_confusable_proxy_pairs": 12
+  },
+  "pairs": [
+    {
+      "query_id": "pubchem:CID240",
+      "candidate_id": "pubchem:CID6115",
+      "tanimoto": 0.315789,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.852267,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID240",
+      "candidate_id": "pubchem:CID996",
+      "tanimoto": 0.315789,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.845826,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID240",
+      "candidate_id": "pubchem:CID7416",
+      "tanimoto": 0.304348,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.923192,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID996",
+      "candidate_id": "pubchem:CID6115",
+      "tanimoto": 0.375,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.964365,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID996",
+      "candidate_id": "pubchem:CID240",
+      "tanimoto": 0.315789,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.845826,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID996",
+      "candidate_id": "pubchem:CID7416",
+      "tanimoto": 0.285714,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.81535,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID6115",
+      "candidate_id": "pubchem:CID996",
+      "tanimoto": 0.375,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.964365,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID6115",
+      "candidate_id": "pubchem:CID240",
+      "tanimoto": 0.315789,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.852267,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID6115",
+      "candidate_id": "pubchem:CID7416",
+      "tanimoto": 0.285714,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.858321,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID7416",
+      "candidate_id": "pubchem:CID240",
+      "tanimoto": 0.304348,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.923192,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID7416",
+      "candidate_id": "pubchem:CID6115",
+      "tanimoto": 0.285714,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.858321,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID7416",
+      "candidate_id": "pubchem:CID996",
+      "tanimoto": 0.285714,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.81535,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent",
+        "image_confusable_proxy"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID5429",
+      "candidate_id": "pubchem:CID4687",
+      "tanimoto": 0.542857,
+      "relationship": "constitutional_isomer",
+      "same_scaffold": true,
+      "same_formula": true,
+      "same_connectivity": false,
+      "image_similarity": 0.106639,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "constitutional_isomer"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID5429",
+      "candidate_id": "pubchem:CID2153",
+      "tanimoto": 0.292683,
+      "relationship": "constitutional_isomer",
+      "same_scaffold": true,
+      "same_formula": true,
+      "same_connectivity": false,
+      "image_similarity": 0.391581,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "constitutional_isomer"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID2153",
+      "candidate_id": "pubchem:CID4687",
+      "tanimoto": 0.292683,
+      "relationship": "constitutional_isomer",
+      "same_scaffold": true,
+      "same_formula": true,
+      "same_connectivity": false,
+      "image_similarity": 0.214327,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "constitutional_isomer"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID2153",
+      "candidate_id": "pubchem:CID5429",
+      "tanimoto": 0.292683,
+      "relationship": "constitutional_isomer",
+      "same_scaffold": true,
+      "same_formula": true,
+      "same_connectivity": false,
+      "image_similarity": 0.391581,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "constitutional_isomer"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID4687",
+      "candidate_id": "pubchem:CID5429",
+      "tanimoto": 0.542857,
+      "relationship": "constitutional_isomer",
+      "same_scaffold": true,
+      "same_formula": true,
+      "same_connectivity": false,
+      "image_similarity": 0.106639,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "constitutional_isomer"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID4687",
+      "candidate_id": "pubchem:CID2153",
+      "tanimoto": 0.292683,
+      "relationship": "constitutional_isomer",
+      "same_scaffold": true,
+      "same_formula": true,
+      "same_connectivity": false,
+      "image_similarity": 0.214327,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "constitutional_isomer"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID3672",
+      "candidate_id": "pubchem:CID3394",
+      "tanimoto": 0.4,
+      "relationship": "high_similarity_different_scaffold",
+      "same_scaffold": false,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.150443,
+      "negative_for": [
+        "exact_match",
+        "similarity_scaffold"
+      ],
+      "categories": [
+        "high_similarity_different_scaffold"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID3825",
+      "candidate_id": "pubchem:CID3394",
+      "tanimoto": 0.475,
+      "relationship": "high_similarity_different_scaffold",
+      "same_scaffold": false,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.169876,
+      "negative_for": [
+        "exact_match",
+        "similarity_scaffold"
+      ],
+      "categories": [
+        "high_similarity_different_scaffold"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID3394",
+      "candidate_id": "pubchem:CID3825",
+      "tanimoto": 0.475,
+      "relationship": "high_similarity_different_scaffold",
+      "same_scaffold": false,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.169876,
+      "negative_for": [
+        "exact_match",
+        "similarity_scaffold"
+      ],
+      "categories": [
+        "high_similarity_different_scaffold"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID3394",
+      "candidate_id": "pubchem:CID3672",
+      "tanimoto": 0.4,
+      "relationship": "high_similarity_different_scaffold",
+      "same_scaffold": false,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.150443,
+      "negative_for": [
+        "exact_match",
+        "similarity_scaffold"
+      ],
+      "categories": [
+        "high_similarity_different_scaffold"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID681",
+      "candidate_id": "pubchem:CID5610",
+      "tanimoto": 0.56,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.091768,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID681",
+      "candidate_id": "pubchem:CID439260",
+      "tanimoto": 0.419355,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.205986,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID439260",
+      "candidate_id": "pubchem:CID5816",
+      "tanimoto": 0.580645,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.140857,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID439260",
+      "candidate_id": "pubchem:CID681",
+      "tanimoto": 0.419355,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.205986,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID5816",
+      "candidate_id": "pubchem:CID439260",
+      "tanimoto": 0.580645,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.140857,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID5610",
+      "candidate_id": "pubchem:CID681",
+      "tanimoto": 0.56,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.091768,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID6287",
+      "candidate_id": "pubchem:CID5950",
+      "tanimoto": 0.588235,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.113626,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    },
+    {
+      "query_id": "pubchem:CID5950",
+      "candidate_id": "pubchem:CID6287",
+      "tanimoto": 0.588235,
+      "relationship": "same_scaffold_different_substituent",
+      "same_scaffold": true,
+      "same_formula": false,
+      "same_connectivity": false,
+      "image_similarity": 0.113626,
+      "negative_for": [
+        "exact_match"
+      ],
+      "categories": [
+        "same_scaffold_different_substituent"
+      ]
+    }
+  ]
+}

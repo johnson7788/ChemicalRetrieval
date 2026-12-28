@@ -1,0 +1,15 @@
+{
+  "n_train": 79961,
+  "steps": 157,
+  "epochs": 1,
+  "batch_size": 512,
+  "shared_loss": 7.6504,
+  "independent_losses": {
+    "image": 2.9606,
+    "name": 1.324,
+    "deid": 3.0907
+  },
+  "seconds": 169.5,
+  "budget_matched": false,
+  "stage": "full_v4train_unmatched_exploratory"
+}

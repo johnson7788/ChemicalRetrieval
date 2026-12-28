@@ -1,0 +1,264 @@
+{
+  "name": "v4-b4-scaffold-head-v1",
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.16,
+      "val_hit1": 0.6714
+    },
+    {
+      "epoch": 2,
+      "loss": 1.826,
+      "val_hit1": 0.6916
+    },
+    {
+      "epoch": 3,
+      "loss": 1.687,
+      "val_hit1": 0.703
+    },
+    {
+      "epoch": 4,
+      "loss": 1.566,
+      "val_hit1": 0.7085
+    },
+    {
+      "epoch": 5,
+      "loss": 1.49,
+      "val_hit1": 0.7152
+    },
+    {
+      "epoch": 6,
+      "loss": 1.431,
+      "val_hit1": 0.7202
+    },
+    {
+      "epoch": 7,
+      "loss": 1.397,
+      "val_hit1": 0.7235
+    },
+    {
+      "epoch": 8,
+      "loss": 1.354,
+      "val_hit1": 0.7283
+    },
+    {
+      "epoch": 9,
+      "loss": 1.285,
+      "val_hit1": 0.7316
+    },
+    {
+      "epoch": 10,
+      "loss": 1.246,
+      "val_hit1": 0.733
+    },
+    {
+      "epoch": 11,
+      "loss": 1.239,
+      "val_hit1": 0.7374
+    },
+    {
+      "epoch": 12,
+      "loss": 1.233,
+      "val_hit1": 0.7385
+    },
+    {
+      "epoch": 13,
+      "loss": 1.212,
+      "val_hit1": 0.7411
+    },
+    {
+      "epoch": 14,
+      "loss": 1.171,
+      "val_hit1": 0.7438
+    },
+    {
+      "epoch": 15,
+      "loss": 1.123,
+      "val_hit1": 0.745
+    },
+    {
+      "epoch": 16,
+      "loss": 1.132,
+      "val_hit1": 0.7457
+    },
+    {
+      "epoch": 17,
+      "loss": 1.095,
+      "val_hit1": 0.7486
+    },
+    {
+      "epoch": 18,
+      "loss": 1.07,
+      "val_hit1": 0.7504
+    },
+    {
+      "epoch": 19,
+      "loss": 1.099,
+      "val_hit1": 0.7528
+    },
+    {
+      "epoch": 20,
+      "loss": 1.078,
+      "val_hit1": 0.7557
+    },
+    {
+      "epoch": 21,
+      "loss": 1.074,
+      "val_hit1": 0.7557
+    },
+    {
+      "epoch": 22,
+      "loss": 1.058,
+      "val_hit1": 0.7561
+    },
+    {
+      "epoch": 23,
+      "loss": 1.027,
+      "val_hit1": 0.7574
+    },
+    {
+      "epoch": 24,
+      "loss": 1.039,
+      "val_hit1": 0.7578
+    },
+    {
+      "epoch": 25,
+      "loss": 1.028,
+      "val_hit1": 0.7593
+    },
+    {
+      "epoch": 26,
+      "loss": 1.016,
+      "val_hit1": 0.7614
+    },
+    {
+      "epoch": 27,
+      "loss": 0.997,
+      "val_hit1": 0.7611
+    },
+    {
+      "epoch": 28,
+      "loss": 1.024,
+      "val_hit1": 0.764
+    },
+    {
+      "epoch": 29,
+      "loss": 0.961,
+      "val_hit1": 0.7642
+    },
+    {
+      "epoch": 30,
+      "loss": 0.967,
+      "val_hit1": 0.7658
+    },
+    {
+      "epoch": 31,
+      "loss": 0.963,
+      "val_hit1": 0.7658
+    },
+    {
+      "epoch": 32,
+      "loss": 0.976,
+      "val_hit1": 0.765
+    },
+    {
+      "epoch": 33,
+      "loss": 0.96,
+      "val_hit1": 0.7652
+    },
+    {
+      "epoch": 34,
+      "loss": 0.943,
+      "val_hit1": 0.7674
+    },
+    {
+      "epoch": 35,
+      "loss": 0.967,
+      "val_hit1": 0.7678
+    },
+    {
+      "epoch": 36,
+      "loss": 0.939,
+      "val_hit1": 0.7682
+    },
+    {
+      "epoch": 37,
+      "loss": 0.945,
+      "val_hit1": 0.7681
+    },
+    {
+      "epoch": 38,
+      "loss": 0.932,
+      "val_hit1": 0.7691
+    },
+    {
+      "epoch": 39,
+      "loss": 0.92,
+      "val_hit1": 0.7695
+    },
+    {
+      "epoch": 40,
+      "loss": 0.945,
+      "val_hit1": 0.7676
+    },
+    {
+      "epoch": 41,
+      "loss": 0.935,
+      "val_hit1": 0.7704
+    },
+    {
+      "epoch": 42,
+      "loss": 0.953,
+      "val_hit1": 0.7678
+    },
+    {
+      "epoch": 43,
+      "loss": 0.913,
+      "val_hit1": 0.7695
+    },
+    {
+      "epoch": 44,
+      "loss": 0.903,
+      "val_hit1": 0.7704
+    },
+    {
+      "epoch": 45,
+      "loss": 0.909,
+      "val_hit1": 0.7708
+    },
+    {
+      "epoch": 46,
+      "loss": 0.889,
+      "val_hit1": 0.7718
+    },
+    {
+      "epoch": 47,
+      "loss": 0.904,
+      "val_hit1": 0.772
+    },
+    {
+      "epoch": 48,
+      "loss": 0.891,
+      "val_hit1": 0.772
+    },
+    {
+      "epoch": 49,
+      "loss": 0.881,
+      "val_hit1": 0.7733
+    },
+    {
+      "epoch": 50,
+      "loss": 0.895,
+      "val_hit1": 0.7727
+    }
+  ],
+  "best_val_hit1": 0.7733,
+  "best_epoch": 49,
+  "after": {
+    "same_scaffold_hit1": 0.7727,
+    "image_retained_from_B3": {
+      "structure_to_image": 0.1326,
+      "image_to_structure": 0.1168
+    }
+  }
+}

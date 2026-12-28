@@ -1,0 +1,38 @@
+{
+  "name": "v4-r5-failure-branch-v1",
+  "branch": "R4 seed42 screen failed -> failure branch",
+  "c4_started": false,
+  "single_checkpoint_created": false,
+  "large_scale_five_task_training": false,
+  "retained_specialists": {
+    "structure_similarity": "GINE+SupCon seed42 val Hit@1 .877679 (tie-aware test D2 .8818 mean 3 seeds)",
+    "oc_sr": "DECIMER-V2 OCSR 1000-val-subset exact .904, Morgan-retrieval top1 .964 (specialist)",
+    "image_alignment": "B3 finetune .1326/.1168 val (weak; not production), 128 resolution anomaly",
+    "reaction": "C1 reaction-specific val .5035/test .6224",
+    "knowledge": "C2 knowledge alignment .0016 weak; not adopted"
+  },
+  "largest_degradation": {
+    "structural_guard": {
+      "drop": -0.063879,
+      "from": 0.877679,
+      "to": 0.8138
+    },
+    "crossmodal_direction": {
+      "direction": "name_to_structure",
+      "drop": -0.0076,
+      "allowed_drop": 0.02,
+      "note": "largest observed crossmodal drop; within .02 but overall screen fails"
+    }
+  },
+  "data_needs": [
+    "same-scaffold structure protection / a real fix for shared encoder drift",
+    "higher-resolution and consistent structure rendering (160→128 reproducibility loss)",
+    "multi-positive de-identified description grouping already applied; keep group-safe negatives",
+    "more reliable knowledge/reaction supervision; current C1/C2 weak",
+    "an external unseen holdout before final confirmation"
+  ],
+  "holdout_policy": "test and old structure/reaction test scores already viewed; no new external sample; no test-based selection",
+  "final_status": "V4 research ends in negative result: no candidate passed R4; specialist baselines retained",
+  "decision": "Do not start C4; do not run large five-task training. Re-open only after a new B4 hypothesis that passes seed42 gate.",
+  "r4_report": "reports/v4_r4_decision.json"
+}

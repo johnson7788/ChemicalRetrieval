@@ -1,0 +1,482 @@
+{
+  "name": "chemretrieval-scale-graph-pretrain-v1",
+  "created_at": "2026-12-25T03:25:14Z",
+  "epochs": 20,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training": "Masked atom/bond reconstruction (15% each) + dropout-view InfoNCE, from scratch per split",
+  "batch_size": 512,
+  "protocols": {
+    "entity_level": {
+      "n_train_graphs": 80000,
+      "n_test_entities": 10000,
+      "mean_std": {
+        "hit@1": [
+          0.685363,
+          0.005952
+        ],
+        "hit@5": [
+          0.783528,
+          0.00643
+        ],
+        "hit@10": [
+          0.816236,
+          0.005327
+        ],
+        "mrr@10": [
+          0.72785,
+          0.006081
+        ],
+        "micro_recall@10": [
+          0.000681,
+          7e-06
+        ]
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "checkpoint": "artifacts/scale_graph/entity_level_seed42.pt",
+          "train_seconds": 252.3,
+          "final_loss": 1.1918728905878249,
+          "final_metrics": {
+            "epoch": 20,
+            "loss": 1.1918728905878249,
+            "atom_loss": 0.3078498994089236,
+            "bond_loss": 0.0170440106700133,
+            "contrastive_loss": 1.7339579698386465,
+            "atom_masked_accuracy": 0.8975015654685391,
+            "bond_masked_accuracy": 0.9936836912373829,
+            "masked_atoms": 1505.3630573248408,
+            "masked_bonds": 1561.3248407643312
+          },
+          "eval": {
+            "split": "entity_level",
+            "query_count": 10000,
+            "eligible_query_count": 8754,
+            "excluded_no_same_scaffold_candidate": 1246,
+            "n_relevant_total": 65989274,
+            "mean_relevant_per_query": 7538.185,
+            "candidate_gallery_size": 100000,
+            "labels": "same Bemis-Murcko scaffold; query itself excluded",
+            "hit@1": 0.676948,
+            "hit@5": 0.774732,
+            "hit@10": 0.80923,
+            "mrr@10": 0.719306,
+            "micro_recall@10": 0.0006727,
+            "bootstrap_ci_95": {
+              "hit@1": {
+                "mean": 0.676948,
+                "ci_low": 0.667121,
+                "ci_high": 0.686206,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@5": {
+                "mean": 0.774732,
+                "ci_low": 0.765707,
+                "ci_high": 0.782959,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@10": {
+                "mean": 0.80923,
+                "ci_low": 0.801348,
+                "ci_high": 0.817112,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "mrr@10": {
+                "mean": 0.719306,
+                "ci_low": 0.710685,
+                "ci_high": 0.727242,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "checkpoint": "artifacts/scale_graph/entity_level_seed43.pt",
+          "train_seconds": 358.6,
+          "final_loss": 1.1990965551631465,
+          "final_metrics": {
+            "epoch": 20,
+            "loss": 1.1990965551631465,
+            "atom_loss": 0.3117615244570811,
+            "bond_loss": 0.01707632467150688,
+            "contrastive_loss": 1.74051740632695,
+            "atom_masked_accuracy": 0.8960757490935599,
+            "bond_masked_accuracy": 0.9937575896074817,
+            "masked_atoms": 1505.3630573248408,
+            "masked_bonds": 1561.3184713375797
+          },
+          "eval": {
+            "split": "entity_level",
+            "query_count": 10000,
+            "eligible_query_count": 8754,
+            "excluded_no_same_scaffold_candidate": 1246,
+            "n_relevant_total": 65989274,
+            "mean_relevant_per_query": 7538.185,
+            "candidate_gallery_size": 100000,
+            "labels": "same Bemis-Murcko scaffold; query itself excluded",
+            "hit@1": 0.689399,
+            "hit@5": 0.785926,
+            "hit@10": 0.817341,
+            "mrr@10": 0.731275,
+            "micro_recall@10": 0.0006807,
+            "bootstrap_ci_95": {
+              "hit@1": {
+                "mean": 0.689399,
+                "ci_low": 0.679686,
+                "ci_high": 0.698766,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@5": {
+                "mean": 0.785926,
+                "ci_low": 0.777699,
+                "ci_high": 0.794842,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@10": {
+                "mean": 0.817341,
+                "ci_low": 0.809344,
+                "ci_high": 0.825111,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "mrr@10": {
+                "mean": 0.731276,
+                "ci_low": 0.72253,
+                "ci_high": 0.739666,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "checkpoint": "artifacts/scale_graph/entity_level_seed44.pt",
+          "train_seconds": 343.7,
+          "final_loss": 1.189802610570458,
+          "final_metrics": {
+            "epoch": 20,
+            "loss": 1.189802610570458,
+            "atom_loss": 0.3050338743598598,
+            "bond_loss": 0.015239863092922102,
+            "contrastive_loss": 1.7390577375509177,
+            "atom_masked_accuracy": 0.8979248674052536,
+            "bond_masked_accuracy": 0.9944981260664144,
+            "masked_atoms": 1505.3630573248408,
+            "masked_bonds": 1561.312101910828
+          },
+          "eval": {
+            "split": "entity_level",
+            "query_count": 10000,
+            "eligible_query_count": 8754,
+            "excluded_no_same_scaffold_candidate": 1246,
+            "n_relevant_total": 65989274,
+            "mean_relevant_per_query": 7538.185,
+            "candidate_gallery_size": 100000,
+            "labels": "same Bemis-Murcko scaffold; query itself excluded",
+            "hit@1": 0.689742,
+            "hit@5": 0.789925,
+            "hit@10": 0.822138,
+            "mrr@10": 0.73297,
+            "micro_recall@10": 0.00068878,
+            "bootstrap_ci_95": {
+              "hit@1": {
+                "mean": 0.689742,
+                "ci_low": 0.680258,
+                "ci_high": 0.698652,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@5": {
+                "mean": 0.789925,
+                "ci_low": 0.7817,
+                "ci_high": 0.798264,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@10": {
+                "mean": 0.822138,
+                "ci_low": 0.814599,
+                "ci_high": 0.829909,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "mrr@10": {
+                "mean": 0.73297,
+                "ci_low": 0.724673,
+                "ci_high": 0.740703,
+                "n": 8754,
+                "n_resamples": 1000,
+                "seed": 20261224
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scaffold_level": {
+      "n_train_graphs": 74577,
+      "n_test_entities": 9322,
+      "mean_std": {
+        "hit@1": [
+          0.560675,
+          0.010436
+        ],
+        "hit@5": [
+          0.706697,
+          0.009272
+        ],
+        "hit@10": [
+          0.755581,
+          0.009363
+        ],
+        "mrr@10": [
+          0.622399,
+          0.010156
+        ],
+        "micro_recall@10": [
+          0.00784,
+          0.000227
+        ]
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "checkpoint": "artifacts/scale_graph/scaffold_level_seed42.pt",
+          "train_seconds": 321.3,
+          "final_loss": 1.2024333493350303,
+          "final_metrics": {
+            "epoch": 20,
+            "loss": 1.2024333493350303,
+            "atom_loss": 0.31155384709573775,
+            "bond_loss": 0.018583975461222334,
+            "contrastive_loss": 1.744591046686042,
+            "atom_masked_accuracy": 0.8976770729234774,
+            "bond_masked_accuracy": 0.9931851274346652,
+            "masked_atoms": 1567.2054794520548,
+            "masked_bonds": 1636.3013698630136
+          },
+          "eval": {
+            "split": "scaffold_level",
+            "query_count": 9322,
+            "eligible_query_count": 7944,
+            "excluded_no_same_scaffold_candidate": 1378,
+            "n_relevant_total": 3342008,
+            "mean_relevant_per_query": 420.696,
+            "candidate_gallery_size": 100000,
+            "labels": "same Bemis-Murcko scaffold; query itself excluded",
+            "hit@1": 0.545947,
+            "hit@5": 0.694612,
+            "hit@10": 0.742573,
+            "mrr@10": 0.608098,
+            "micro_recall@10": 0.00754636,
+            "bootstrap_ci_95": {
+              "hit@1": {
+                "mean": 0.545947,
+                "ci_low": 0.535121,
+                "ci_high": 0.556017,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@5": {
+                "mean": 0.694612,
+                "ci_low": 0.685042,
+                "ci_high": 0.704308,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@10": {
+                "mean": 0.742573,
+                "ci_low": 0.733132,
+                "ci_high": 0.751394,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "mrr@10": {
+                "mean": 0.608098,
+                "ci_low": 0.598364,
+                "ci_high": 0.617163,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "checkpoint": "artifacts/scale_graph/scaffold_level_seed43.pt",
+          "train_seconds": 374.4,
+          "final_loss": 1.202259707940768,
+          "final_metrics": {
+            "epoch": 20,
+            "loss": 1.202259707940768,
+            "atom_loss": 0.30917649665107466,
+            "bond_loss": 0.018211482877345527,
+            "contrastive_loss": 1.7497434591593808,
+            "atom_masked_accuracy": 0.897143935095774,
+            "bond_masked_accuracy": 0.9929407810511655,
+            "masked_atoms": 1567.2054794520548,
+            "masked_bonds": 1636.335616438356
+          },
+          "eval": {
+            "split": "scaffold_level",
+            "query_count": 9322,
+            "eligible_query_count": 7944,
+            "excluded_no_same_scaffold_candidate": 1378,
+            "n_relevant_total": 3342008,
+            "mean_relevant_per_query": 420.696,
+            "candidate_gallery_size": 100000,
+            "labels": "same Bemis-Murcko scaffold; query itself excluded",
+            "hit@1": 0.568857,
+            "hit@5": 0.708333,
+            "hit@10": 0.759945,
+            "mrr@10": 0.628397,
+            "micro_recall@10": 0.00787161,
+            "bootstrap_ci_95": {
+              "hit@1": {
+                "mean": 0.568857,
+                "ci_low": 0.557402,
+                "ci_high": 0.579809,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@5": {
+                "mean": 0.708333,
+                "ci_low": 0.698511,
+                "ci_high": 0.718026,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@10": {
+                "mean": 0.759945,
+                "ci_low": 0.750629,
+                "ci_high": 0.768756,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "mrr@10": {
+                "mean": 0.628397,
+                "ci_low": 0.618332,
+                "ci_high": 0.638157,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "checkpoint": "artifacts/scale_graph/scaffold_level_seed44.pt",
+          "train_seconds": 284.8,
+          "final_loss": 1.2053843254912389,
+          "final_metrics": {
+            "epoch": 20,
+            "loss": 1.2053843254912389,
+            "atom_loss": 0.3133868550601071,
+            "bond_loss": 0.017971763227849383,
+            "contrastive_loss": 1.7480514204665407,
+            "atom_masked_accuracy": 0.8966358793924932,
+            "bond_masked_accuracy": 0.993345124264286,
+            "masked_atoms": 1567.2054794520548,
+            "masked_bonds": 1636.3013698630136
+          },
+          "eval": {
+            "split": "scaffold_level",
+            "query_count": 9322,
+            "eligible_query_count": 7944,
+            "excluded_no_same_scaffold_candidate": 1378,
+            "n_relevant_total": 3342008,
+            "mean_relevant_per_query": 420.696,
+            "candidate_gallery_size": 100000,
+            "labels": "same Bemis-Murcko scaffold; query itself excluded",
+            "hit@1": 0.567221,
+            "hit@5": 0.717145,
+            "hit@10": 0.764225,
+            "mrr@10": 0.630703,
+            "micro_recall@10": 0.00810082,
+            "bootstrap_ci_95": {
+              "hit@1": {
+                "mean": 0.567221,
+                "ci_low": 0.556392,
+                "ci_high": 0.57792,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@5": {
+                "mean": 0.717145,
+                "ci_low": 0.706823,
+                "ci_high": 0.72709,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "hit@10": {
+                "mean": 0.764225,
+                "ci_low": 0.755035,
+                "ci_high": 0.773165,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              },
+              "mrr@10": {
+                "mean": 0.630703,
+                "ci_low": 0.621043,
+                "ci_high": 0.640146,
+                "n": 7944,
+                "n_resamples": 1000,
+                "seed": 20261224
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "fingerprint_baseline": {
+    "entity_level": {
+      "eligible_query_count": 8754,
+      "hit@1": 0.797236,
+      "hit@5": 0.932145,
+      "hit@10": 0.953278,
+      "mrr@10": 0.856037
+    },
+    "scaffold_level": {
+      "eligible_query_count": 7944,
+      "hit@1": 0.72495,
+      "hit@5": 0.915282,
+      "hit@10": 0.945619,
+      "mrr@10": 0.805946
+    }
+  }
+}

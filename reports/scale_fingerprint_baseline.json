@@ -1,0 +1,136 @@
+{
+  "name": "chemretrieval-scale-fingerprint-baseline-v1",
+  "created_at": "2026-12-24T08:47:37Z",
+  "dataset": "data/pubchem_100k",
+  "method": "Morgan radius=2, 2048 bits, includeChirality=True; Tanimoto top-10 over 100k gallery",
+  "seed": 42,
+  "results": {
+    "entity_level": {
+      "split": "entity_level",
+      "query_count": 10000,
+      "eligible_query_count": 8754,
+      "excluded_no_same_scaffold_candidate": 1246,
+      "n_relevant_total": 65989274,
+      "mean_relevant_per_query": 7538.185,
+      "candidate_gallery_size": 100000,
+      "labels": "same Bemis-Murcko scaffold; query itself excluded from candidates",
+      "hit@1": 0.797236,
+      "hit@5": 0.932145,
+      "hit@10": 0.953278,
+      "mrr@10": 0.856037,
+      "micro_recall@10": 0.00086252,
+      "bootstrap_ci_95": {
+        "hit@1": {
+          "mean": 0.797236,
+          "ci_low": 0.789239,
+          "ci_high": 0.805575,
+          "n": 8754,
+          "n_resamples": 1000,
+          "seed": 20261224
+        },
+        "hit@5": {
+          "mean": 0.932145,
+          "ci_low": 0.926548,
+          "ci_high": 0.9374,
+          "n": 8754,
+          "n_resamples": 1000,
+          "seed": 20261224
+        },
+        "hit@10": {
+          "mean": 0.953279,
+          "ci_low": 0.948709,
+          "ci_high": 0.957736,
+          "n": 8754,
+          "n_resamples": 1000,
+          "seed": 20261224
+        },
+        "mrr@10": {
+          "mean": 0.856038,
+          "ci_low": 0.849896,
+          "ci_high": 0.862143,
+          "n": 8754,
+          "n_resamples": 1000,
+          "seed": 20261224
+        }
+      },
+      "positive_count_distribution": {
+        "19790": 2025,
+        "16100": 1554,
+        "1": 512,
+        "2": 301,
+        "3": 239,
+        "4": 150,
+        "5": 131,
+        "1176": 110,
+        "6": 107,
+        "891": 90
+      }
+    },
+    "scaffold_level": {
+      "split": "scaffold_level",
+      "query_count": 9322,
+      "eligible_query_count": 7944,
+      "excluded_no_same_scaffold_candidate": 1378,
+      "n_relevant_total": 3342008,
+      "mean_relevant_per_query": 420.696,
+      "candidate_gallery_size": 100000,
+      "labels": "same Bemis-Murcko scaffold; query itself excluded from candidates",
+      "hit@1": 0.72495,
+      "hit@5": 0.915282,
+      "hit@10": 0.945619,
+      "mrr@10": 0.805946,
+      "micro_recall@10": 0.01269237,
+      "bootstrap_ci_95": {
+        "hit@1": {
+          "mean": 0.72495,
+          "ci_low": 0.715505,
+          "ci_high": 0.734013,
+          "n": 7944,
+          "n_resamples": 1000,
+          "seed": 20261224
+        },
+        "hit@5": {
+          "mean": 0.915282,
+          "ci_low": 0.909734,
+          "ci_high": 0.921324,
+          "n": 7944,
+          "n_resamples": 1000,
+          "seed": 20261224
+        },
+        "hit@10": {
+          "mean": 0.945619,
+          "ci_low": 0.940584,
+          "ci_high": 0.950025,
+          "n": 7944,
+          "n_resamples": 1000,
+          "seed": 20261224
+        },
+        "mrr@10": {
+          "mean": 0.805946,
+          "ci_low": 0.798843,
+          "ci_high": 0.81289,
+          "n": 7944,
+          "n_resamples": 1000,
+          "seed": 20261224
+        }
+      },
+      "positive_count_distribution": {
+        "1176": 1177,
+        "891": 892,
+        "870": 871,
+        "1": 542,
+        "382": 383,
+        "2": 318,
+        "274": 275,
+        "3": 240,
+        "207": 208,
+        "4": 175
+      }
+    }
+  },
+  "notes": [
+    "Candidates: all 100k structures, query itself excluded.",
+    "Relevance = same Bemis-Murcko scaffold. At 100k this is very unbalanced (mean 7,538 positives for entity-test eligible queries); report hit@k/MRR@10 as the headline, not Recall@k.",
+    "Query bootstrap CI: 1000 resamples, seed=20261224."
+  ]
+}

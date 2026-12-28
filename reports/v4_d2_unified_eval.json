@@ -1,0 +1,50 @@
+{
+  "name": "v4-d2-unified-eval-v1",
+  "model": "GINE+SupCon (3 seeds, frozen baseline)",
+  "split": "scaffold_split_v4.test valid 8019",
+  "n_queries": 8019,
+  "seed_hit1": {
+    "42": 0.887517,
+    "43": 0.877915,
+    "44": 0.879287
+  },
+  "seed_hit1_mean": 0.881573,
+  "seed_hit1_sd": 0.005193,
+  "morgan_hit1": 0.716798,
+  "paired_diff_mean": 0.164775,
+  "query_bootstrap_ci95": [
+    0.155963,
+    0.173797
+  ],
+  "scaffold_cluster_bootstrap_ci95": [
+    0.143316,
+    0.190198
+  ],
+  "n_scaffold_groups": 926,
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 20261224
+  },
+  "tie_aware": {
+    "seed_hit1": {
+      "42": 0.887642,
+      "43": 0.878414,
+      "44": 0.879287
+    },
+    "seed_hit1_mean": 0.881781,
+    "seed_hit1_sd": 0.005095,
+    "morgan_hit1": 0.723033,
+    "paired_diff_mean": 0.158748,
+    "query_bootstrap_ci95": [
+      0.149977,
+      0.167561
+    ],
+    "scaffold_cluster_bootstrap_ci95": [
+      0.136816,
+      0.183706
+    ],
+    "n_queries_with_tied_top1": 664,
+    "tie_rule": "hit1=1 if any top-scoring tied candidate is positive; argmax-first used as tie-break variant"
+  },
+  "previous_difference": "argmax-first test hit1 differs slightly from prior evaluate report (seed43 .87779 vs .877915; Morgan .717671 vs .716798) due to top1 ties; tie-aware values are primary here"
+}

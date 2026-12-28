@@ -1,0 +1,59 @@
+{
+  "name": "v4-d3-regression-v1",
+  "manifest": {
+    "n_directions": 9,
+    "errors": [],
+    "candidate_sha_ok": true,
+    "candidate_file_sha_ok": true
+  },
+  "leakage": {
+    "entity_pair_intersections": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "shared_union_groups": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "stored_checks_zero": true
+  },
+  "tie": {
+    "queries": 7791,
+    "tied_top1": 17,
+    "tied_top10_boundary": 12,
+    "tied_top1_any_positive": 8,
+    "tied_top1_chosen_positive": 8,
+    "note": "ties checked; top1 hit may vary by arbitrary tie ordering; 17/7791 affected"
+  },
+  "metric_recompute": {
+    "gine_sup_hit@1": 0.877679,
+    "reported": 0.877679,
+    "matches_reported": true
+  },
+  "reload": {
+    "resume_loss_abs_diff": 0.0,
+    "reload_max_diff": 0.0
+  },
+  "weight_hash_spot": {
+    "artifacts/v4_gine_super/v4_scaffold_pretrained_seed42_e5.pt": true,
+    "artifacts/v4_joint_multimodal/joint_seed42.pt": true
+  },
+  "rdkit_regression": {
+    "exit_code": 0,
+    "tail": [
+      "...............................                                          [100%]"
+    ]
+  },
+  "independent_environment": "not performed: same host/same interpreter only; weights and metrics were reloaded from disk in separate processes",
+  "fresh_process_spot_check": {
+    "command": "python -I /tmp/v4_d3_fresh_process.py",
+    "n": 7791,
+    "hit@1": 0.877679,
+    "seconds": 4.29,
+    "queries_per_s": 1817.2,
+    "matches_reported": true
+  },
+  "discrepancies_observed": []
+}

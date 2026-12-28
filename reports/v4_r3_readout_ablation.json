@@ -1,0 +1,116 @@
+{
+  "name": "v4-r3-readout-ablation-v1",
+  "status": "complete_readout_negative_stop_route",
+  "gine": "frozen V4 GINE+SupCon seed42",
+  "readout_dims": 64,
+  "train_steps": 3,
+  "train_queries": 79961,
+  "seed": 42,
+  "guard_hit1": {
+    "mol_embedding": 0.8777,
+    "atom_mean": 0.7652
+  },
+  "cos_global_atom_mean": -0.0196,
+  "results": {
+    "mol_embedding": {
+      "name": {
+        "structure_to_name": 0.0307,
+        "name_to_structure": 0.0363,
+        "loss": 1.0573,
+        "params": 4160
+      },
+      "description_deid": {
+        "structure_to_description_deid": 0.0028,
+        "description_deid_to_structure": 0.0014,
+        "loss": 3.1446,
+        "params": 4160
+      }
+    },
+    "atom_mean": {
+      "name": {
+        "structure_to_name": 0.0065,
+        "name_to_structure": 0.0109,
+        "loss": 3.4873,
+        "params": 4160
+      },
+      "description_deid": {
+        "structure_to_description_deid": 0.0014,
+        "description_deid_to_structure": 0.001,
+        "loss": 4.4329,
+        "params": 4160
+      }
+    }
+  },
+  "seconds": 84.2,
+  "note": "both readouts use same 64x64 linear projection and same InfoNCE loss; no scaffold IDs used",
+  "image_paired_check": {
+    "subset_n": 1000,
+    "seed": 20261225,
+    "preprocessing": "PIL convert L -> resize(64,64) uint8 -> x/255-.5/.5 -> image tensor",
+    "model": "B3 finetune seed42",
+    "variants": {
+      "original_160": {
+        "hit@1": 0.115,
+        "hit@5": 0.28,
+        "median_rank": 20.0,
+        "mean_rank": 287.9,
+        "mean_cos_to_original_embedding": 1.0,
+        "mean_abs_pixel_diff": 0.0,
+        "fraction_pixels_different": 0.0
+      },
+      "rdkit_default_160": {
+        "hit@1": 0.115,
+        "hit@5": 0.28,
+        "median_rank": 20.0,
+        "mean_rank": 287.9,
+        "mean_cos_to_original_embedding": 1.0,
+        "mean_abs_pixel_diff": 0.0,
+        "fraction_pixels_different": 0.0
+      },
+      "rdkit_default_128": {
+        "hit@1": 0.0,
+        "hit@5": 0.0,
+        "median_rank": 7933.0,
+        "mean_rank": 16161.9,
+        "mean_cos_to_original_embedding": 0.3857,
+        "mean_abs_pixel_diff": 2.3112,
+        "fraction_pixels_different": 0.1176
+      }
+    }
+  },
+  "image_multi_resolution": {
+    "subset_n": 1000,
+    "control": {
+      "orig": {
+        "hit@1": 0.09,
+        "hit@5": 0.238,
+        "median_rank": 24.5
+      },
+      "rerender128": {
+        "hit@1": 0.0,
+        "hit@5": 0.0,
+        "median_rank": 9302.0
+      }
+    },
+    "multi_resolution_aug": {
+      "orig": {
+        "hit@1": 0.059,
+        "hit@5": 0.173,
+        "median_rank": 58.5
+      },
+      "rerender128": {
+        "hit@1": 0.054,
+        "hit@5": 0.174,
+        "median_rank": 45.5
+      }
+    },
+    "setting": "frozen z_sft; image tower from B3 finetune; 5 epochs; same steps",
+    "sampling": "50% original64 + 50% RDKit128 rerender per batch"
+  },
+  "decision": {
+    "local_readout": "no benefit: atom_mean below mol_embedding on name/deid and guard; stop this route (no deeper post-hoc heads)",
+    "resolution_anomaly": "reproduced: 128 rerender Hit@1=0 vs original .115, embedding cos .386, median rank 7933",
+    "multires_augmentation": "128 rescues to .054 but original .115->.090 control->.059 aug; tradeoff not a clean win; do not claim fixed",
+    "next": "do not continue local readout; for R4 use frozen baseline only unless new candidate passes R4 gate"
+  }
+}

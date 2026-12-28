@@ -1,0 +1,204 @@
+{
+  "name": "multitask-knowledge-v1",
+  "data": {
+    "n_entities": 28,
+    "split_counts": {
+      "train": 22,
+      "val": 3,
+      "test": 3
+    },
+    "knowledge_records": 28,
+    "knowledge_text_preview": "Aspirin. Molecular formula C9H8O4. Molecular weight 180. XLogP 1.2. TPSA 63.6. H-bond donors 1. H-bond acceptors 4. Rotatable bonds 3. BioAssay rows 6201; active 160; inactive 3612; active assay samples 1195 DSSTox (FDAMDD) FDA Maximum (Recommended) Daily Dose Database; 1811 Experimentally measured binding affinity data derived from PDB. Literature references 9. Patent identifiers listed 14."
+  },
+  "config": {
+    "epochs": 300,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "similarity_weight": 1.0,
+    "attribute_weight": 0.5,
+    "knowledge_weight": 1.0,
+    "similarity_temperature": 0.2,
+    "knowledge_temperature": 0.07,
+    "knowledge_dim": 512,
+    "text_hidden_dim": 96,
+    "seed": 42
+  },
+  "graph_config": {
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "dropout": 0.1,
+    "use_smiles": false,
+    "smiles_dim": 256,
+    "use_3d": false
+  },
+  "n_parameters": 120971,
+  "history_last": {
+    "epoch": 300,
+    "loss": 1.979075312614441,
+    "similarity": 1.8347803354263306,
+    "attribute": 0.1026139110326767,
+    "knowledge": 0.09298805892467499
+  },
+  "results": {
+    "all": {
+      "similarity_retrieval": {
+        "n_queries": 24,
+        "recall@1": 0.152282,
+        "recall@5": 0.598214,
+        "recall@10": 0.821429,
+        "mrr": 1.0
+      },
+      "local_structure": {
+        "all_attribute_mae": 0.012461,
+        "functional_group_accuracy": 1.0,
+        "functional_group_f1": 1.0,
+        "n_entities": 28
+      },
+      "knowledge_retrieval": {
+        "n_queries": 28,
+        "gallery_size": 28,
+        "recall@1": 0.75,
+        "recall@5": 0.857143,
+        "recall@10": 0.892857,
+        "mrr": 0.806888
+      },
+      "knowledge_ranks": [
+        12,
+        14,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        5,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        14,
+        1,
+        1,
+        1,
+        1
+      ],
+      "attribute_logits_shape": [
+        28,
+        25
+      ]
+    },
+    "val": {
+      "similarity_retrieval": {
+        "n_queries": 3,
+        "recall@1": 0.218254,
+        "recall@5": 0.785714,
+        "recall@10": 0.904762,
+        "mrr": 1.0
+      },
+      "local_structure": {
+        "all_attribute_mae": 0.025058,
+        "functional_group_accuracy": 1.0,
+        "functional_group_f1": 1.0,
+        "n_entities": 3
+      },
+      "knowledge_retrieval": {
+        "n_queries": 3,
+        "gallery_size": 28,
+        "recall@1": 0.0,
+        "recall@5": 0.333333,
+        "recall@10": 0.333333,
+        "mrr": 0.114286
+      },
+      "knowledge_ranks": [
+        5,
+        14,
+        14
+      ],
+      "attribute_logits_shape": [
+        28,
+        25
+      ]
+    },
+    "test": {
+      "similarity_retrieval": {
+        "n_queries": 3,
+        "recall@1": 0.130952,
+        "recall@5": 0.571429,
+        "recall@10": 0.809524,
+        "mrr": 1.0
+      },
+      "local_structure": {
+        "all_attribute_mae": 0.022641,
+        "functional_group_accuracy": 1.0,
+        "functional_group_f1": 1.0,
+        "n_entities": 3
+      },
+      "knowledge_retrieval": {
+        "n_queries": 3,
+        "gallery_size": 28,
+        "recall@1": 0.0,
+        "recall@5": 0.333333,
+        "recall@10": 0.666667,
+        "mrr": 0.25
+      },
+      "knowledge_ranks": [
+        2,
+        12,
+        6
+      ],
+      "attribute_logits_shape": [
+        28,
+        25
+      ]
+    }
+  },
+  "before_similarity_raw_graph_encoder": {
+    "all": {
+      "n_queries": 24,
+      "recall@1": 0.146329,
+      "recall@5": 0.458333,
+      "recall@10": 0.565476,
+      "mrr": 0.945833
+    },
+    "val": {
+      "n_queries": 3,
+      "recall@1": 0.218254,
+      "recall@5": 0.678571,
+      "recall@10": 0.75,
+      "mrr": 1.0
+    },
+    "test": {
+      "n_queries": 3,
+      "recall@1": 0.130952,
+      "recall@5": 0.392857,
+      "recall@10": 0.488095,
+      "mrr": 1.0
+    }
+  },
+  "baseline_fingerprint_similarity_scaffold": {
+    "n_queries": 24,
+    "recall@1": 0.149306,
+    "recall@5": 0.568452,
+    "recall@10": 0.726191,
+    "mrr": 0.963542
+  },
+  "knowledge_lookup_examples": "reports/knowledge_lookup_examples.json",
+  "checkpoint": "artifacts/multitask/multitask.pt",
+  "notes": [
+    "A single shared molecular graph encoder is trained jointly with three task losses.",
+    "Train=22 entities; val=3; test=3. All-28 metrics include training entities.",
+    "Similarity retrieval uses same-scaffold relevance and masks self.",
+    "Knowledge retrieval matches a molecule embedding to 28 knowledge-card text embeddings; the card returns property/activity/literature/patent fields.",
+    "Knowledge cards are PubChem PUG-REST assaysummary + PUG-View Literature/Patents snapshots; patents are PUG-View listed identifiers, not a full patent count."
+  ]
+}

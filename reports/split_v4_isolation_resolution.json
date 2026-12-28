@@ -1,0 +1,60 @@
+{
+  "name": "split-v4-isolation-resolution-v1",
+  "status": "resolved_conditionally",
+  "resolved": true,
+  "legacy_weights": "49 legacy checkpoints quarantined; no V4 initialization until fresh V4-only retrain",
+  "reaction_split": {
+    "file": "data/reactions/ord_50k/splits_v4.json",
+    "counts": {
+      "train": 50037,
+      "val": 5587,
+      "test": 3570
+    },
+    "quarantined": 11722,
+    "product_overlap_zero": true
+  },
+  "candidate_pool": {
+    "file": "data/pubchem_100k/v4_candidate_pool.json",
+    "n": 79961,
+    "sha256": "8bcfa830e69467413a444e29426c9ab1f8e0f4e26fca8441f5fbabff61811b4d"
+  },
+  "eval_manifest": {
+    "file": "data/eval_v4/index.json",
+    "directions_valid_queries": {
+      "structure_to_name": {
+        "val": 10000,
+        "test": 10039
+      },
+      "name_to_structure": {
+        "val": 10000,
+        "test": 10039
+      },
+      "structure_to_description": {
+        "val": 10000,
+        "test": 10039
+      },
+      "description_to_structure": {
+        "val": 10000,
+        "test": 10039
+      },
+      "structure_to_image": {
+        "val": 10000,
+        "test": 10039
+      },
+      "image_to_structure": {
+        "val": 10000,
+        "test": 10039
+      },
+      "structure_to_structure_scaffold": {
+        "val": 7791,
+        "test": 8019
+      }
+    }
+  },
+  "unblocked": "V4 training may start from scratch on V4 train; old weights and old ORD split remain invalid for V4",
+  "remaining_requirements": [
+    "train from random init using V4 train only; do not use legacy checkpoints for V4 evaluation claims",
+    "val = scaffold_split_v4.val; hold out scaffold_split_v4.test until final freeze",
+    "do not reuse old sample negatives"
+  ]
+}

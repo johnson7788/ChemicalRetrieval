@@ -6,7 +6,6 @@
 
 - **Hugging Face 模型**：https://huggingface.co/johnson/ChemicalRetrieval-FM
 - **Hugging Face 数据集**：https://huggingface.co/datasets/johnson/ChemicalRetrieval-Data
-- ModelScope 镜像：[模型](https://www.modelscope.cn/models/InfoxmedModel/ChemicalRetrieval-FM) · [数据](https://www.modelscope.cn/datasets/InfoxmedModel/ChemicalRetrieval-Data)
 
 模型集合包括 GINE+SupCon（3 seeds）、B3 图像对齐、C1 反应匹配、文本塔与早期统一模型原型；统一模型未通过当前 100k 隔离验证，未接入前端。完整模型卡见 Hugging Face，权重哈希在 `model_manifest.json`。数据包含 100k PubChem 分子、100k 结构图、70,916 条 ORD 反应与评测切分；数据卡见 Hugging Face。
 

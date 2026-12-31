@@ -12,7 +12,7 @@
 | --- | --- |
 | ![反应检索](docs/screenshots/reaction-search.png) | ![使用帮助](docs/screenshots/help-models.png) |
 
-> 技术详解：[从分子图到化学检索工作台：ChemRetrieval-FM 训练原理详解](docs/technical_blog.md)
+> 技术详解：[博客](docs/technical_blog.md) · [Word 分享文档](docs/ChemRetrieval-FM_技术分享.docx)
 
 ## 模型与数据
 
